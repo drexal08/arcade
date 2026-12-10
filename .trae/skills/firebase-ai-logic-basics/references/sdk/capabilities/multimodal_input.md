@@ -1,0 +1,91 @@
+# Multimodal Input
+
+## Android (Kotlin)
+
+Pass bitmap data along with text prompts. `image()` takes a `Bitmap` directly,
+so no MIME type is needed:
+
+```kotlin
+import android.graphics.Bitmap
+import com.google.firebase.Firebase
+import com.google.firebase.ai.ai
+import com.google.firebase.ai.type.GenerativeBackend
+import com.google.firebase.ai.type.content
+
+// [AGENT] Replace "<latest_supported_model>" with the latest model applicable for the use case from https://firebase.google.com/docs/ai-logic/models.md.txt (do not use deprecated models)
+val model = Firebase.ai(backend = GenerativeBackend.googleAI()).generativeModel("<latest_supported_model>")
+
+val image1: Bitmap = ... // Load your bitmap
+val image2: Bitmap = ...
+
+val response = model.generateContent(
+    content {
+        image(image1)
+        image(image2)
+        text("Analyze these images for me. Compare these two items.")
+    }
+)
+Log.d(TAG, response.text ?: "")
+```
+
+For any other media type (or for full control over image encoding), pass the raw
+bytes with `inlineData(bytes, mimeType)` instead of `image()`. The MIME type is
+the only thing that changes between a PDF, an audio clip, or a video:
+
+```kotlin
+// pdfUri is a content:// Uri, e.g. from the system file picker
+val bytes = applicationContext.contentResolver.openInputStream(pdfUri)!!.use { it.readBytes() }
+val response = model.generateContent(
+    content {
+        inlineData(bytes, "application/pdf") // or "audio/mpeg", "video/mp4", "image/png"
+        text("Summarize the important results in this report.")
+    }
+)
+Log.d(TAG, response.text ?: "")
+```
+
+Cloud Storage for Firebase URL (Agent Platform Gemini API provider only): use
+`fileData(uri = "gs://bucket-name/path/image.jpg", mimeType = "image/jpeg")` in
+place of `inlineData(...)` inside the same `content { }` block.
+
+See the documentation to learn about required setup and permissions for
+[including large files in requests using Cloud Storage](https://firebase.google.com/docs/ai-logic/solutions/cloud-storage.md.txt).
+
+## iOS (Swift)
+
+`generateContent` is variadic and accepts `UIImage` (and other platform image
+types) directly alongside the prompt string, so no MIME type is needed for
+images:
+
+```swift
+import FirebaseAILogic
+import UIKit
+
+// [AGENT] Replace "<latest_supported_model>" with the latest model applicable for the use case from https://firebase.google.com/docs/ai-logic/models.md.txt (do not use deprecated models)
+let model = FirebaseAI.firebaseAI(backend: .googleAI()).generativeModel(modelName: "<latest_supported_model>")
+
+guard let image = UIImage(named: "scones") else { fatalError("Image file not found.") }
+// Provide a text prompt to include with the image
+let prompt = "What's in this picture?"
+// To generate text output, call generateContent and pass in the prompt
+let response = try await model.generateContent(image, prompt)
+print(response.text ?? "No text in response.")
+```
+
+For PDFs, audio, video, or images with an explicit encoding, wrap the bytes in
+an `InlineDataPart` with the matching MIME type and pass it the same way:
+
+```swift
+// Provide the PDF as `Data` with the appropriate MIME type
+let pdf = try InlineDataPart(data: Data(contentsOf: pdfURL), mimeType: "application/pdf")
+// e.g. audio instead: InlineDataPart(data: audioData, mimeType: "audio/mpeg")
+let response = try await model.generateContent(pdf, "Summarize the important results in this report.")
+print(response.text ?? "No text in response.")
+```
+
+Cloud Storage for Firebase URL (Agent Platform Gemini API provider only): pass
+`FileDataPart(uri: "gs://bucket-name/path/image.jpg", mimeType: "image/jpeg")`
+in place of the `InlineDataPart`.
+
+See the documentation to learn about required setup and permissions for
+[including large files in requests using Cloud Storage](https://firebase.google.com/docs/ai-logic/solutions/cloud-storage.md.txt).

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin Dashboard | Galaxy Gaming Arcade</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="/firebase-config.js"></script>
+    <script type="module" src="/firebase-auth.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-alabaster: #FAF9F6;
+            --surface-white: #FFFFFF;
+            --obsidian: #121316;
+            --gold-accent: #D97706;
+            --amber-bright: #F59E0B;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-alabaster);
+            color: var(--obsidian);
+            background-image: radial-gradient(rgba(18, 19, 22, 0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        h1, h2, h3, .font-display { font-family: 'Space Grotesk', sans-serif; }
+        .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+        .editorial-card-static {
+            background-color: var(--surface-white);
+            border: 1.5px solid var(--obsidian);
+            box-shadow: 4px 4px 0px var(--obsidian);
+        }
+        .btn-primary {
+            background-color: var(--obsidian);
+            color: #FFFFFF;
+            border: 1.5px solid var(--obsidian);
+            box-shadow: 3px 3px 0px var(--gold-accent);
+            font-weight: 700;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+        }
+        .btn-primary:hover { background-color: #1F2229; transform: translate(-1px, -1px); box-shadow: 4px 4px 0px var(--gold-accent); }
+        .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    </style>
+</head>
+<body class="min-h-screen antialiased">
+
+    <header class="bg-[#121316] text-white border-b-[1.5px] border-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-4 flex items-center justify-between gap-4">
+            <a href="/" class="flex items-center gap-3">
+                <span class="w-10 h-10 bg-[#121316] text-amber-400 border-[1.5px] border-amber-400 rounded-lg flex items-center justify-center">
+                    <i data-lucide="shield-check" class="w-5 h-5"></i>
+                </span>
+                <span>
+                    <span class="font-display font-bold block leading-tight">Galaxy Arcade · Admin</span>
+                    <span class="font-mono-code text-[11px] text-gray-400">SH 6 Ave, Huye — bookings control</span>
+                </span>
+            </a>
+            <div class="flex items-center gap-3">
+                <a href="/" class="font-mono-code text-[11px] font-bold text-gray-300 hover:text-amber-400 transition-colors">← Back to site</a>
+                <div id="adminUser" class="hidden items-center gap-3">
+                    <span id="adminUserEmail" class="font-mono-code text-[11px] text-amber-400 max-w-[200px] truncate"></span>
+                    <button type="button" onclick="handleSignOut()" class="font-mono-code text-[11px] font-bold px-3 py-1.5 rounded border border-gray-600 hover:border-amber-400 transition-colors">Sign out</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+        <!-- Gate: not signed in -->
+        <div id="adminGate" class="hidden max-w-md mx-auto">
+            <div class="editorial-card-static rounded-xl overflow-hidden bg-white">
+                <div class="px-5 py-4 border-b-[1.5px] border-[#121316] bg-[#FAF9F6]">
+                    <h1 class="font-display font-bold text-lg">Admin sign-in</h1>
+                    <p class="font-mono-code text-[11px] text-gray-500">Authorised staff only</p>
+                </div>
+                <form onsubmit="submitAdminSignIn(event)" class="p-5 space-y-4">
+                    <input type="email" id="adminEmail" required placeholder="you@galaxyarcade.rw" autocomplete="email" class="w-full h-11 px-3 rounded-lg border-[1.5px] border-[#121316] bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    <input type="password" id="adminPassword" required placeholder="Password" autocomplete="current-password" class="w-full h-11 px-3 rounded-lg border-[1.5px] border-[#121316] bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    <button type="submit" class="btn-primary w-full py-3 rounded-lg text-sm">Sign in</button>
+                    <button type="button" onclick="handleGoogleSignIn()" class="w-full py-3 rounded-lg border-[1.5px] border-[#121316] bg-white text-sm font-bold hover:bg-amber-50 transition-colors">Continue with Google</button>
+                    <p id="gateStatus" class="font-mono-code text-xs text-center text-gray-500"></p>
+                </form>
+            </div>
+        </div>
+
+        <!-- Gate: signed in but not an admin -->
+        <div id="adminDenied" class="hidden max-w-md mx-auto text-center editorial-card-static rounded-xl p-8 bg-white">
+            <i data-lucide="lock" class="w-10 h-10 mx-auto text-red-500"></i>
+            <h1 class="font-display font-bold text-lg mt-3">Access restricted</h1>
+            <p class="font-mono-code text-xs text-gray-600 mt-2">
+                This account is not on the admin list. Ask the owner to add your email to <span class="font-bold">ADMIN_EMAILS</span>.
+            </p>
+            <button type="button" onclick="handleSignOut()" class="btn-primary mt-5 px-5 py-2.5 rounded-lg text-sm">Use another account</button>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="adminApp" class="hidden">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                <div class="editorial-card-static rounded-xl p-5 bg-white">
+                    <div class="font-mono-code text-[11px] uppercase text-gray-500">Total bookings</div>
+                    <div id="statTotal" class="font-display font-bold text-3xl mt-1">0</div>
+                </div>
+                <div class="editorial-card-static rounded-xl p-5 bg-white">
+                    <div class="font-mono-code text-[11px] uppercase text-gray-500">Pending</div>
+                    <div id="statPending" class="font-display font-bold text-3xl mt-1 text-amber-700">0</div>
+                </div>
+                <div class="editorial-card-static rounded-xl p-5 bg-white">
+                    <div class="font-mono-code text-[11px] uppercase text-gray-500">Confirmed</div>
+                    <div id="statConfirmed" class="font-display font-bold text-3xl mt-1 text-emerald-700">0</div>
+                </div>
+                <div class="editorial-card-static rounded-xl p-5 bg-white">
+                    <div class="font-mono-code text-[11px] uppercase text-gray-500">Est. revenue</div>
+                    <div id="statRevenue" class="font-display font-bold text-3xl mt-1">0 RWF</div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div class="flex flex-wrap items-center gap-2" id="statusFilter">
+                    <button type="button" data-status="" onclick="setStatusFilter('')" class="admin-filter-btn px-3.5 py-2 rounded-lg border-[1.5px] border-[#121316] bg-[#121316] text-white font-bold text-sm">All</button>
+                    <button type="button" data-status="pending" onclick="setStatusFilter('pending')" class="admin-filter-btn px-3.5 py-2 rounded-lg border-[1.5px] border-[#121316] bg-white font-bold text-sm hover:bg-amber-50">Pending</button>
+                    <button type="button" data-status="confirmed" onclick="setStatusFilter('confirmed')" class="admin-filter-btn px-3.5 py-2 rounded-lg border-[1.5px] border-[#121316] bg-white font-bold text-sm hover:bg-amber-50">Confirmed</button>
+                    <button type="button" data-status="completed" onclick="setStatusFilter('completed')" class="admin-filter-btn px-3.5 py-2 rounded-lg border-[1.5px] border-[#121316] bg-white font-bold text-sm hover:bg-amber-50">Completed</button>
+                    <button type="button" data-status="cancelled" onclick="setStatusFilter('cancelled')" class="admin-filter-btn px-3.5 py-2 rounded-lg border-[1.5px] border-[#121316] bg-white font-bold text-sm hover:bg-amber-50">Cancelled</button>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="loadBookings()" class="px-4 py-2 rounded-lg border-[1.5px] border-[#121316] bg-white font-bold text-sm hover:bg-amber-50">Refresh</button>
+                    <button type="button" onclick="exportCsv()" class="btn-primary px-4 py-2 rounded-lg text-sm flex items-center gap-2">
+                        <i data-lucide="download" class="w-4 h-4 text-amber-400"></i><span>Export CSV</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="editorial-card-static rounded-xl bg-white overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead class="bg-[#FAF9F6] border-b-[1.5px] border-[#121316]">
+                            <tr class="text-left font-mono-code text-[11px] uppercase text-gray-600">
+                                <th class="px-4 py-3">Reference</th>
+                                <th class="px-4 py-3">Guest</th>
+                                <th class="px-4 py-3">Experience</th>
+                                <th class="px-4 py-3">When</th>
+                                <th class="px-4 py-3">Guests</th>
+                                <th class="px-4 py-3">Total</th>
+                                <th class="px-4 py-3">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminTableBody"></tbody>
+                    </table>
+                </div>
+                <div id="adminEmpty" class="hidden px-4 py-14 text-center font-mono-code text-sm text-gray-500">No bookings yet.</div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let statusFilter = '';
+        let allItems = [];
+
+        const STATUS_STYLES = {
+            pending: 'bg-amber-100 border-amber-500 text-amber-900',
+            confirmed: 'bg-emerald-50 border-emerald-600 text-emerald-900',
+            completed: 'bg-gray-100 border-gray-400 text-gray-700',
+            cancelled: 'bg-red-50 border-red-500 text-red-800'
+        };
+
+        function escapeHtml(value) {
+            return String(value == null ? '' : value).replace(/[&<>"']/g, (c) => (
+                { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+            ));
+        }
+
+        async function authFetch(path, options) {
+            const opts = Object.assign({}, options || {});
+            opts.headers = Object.assign({}, opts.headers || {});
+            const token = window.ArcadeAuth ? await window.ArcadeAuth.getIdToken() : null;
+            if (token) opts.headers.Authorization = `Bearer ${token}`;
+            const res = await fetch(path, opts);
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+                const error = new Error(data.error || `HTTP ${res.status}`);
+                error.status = res.status;
+                throw error;
+            }
+            return data;
+        }
+
+        function setStatusFilter(status) {
+            statusFilter = status;
+            document.querySelectorAll('.admin-filter-btn').forEach((btn) => {
+                const isActive = btn.getAttribute('data-status') === status;
+                btn.className = isActive
+                    ? 'admin-filter-btn px-3.5 py-2 rounded-lg border-[1.5px] border-[#121316] bg-[#121316] text-white font-bold text-sm'
+                    : 'admin-filter-btn px-3.5 py-2 rounded-lg border-[1.5px] border-[#121316] bg-white font-bold text-sm hover:bg-amber-50';
+            });
+            applyFilter();
+        }
+
+        function applyFilter() {
+            const items = statusFilter
+                ? allItems.filter((b) => (b.status || 'pending') === statusFilter)
+                : allItems;
+            renderTable(items);
+        }
+
+        function rowHtml(b) {
+            const status = b.status || 'pending';
+            const statusClass = STATUS_STYLES[status] || STATUS_STYLES.pending;
+            const addons = Object.keys(b.addons || {}).filter((k) => b.addons[k])
+                .map((a) => (a === 'alcohol' ? 'Drinks' : 'Snacks')).join(' + ');
+            return `
+                <tr class="border-b border-gray-100 align-top">
+                    <td class="px-4 py-3">
+                        <span class="font-mono-code font-bold">${escapeHtml(b.reference)}</span>
+                        <div class="font-mono-code text-[10px] text-gray-400">${escapeHtml(new Date(b.createdAt).toLocaleString())}</div>
+                    </td>
+                    <td class="px-4 py-3">
+                        <span class="font-semibold">${escapeHtml(b.name || '—')}</span>
+                        <div class="font-mono-code text-[10px] text-gray-500">${escapeHtml(b.userEmail || 'guest')}</div>
+                    </td>
+                    <td class="px-4 py-3 text-xs">
+                        ${escapeHtml(b.experience || '—')}
+                        ${addons ? `<div class="font-mono-code text-[10px] text-amber-700">+ ${escapeHtml(addons)}</div>` : ''}
+                    </td>
+                    <td class="px-4 py-3 font-mono-code text-xs">${escapeHtml(b.date)}<br>${escapeHtml(b.time)} CAT</td>
+                    <td class="px-4 py-3 font-mono-code text-xs">${escapeHtml(b.guests)}</td>
+                    <td class="px-4 py-3 font-mono-code text-xs font-bold">${Number(b.total || 0).toLocaleString()} RWF</td>
+                    <td class="px-4 py-3">
+                        <span class="inline-block mb-2 font-mono-code text-[10px] font-bold px-2 py-0.5 rounded border ${statusClass} uppercase">${escapeHtml(status)}</span>
+                        <select onchange="updateStatus('${escapeHtml(b.reference)}', this.value)" class="block w-full h-9 px-2 rounded-lg border-[1.5px] border-[#121316] bg-white font-mono-code text-[11px] font-bold">
+                            ${['pending', 'confirmed', 'completed', 'cancelled'].map((s) => `<option value="${s}" ${s === status ? 'selected' : ''}>${s}</option>`).join('')}
+                        </select>
+                    </td>
+                </tr>
+            `;
+        }
+
+        function renderTable(items) {
+            const body = document.getElementById('adminTableBody');
+            const empty = document.getElementById('adminEmpty');
+            if (!items.length) {
+                body.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+            body.innerHTML = items.map(rowHtml).join('');
+        }
+
+        function renderStats(stats) {
+            document.getElementById('statTotal').textContent = stats.total;
+            document.getElementById('statPending').textContent = stats.byStatus.pending || 0;
+            document.getElementById('statConfirmed').textContent = stats.byStatus.confirmed || 0;
+            document.getElementById('statRevenue').textContent = `${stats.totalRevenue.toLocaleString()} RWF`;
+        }
+
+        async function loadBookings() {
+            try {
+                const data = await authFetch('/api/admin/bookings');
+                allItems = data.items || [];
+                renderStats(data.stats);
+                applyFilter();
+            } catch (err) {
+                document.getElementById('adminTableBody').innerHTML = `<tr><td colspan="7" class="px-4 py-6 font-mono-code text-xs text-red-700">${escapeHtml(err.message)}</td></tr>`;
+            }
+        }
+
+        async function updateStatus(reference, status) {
+            try {
+                await authFetch(`/api/admin/bookings/${encodeURIComponent(reference)}`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status })
+                });
+                await loadBookings();
+            } catch (err) {
+                alert(`Could not update ${reference}: ${err.message}`);
+                await loadBookings();
+            }
+        }
+
+        async function exportCsv() {
+            try {
+                const token = window.ArcadeAuth ? await window.ArcadeAuth.getIdToken() : null;
+                const res = await fetch('/api/admin/bookings.csv', {
+                    headers: token ? { Authorization: `Bearer ${token}` } : {}
+                });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const blob = await res.blob();
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'galaxy-bookings.csv';
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                URL.revokeObjectURL(url);
+            } catch (err) {
+                alert(`Export failed: ${err.message}`);
+            }
+        }
+
+        function gateStatus(message, type) {
+            const el = document.getElementById('gateStatus');
+            el.textContent = message || '';
+            el.className = `font-mono-code text-xs text-center ${type === 'error' ? 'text-red-600' : type === 'ok' ? 'text-emerald-700' : 'text-gray-500'}`;
+        }
+
+        async function submitAdminSignIn(event) {
+            event.preventDefault();
+            if (!window.ArcadeAuth) return;
+            gateStatus('Signing in…');
+            try {
+                await window.ArcadeAuth.signInEmail(
+                    document.getElementById('adminEmail').value.trim(),
+                    document.getElementById('adminPassword').value
+                );
+                gateStatus('Signed in ✓', 'ok');
+            } catch (err) {
+                gateStatus(window.ArcadeAuth.authErrorMessage(err), 'error');
+            }
+        }
+
+        async function handleGoogleSignIn() {
+            if (!window.ArcadeAuth) return;
+            gateStatus('Opening Google…');
+            try {
+                await window.ArcadeAuth.signInGoogle();
+            } catch (err) {
+                gateStatus(window.ArcadeAuth.authErrorMessage(err), 'error');
+            }
+        }
+
+        async function handleSignOut() {
+            if (window.ArcadeAuth) await window.ArcadeAuth.signOutUser();
+        }
+
+        function renderAuthState(state) {
+            const gate = document.getElementById('adminGate');
+            const denied = document.getElementById('adminDenied');
+            const app = document.getElementById('adminApp');
+            const userBox = document.getElementById('adminUser');
+
+            gate.classList.add('hidden');
+            denied.classList.add('hidden');
+            app.classList.add('hidden');
+
+            if (!state.user) {
+                userBox.classList.add('hidden');
+                userBox.classList.remove('flex');
+                gate.classList.remove('hidden');
+                if (!state.configured) {
+                    gateStatus('Firebase is not configured yet. Add your web config to public/firebase-config.js.', 'error');
+                }
+                return;
+            }
+
+            userBox.classList.remove('hidden');
+            userBox.classList.add('flex');
+            document.getElementById('adminUserEmail').textContent = state.user.email || '';
+
+            if (state.profile && state.profile.isAdmin) {
+                app.classList.remove('hidden');
+                loadBookings();
+            } else if (state.profile) {
+                denied.classList.remove('hidden');
+            } else {
+                // Signed in but the server could not confirm the profile.
+                denied.classList.remove('hidden');
+                document.getElementById('adminDenied').querySelector('p').textContent =
+                    'The server could not confirm your admin profile. Make sure the Firebase Admin credentials and ADMIN_EMAILS are set on the server.';
+            }
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function init() {
+            lucide.createIcons();
+            const bind = () => {
+                if (!window.ArcadeAuth) {
+                    setTimeout(bind, 50);
+                    return;
+                }
+                window.ArcadeAuth.subscribe(renderAuthState);
+            };
+            bind();
+        }
+
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+        else init();
+    </script>
+</body>
+</html>

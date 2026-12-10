@@ -68,9 +68,50 @@ function normalizeReference(value) {
   return String(value || '').trim().toUpperCase().replace(/^#/, '');
 }
 
+function normalizeEmail(value) {
+  return String(value || '').trim().toLowerCase();
+}
+
 function findBooking(reference) {
   const target = normalizeReference(reference);
   return getBookings().find((b) => normalizeReference(b.reference) === target) || null;
+}
+
+function updateBooking(reference, patch) {
+  const target = normalizeReference(reference);
+  const list = getBookings();
+  const index = list.findIndex((b) => normalizeReference(b.reference) === target);
+  if (index === -1) return null;
+  list[index] = { ...list[index], ...patch, updatedAt: new Date().toISOString() };
+  persist('bookings');
+  return list[index];
+}
+
+/** Bookings owned by this account (by uid, or by the email the guest booked with). */
+function getBookingsByUser(uid, email) {
+  const targetEmail = normalizeEmail(email);
+  return getBookings().filter(
+    (b) =>
+      (uid && b.userId === uid) ||
+      (targetEmail && normalizeEmail(b.userEmail) === targetEmail)
+  );
+}
+
+/**
+ * Links a previously-created guest booking to the signed-in account. A booking that is
+ * already owned by someone else cannot be taken over.
+ */
+function claimBooking(reference, { uid, email }) {
+  const booking = findBooking(reference);
+  if (!booking) return { ok: false, error: 'not_found' };
+  if (booking.userId && booking.userId !== uid) return { ok: false, error: 'already_claimed' };
+
+  const updated = updateBooking(booking.reference, {
+    userId: uid,
+    userEmail: normalizeEmail(email) || booking.userEmail || null,
+    claimedAt: new Date().toISOString()
+  });
+  return { ok: true, booking: updated };
 }
 
 /* ---------------- Reviews ---------------- */
@@ -105,6 +146,9 @@ module.exports = {
   getBookings,
   addBooking,
   findBooking,
+  updateBooking,
+  getBookingsByUser,
+  claimBooking,
   getReviews,
   addReview,
   getReviewAggregate,

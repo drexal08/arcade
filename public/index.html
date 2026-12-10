@@ -11,6 +11,10 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <!-- QRCode.js for scannable reservation passes -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <!-- Firebase web config (paste your project keys in this file) -->
+    <script src="/firebase-config.js"></script>
+    <!-- Firebase Auth client (ES module) -->
+    <script type="module" src="/firebase-auth.js"></script>
     <!-- Editorial & Technical Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -172,6 +176,36 @@
 
             <!-- Primary CTA & Mobile Menu Button -->
             <div class="flex items-center gap-3">
+                <!-- Guest: sign-in trigger -->
+                <button type="button" id="signInBtn" onclick="openAuthModal('signin')" class="hidden sm:flex items-center gap-2 px-4 py-2.5 rounded-lg border-[1.5px] border-[#121316] bg-white text-xs sm:text-sm font-bold hover:bg-amber-50 transition-colors">
+                    <i data-lucide="log-in" class="w-4 h-4"></i>
+                    <span>Sign In</span>
+                </button>
+
+                <!-- Signed in: account menu -->
+                <div id="accountMenu" class="hidden relative">
+                    <button type="button" onclick="toggleAccountMenu()" class="flex items-center gap-2 px-2.5 py-2 rounded-lg border-[1.5px] border-[#121316] bg-white hover:bg-amber-50 transition-colors">
+                        <span id="accountAvatar" class="w-7 h-7 rounded-full bg-[#121316] text-amber-400 font-display font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden">G</span>
+                        <span id="accountName" class="hidden md:inline text-xs font-bold max-w-[120px] truncate">Account</span>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-gray-500"></i>
+                    </button>
+                    <div id="accountDropdown" class="hidden absolute right-0 mt-2 w-64 bg-white border-[1.5px] border-[#121316] shadow-[4px_4px_0px_#121316] rounded-xl overflow-hidden z-50">
+                        <div class="px-4 py-3 border-b border-gray-200">
+                            <div id="accountDropdownName" class="font-display font-bold text-sm text-[#121316] truncate"></div>
+                            <div id="accountDropdownEmail" class="font-mono-code text-[11px] text-gray-500 truncate"></div>
+                        </div>
+                        <button type="button" onclick="openMyBookings()" class="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm font-semibold text-[#121316] hover:bg-amber-50 transition-colors">
+                            <i data-lucide="ticket" class="w-4 h-4"></i><span>My Bookings</span>
+                        </button>
+                        <a id="adminLink" href="/admin" class="hidden w-full items-center gap-2.5 px-4 py-2.5 text-sm font-semibold text-[#121316] hover:bg-amber-50 transition-colors">
+                            <i data-lucide="shield-check" class="w-4 h-4"></i><span>Admin Dashboard</span>
+                        </a>
+                        <button type="button" onclick="handleSignOut()" class="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm font-semibold text-red-700 hover:bg-red-50 transition-colors border-t border-gray-200">
+                            <i data-lucide="log-out" class="w-4 h-4"></i><span>Sign Out</span>
+                        </button>
+                    </div>
+                </div>
+
                 <a href="#booking-calculator" class="btn-primary px-4 sm:px-5 py-2.5 rounded-lg text-xs sm:text-sm flex items-center gap-2">
                     <i data-lucide="calendar-check" class="w-4 h-4 text-amber-400"></i>
                     <span>Book a Session</span>
@@ -190,6 +224,17 @@
             <a href="#gallery-events" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-amber-700">Gallery &amp; Events (@galaxy_arcadians_)</a>
             <a href="#reviews" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-amber-700">Verified Guest Reviews (4.8★)</a>
             <a href="#hours-location" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-amber-700">Operating Hours &amp; SH 6 Ave Directions</a>
+            <div class="pt-3 mt-2 border-t border-gray-200 space-y-3" id="mobileAuthArea">
+                <button type="button" onclick="toggleMobileMenu(); openAuthModal('signin')" id="mobileSignInBtn" class="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg border-[1.5px] border-[#121316] bg-white font-bold">
+                    <i data-lucide="log-in" class="w-4 h-4"></i><span>Sign In / Create Account</span>
+                </button>
+                <button type="button" onclick="toggleMobileMenu(); openMyBookings()" id="mobileMyBookingsBtn" class="hidden w-full flex items-center justify-center gap-2 py-2.5 rounded-lg border-[1.5px] border-[#121316] bg-white font-bold">
+                    <i data-lucide="ticket" class="w-4 h-4"></i><span>My Bookings</span>
+                </button>
+                <button type="button" onclick="toggleMobileMenu(); handleSignOut()" id="mobileSignOutBtn" class="hidden w-full flex items-center justify-center gap-2 py-2.5 rounded-lg border-[1.5px] border-red-700 text-red-700 font-bold">
+                    <i data-lucide="log-out" class="w-4 h-4"></i><span>Sign Out</span>
+                </button>
+            </div>
         </div>
     </header>
 
@@ -676,6 +721,12 @@
                                 <input type="time" id="bookingTimeInput" value="19:00" onchange="recalculateBooking()" class="w-full h-11 px-3 rounded-lg border-[1.5px] border-[#121316] bg-white font-mono-code text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
                             </div>
                         </div>
+
+                        <!-- Sign-in hint: guests can still book; signing in links the booking -->
+                        <div id="bookingAuthHint" class="mt-3 hidden sm:flex items-center justify-between gap-3 p-3 rounded-lg bg-amber-50 border-[1.5px] border-amber-500">
+                            <span class="font-mono-code text-[11px] text-amber-900"><span id="bookingAuthHintText"></span></span>
+                            <button type="button" id="bookingAuthHintBtn" onclick="openAuthModal('signin')" class="font-mono-code text-[11px] font-bold text-amber-800 hover:underline shrink-0">Sign in →</button>
+                        </div>
                     </div>
                 </div>
 
@@ -983,6 +1034,91 @@
                     <p id="lightboxCaption" class="text-xs text-gray-600 leading-relaxed"></p>
                     <span id="lightboxTag" class="font-mono-code text-[11px] font-bold px-2.5 py-0.5 rounded bg-amber-100 border border-[#121316] shrink-0"></span>
                 </div>
+            </div>
+        </div>
+
+        <!-- Auth Modal (Sign In / Create Account) -->
+        <div id="authModal" class="hidden fixed inset-0 z-[70] bg-black/70 backdrop-blur-sm items-center justify-center p-4">
+            <div class="max-w-md w-full bg-white border-[1.5px] border-[#121316] rounded-xl overflow-hidden shadow-[6px_6px_0px_#D97706]">
+                <div class="flex items-center justify-between px-5 py-4 border-b-[1.5px] border-[#121316] bg-[#FAF9F6]">
+                    <div>
+                        <h2 class="font-display font-bold text-lg text-[#121316]">Welcome to Galaxy Arcade</h2>
+                        <p class="font-mono-code text-[11px] text-gray-500">Sign in to track &amp; manage your reservations</p>
+                    </div>
+                    <button type="button" onclick="closeAuthModal()" aria-label="Close" class="p-1.5 border-[1.5px] border-[#121316] rounded-lg hover:bg-amber-100">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <form id="authForm" onsubmit="submitAuthForm(event)" class="p-5 space-y-4">
+                    <div class="grid grid-cols-2 gap-2 p-1 rounded-lg bg-[#FAF9F6] border-[1.5px] border-[#121316]">
+                        <button type="button" id="authTabSignin" onclick="setAuthMode('signin')" class="py-2 rounded-md text-sm font-bold bg-[#121316] text-white">Sign In</button>
+                        <button type="button" id="authTabSignup" onclick="setAuthMode('signup')" class="py-2 rounded-md text-sm font-bold text-[#121316]">Create Account</button>
+                    </div>
+
+                    <div id="authNameField" class="hidden">
+                        <label class="font-mono-code text-[11px] font-bold uppercase tracking-wide text-gray-500 block mb-1.5">Full name</label>
+                        <input type="text" id="authNameInput" autocomplete="name" placeholder="Eric Mugisha" class="w-full h-11 px-3 rounded-lg border-[1.5px] border-[#121316] bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    </div>
+
+                    <div>
+                        <label class="font-mono-code text-[11px] font-bold uppercase tracking-wide text-gray-500 block mb-1.5">Email</label>
+                        <input type="email" id="authEmailInput" required autocomplete="email" placeholder="you@example.com" class="w-full h-11 px-3 rounded-lg border-[1.5px] border-[#121316] bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    </div>
+
+                    <div>
+                        <label class="font-mono-code text-[11px] font-bold uppercase tracking-wide text-gray-500 block mb-1.5">Password</label>
+                        <input type="password" id="authPasswordInput" required autocomplete="current-password" placeholder="••••••••" class="w-full h-11 px-3 rounded-lg border-[1.5px] border-[#121316] bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    </div>
+
+                    <div class="flex items-center justify-between gap-3">
+                        <button type="button" id="authForgotBtn" onclick="handleForgotPassword()" class="font-mono-code text-[11px] text-amber-700 font-bold hover:underline">Forgot password?</button>
+                    </div>
+
+                    <button type="submit" id="authSubmitBtn" class="btn-primary w-full py-3 rounded-lg text-sm flex items-center justify-center gap-2">
+                        <i data-lucide="log-in" class="w-4 h-4 text-amber-400"></i>
+                        <span id="authSubmitLabel">Sign In</span>
+                    </button>
+
+                    <div class="flex items-center gap-3">
+                        <span class="flex-1 h-px bg-gray-200"></span>
+                        <span class="font-mono-code text-[11px] text-gray-400">OR</span>
+                        <span class="flex-1 h-px bg-gray-200"></span>
+                    </div>
+
+                    <button type="button" id="authGoogleBtn" onclick="handleGoogleSignIn()" class="w-full py-3 rounded-lg border-[1.5px] border-[#121316] bg-white text-sm font-bold flex items-center justify-center gap-2 hover:bg-amber-50 transition-colors">
+                        <svg class="w-4 h-4" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+                        <span>Continue with Google</span>
+                    </button>
+
+                    <p id="authStatus" class="font-mono-code text-xs text-center text-gray-500"></p>
+                </form>
+            </div>
+        </div>
+
+        <!-- My Bookings Modal -->
+        <div id="myBookingsModal" class="hidden fixed inset-0 z-[70] bg-black/70 backdrop-blur-sm items-center justify-center p-4">
+            <div class="max-w-3xl w-full max-h-[88vh] bg-white border-[1.5px] border-[#121316] rounded-xl overflow-hidden shadow-[6px_6px_0px_#D97706] flex flex-col">
+                <div class="flex items-center justify-between px-5 py-4 border-b-[1.5px] border-[#121316] bg-[#FAF9F6]">
+                    <div>
+                        <h2 class="font-display font-bold text-lg text-[#121316]">My Bookings</h2>
+                        <p class="font-mono-code text-[11px] text-gray-500">Everything reserved under your account</p>
+                    </div>
+                    <button type="button" onclick="closeMyBookings()" aria-label="Close" class="p-1.5 border-[1.5px] border-[#121316] rounded-lg hover:bg-amber-100">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <div class="px-5 py-4 border-b border-gray-200 bg-white">
+                    <label class="font-mono-code text-[11px] font-bold uppercase tracking-wide text-gray-500 block mb-1.5">Booked as a guest? Add it to your account</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="claimRefInput" placeholder="#GLX-1234" class="flex-1 h-11 px-3 rounded-lg border-[1.5px] border-[#121316] bg-white font-mono-code text-sm font-bold focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        <button type="button" onclick="claimBooking()" class="btn-gold px-4 h-11 rounded-lg text-sm">Link</button>
+                    </div>
+                    <p id="claimStatus" class="font-mono-code text-xs text-gray-500 mt-2"></p>
+                </div>
+
+                <div id="myBookingsBody" class="p-5 overflow-y-auto bg-[#FAF9F6] flex-1"></div>
             </div>
         </div>
 
@@ -1615,9 +1751,14 @@
                 qrInstance.makeCode(booking.qrPayload);
             }
 
-            setSync(`Saved ✓ Reference ${booking.reference} — ${booking.total.toLocaleString()} RWF`, 'bg-emerald-50 border-emerald-600 text-emerald-900');
+            const signedIn = window.ArcadeAuth && window.ArcadeAuth.state && window.ArcadeAuth.state.user;
+            setSync(
+                `Saved ✓ Reference ${booking.reference} — ${booking.total.toLocaleString()} RWF${signedIn ? ' • linked to your account' : ''}`,
+                'bg-emerald-50 border-emerald-600 text-emerald-900'
+            );
             document.getElementById('confirmedCodeSpan').textContent = booking.reference;
             banner.classList.remove('hidden');
+            if (signedIn) refreshMyBookings();
 
             const message = encodeURIComponent(
                 `Hello Galaxy Gaming Arcade (SH 6 Ave, Huye),\n\nI would like to book a session:\n• Reference: ${booking.reference}\n• Guest Name: ${guestName}\n• Experience: ${experience}\n• Party Size: ${guests}\n• Date & Time: ${dateTime}\n• Estimated Total: ${total}\n\nPlease confirm availability.`
@@ -1698,22 +1839,47 @@
            BACKEND INTEGRATION (Express API on the same origin)
            ================================================================ */
 
+        // Adds the Firebase ID token when a user is signed in (guest calls stay anonymous).
+        async function authHeaders(extra) {
+            const headers = Object.assign({}, extra || {});
+            try {
+                if (window.ArcadeAuth) {
+                    const token = await window.ArcadeAuth.getIdToken();
+                    if (token) headers.Authorization = `Bearer ${token}`;
+                }
+            } catch (err) {
+                // Ignore — the request simply proceeds as a guest.
+            }
+            return headers;
+        }
+
         const API = {
-            async get(path) {
-                const res = await fetch(path, { headers: { Accept: 'application/json' } });
+            async request(path, options) {
+                const res = await fetch(path, options);
                 const data = await res.json().catch(() => ({}));
-                if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+                if (!res.ok) {
+                    const error = new Error(data.error || `HTTP ${res.status}`);
+                    error.status = res.status;
+                    throw error;
+                }
                 return data;
             },
+            async get(path) {
+                return API.request(path, { headers: await authHeaders({ Accept: 'application/json' }) });
+            },
             async post(path, body) {
-                const res = await fetch(path, {
+                return API.request(path, {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: await authHeaders({ 'Content-Type': 'application/json' }),
                     body: JSON.stringify(body || {})
                 });
-                const data = await res.json().catch(() => ({}));
-                if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
-                return data;
+            },
+            async patch(path, body) {
+                return API.request(path, {
+                    method: 'PATCH',
+                    headers: await authHeaders({ 'Content-Type': 'application/json' }),
+                    body: JSON.stringify(body || {})
+                });
             }
         };
 
@@ -1928,6 +2094,330 @@
                 if (statusEl) statusEl.textContent = err.message;
                 if (statusEl) statusEl.className = 'font-mono-code text-xs text-red-600';
             }
+        }
+
+        /* ================================================================
+           ACCOUNT & AUTH (Firebase Auth — sign in with Google or email)
+           ================================================================ */
+
+        let authMode = 'signin';
+        let currentMyBookings = [];
+
+        const BOOKING_STATUS_STYLES = {
+            pending: 'bg-amber-100 border-amber-500 text-amber-900',
+            confirmed: 'bg-emerald-50 border-emerald-600 text-emerald-900',
+            completed: 'bg-gray-100 border-gray-400 text-gray-700',
+            cancelled: 'bg-red-50 border-red-500 text-red-800'
+        };
+
+        function setAuthStatus(message, type) {
+            const el = document.getElementById('authStatus');
+            if (!el) return;
+            el.textContent = message || '';
+            el.className = `font-mono-code text-xs text-center ${
+                type === 'error' ? 'text-red-600' : type === 'ok' ? 'text-emerald-700' : 'text-gray-500'
+            }`;
+        }
+
+        function showModal(id) {
+            const modal = document.getElementById(id);
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function hideModal(id) {
+            const modal = document.getElementById(id);
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openAuthModal(mode) {
+            setAuthMode(mode === 'signup' ? 'signup' : 'signin');
+            setAuthStatus('');
+            toggleAccountMenu(true);
+            showModal('authModal');
+        }
+
+        function closeAuthModal() {
+            hideModal('authModal');
+        }
+
+        function setAuthMode(mode) {
+            authMode = mode;
+            const isSignup = mode === 'signup';
+            const signinTab = document.getElementById('authTabSignin');
+            const signupTab = document.getElementById('authTabSignup');
+
+            signinTab.className = `py-2 rounded-md text-sm font-bold ${isSignup ? 'text-[#121316]' : 'bg-[#121316] text-white'}`;
+            signupTab.className = `py-2 rounded-md text-sm font-bold ${isSignup ? 'bg-[#121316] text-white' : 'text-[#121316]'}`;
+
+            document.getElementById('authNameField').classList.toggle('hidden', !isSignup);
+            document.getElementById('authSubmitLabel').textContent = isSignup ? 'Create Account' : 'Sign In';
+            document.getElementById('authForgotBtn').classList.toggle('invisible', isSignup);
+            document.getElementById('authPasswordInput').setAttribute('autocomplete', isSignup ? 'new-password' : 'current-password');
+            setAuthStatus('');
+        }
+
+        function toggleAccountMenu(forceClose) {
+            const dropdown = document.getElementById('accountDropdown');
+            if (!dropdown) return;
+            if (forceClose === true) dropdown.classList.add('hidden');
+            else dropdown.classList.toggle('hidden');
+        }
+
+        async function submitAuthForm(event) {
+            event.preventDefault();
+            if (!window.ArcadeAuth) return;
+
+            const email = document.getElementById('authEmailInput').value.trim();
+            const password = document.getElementById('authPasswordInput').value;
+            const name = document.getElementById('authNameInput').value.trim();
+            const submitBtn = document.getElementById('authSubmitBtn');
+            const submitLabel = document.getElementById('authSubmitLabel').textContent;
+
+            submitBtn.disabled = true;
+            setAuthStatus(authMode === 'signup' ? 'Creating your account…' : 'Signing you in…');
+
+            try {
+                if (authMode === 'signup') await window.ArcadeAuth.signUpEmail(name, email, password);
+                else await window.ArcadeAuth.signInEmail(email, password);
+                setAuthStatus('Signed in ✓', 'ok');
+                document.getElementById('authForm').reset();
+                setTimeout(closeAuthModal, 500);
+            } catch (err) {
+                setAuthStatus(window.ArcadeAuth.authErrorMessage(err), 'error');
+            } finally {
+                submitBtn.disabled = false;
+                document.getElementById('authSubmitLabel').textContent = submitLabel;
+            }
+        }
+
+        async function handleGoogleSignIn() {
+            if (!window.ArcadeAuth) return;
+            setAuthStatus('Opening Google…');
+            try {
+                await window.ArcadeAuth.signInGoogle();
+                setAuthStatus('Signed in ✓', 'ok');
+                setTimeout(closeAuthModal, 500);
+            } catch (err) {
+                setAuthStatus(window.ArcadeAuth.authErrorMessage(err), 'error');
+            }
+        }
+
+        async function handleForgotPassword() {
+            if (!window.ArcadeAuth) return;
+            const email = document.getElementById('authEmailInput').value.trim();
+            if (!email) {
+                setAuthStatus('Enter your email first, then tap “Forgot password”.', 'error');
+                return;
+            }
+            try {
+                await window.ArcadeAuth.resetPassword(email);
+                setAuthStatus(`Password reset link sent to ${email}.`, 'ok');
+            } catch (err) {
+                setAuthStatus(window.ArcadeAuth.authErrorMessage(err), 'error');
+            }
+        }
+
+        async function handleSignOut() {
+            if (!window.ArcadeAuth) return;
+            toggleAccountMenu(true);
+            await window.ArcadeAuth.signOutUser();
+            closeMyBookings();
+        }
+
+        function renderAuthState(authState) {
+            const user = authState.user;
+            const profile = authState.profile;
+            const signedIn = Boolean(user);
+
+            const signInBtn = document.getElementById('signInBtn');
+            const accountMenu = document.getElementById('accountMenu');
+            if (signInBtn) signInBtn.classList.toggle('hidden', signedIn);
+            if (accountMenu) accountMenu.classList.toggle('hidden', !signedIn);
+
+            const mobileSignIn = document.getElementById('mobileSignInBtn');
+            const mobileBookings = document.getElementById('mobileMyBookingsBtn');
+            const mobileSignOut = document.getElementById('mobileSignOutBtn');
+            if (mobileSignIn) mobileSignIn.classList.toggle('hidden', signedIn);
+            if (mobileBookings) mobileBookings.classList.toggle('hidden', !signedIn);
+            if (mobileSignOut) mobileSignOut.classList.toggle('hidden', !signedIn);
+
+            if (signedIn) {
+                const displayName = user.displayName || (user.email ? user.email.split('@')[0] : 'Account');
+                const initials = displayName.trim().charAt(0).toUpperCase() || 'G';
+                const avatar = document.getElementById('accountAvatar');
+                if (user.photoURL) {
+                    avatar.innerHTML = `<img src="${escapeHtml(user.photoURL)}" alt="" class="w-full h-full object-cover">`;
+                } else {
+                    avatar.textContent = initials;
+                }
+                document.getElementById('accountName').textContent = displayName;
+                document.getElementById('accountDropdownName').textContent = displayName;
+                document.getElementById('accountDropdownEmail').textContent = user.email || '';
+
+                const adminLink = document.getElementById('adminLink');
+                const isAdmin = Boolean(profile && profile.isAdmin);
+                adminLink.classList.toggle('hidden', !isAdmin);
+                if (isAdmin) adminLink.classList.add('flex');
+                else adminLink.classList.remove('flex');
+            }
+
+            // Booking panel hint.
+            const hint = document.getElementById('bookingAuthHint');
+            const hintText = document.getElementById('bookingAuthHintText');
+            const hintBtn = document.getElementById('bookingAuthHintBtn');
+            if (hint && hintText && hintBtn) {
+                hint.classList.remove('hidden');
+                if (signedIn) {
+                    hintText.textContent = `Signed in as ${user.email || user.displayName} — this reservation is saved to your account.`;
+                    hintBtn.textContent = 'View bookings →';
+                    hintBtn.setAttribute('onclick', 'openMyBookings()');
+                    // Prefill the guest name if it is still the default.
+                    const nameInput = document.getElementById('guestNameInput');
+                    if (nameInput && user.displayName && (nameInput.value === 'Eric Mugisha' || !nameInput.value.trim())) {
+                        nameInput.value = user.displayName;
+                        recalculateBooking();
+                    }
+                } else {
+                    hintText.textContent = 'Booking as a guest. Sign in to keep track of your reservations.';
+                    hintBtn.textContent = 'Sign in →';
+                    hintBtn.setAttribute('onclick', "openAuthModal('signin')");
+                }
+            }
+
+            if (!signedIn) {
+                hideModal('myBookingsModal');
+            }
+        }
+
+        async function openMyBookings() {
+            toggleAccountMenu(true);
+            const authState = window.ArcadeAuth && window.ArcadeAuth.state;
+            if (!authState || !authState.user) {
+                openAuthModal('signin');
+                setAuthStatus('Sign in to see and manage your bookings.', 'error');
+                return;
+            }
+            showModal('myBookingsModal');
+            document.getElementById('claimStatus').textContent = '';
+            await refreshMyBookings();
+        }
+
+        function closeMyBookings() {
+            hideModal('myBookingsModal');
+        }
+
+        function bookingCard(b) {
+            const status = b.status || 'pending';
+            const statusClass = BOOKING_STATUS_STYLES[status] || BOOKING_STATUS_STYLES.pending;
+            const addons = Object.keys(b.addons || {}).filter((k) => b.addons[k]);
+            const addonText = addons.length
+                ? addons.map((a) => (a === 'alcohol' ? 'Alcoholic drinks' : 'Snacks')).join(' + ')
+                : 'None';
+            return `
+                <div class="editorial-card-static rounded-xl p-5 mb-4 bg-white">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="font-mono-code font-bold text-sm px-2.5 py-1 rounded bg-[#FAF9F6] border border-[#121316]">${escapeHtml(b.reference)}</span>
+                        <span class="font-mono-code text-[11px] font-bold px-2.5 py-1 rounded border ${statusClass} uppercase">${escapeHtml(status)}</span>
+                    </div>
+                    <dl class="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-2.5 text-sm">
+                        <div><dt class="font-mono-code text-[10px] uppercase text-gray-400">Experience</dt><dd class="font-bold text-[#121316]">${escapeHtml(b.experience || '—')}</dd></div>
+                        <div><dt class="font-mono-code text-[10px] uppercase text-gray-400">Guests</dt><dd class="font-bold text-[#121316]">${escapeHtml(b.guests)}</dd></div>
+                        <div><dt class="font-mono-code text-[10px] uppercase text-gray-400">Date &amp; time</dt><dd class="font-bold text-[#121316]">${escapeHtml(b.date)} • ${escapeHtml(b.time)} CAT</dd></div>
+                        <div><dt class="font-mono-code text-[10px] uppercase text-gray-400">Add-ons</dt><dd class="font-bold text-[#121316]">${escapeHtml(addonText)}</dd></div>
+                        <div><dt class="font-mono-code text-[10px] uppercase text-gray-400">Total</dt><dd class="font-bold text-[#121316]">${Number(b.total || 0).toLocaleString()} RWF</dd></div>
+                        <div><dt class="font-mono-code text-[10px] uppercase text-gray-400">Booked for</dt><dd class="font-bold text-[#121316]">${escapeHtml(b.name || '—')}</dd></div>
+                    </dl>
+                    <div class="mt-4 pt-3 border-t border-gray-200 flex items-center justify-between">
+                        <span class="font-mono-code text-[10px] text-gray-400">Created ${escapeHtml(new Date(b.createdAt).toLocaleString())}</span>
+                        <a href="https://wa.me/250780989988?text=${encodeURIComponent(`Hello Galaxy Gaming Arcade, I would like to follow up on booking ${b.reference}.`)}" target="_blank" rel="noopener" class="font-mono-code text-[11px] font-bold text-amber-700 hover:underline">Follow up on WhatsApp →</a>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderMyBookings(items) {
+            const body = document.getElementById('myBookingsBody');
+            if (!body) return;
+            if (!items.length) {
+                body.innerHTML = `
+                    <div class="text-center py-10">
+                        <i data-lucide="ticket" class="w-10 h-10 mx-auto text-gray-300"></i>
+                        <p class="font-display font-bold text-[#121316] mt-3">No bookings yet</p>
+                        <p class="font-mono-code text-xs text-gray-500 mt-1">Reserve a session and it will appear here automatically.</p>
+                        <button type="button" onclick="closeMyBookings(); scrollToSection('booking-calculator')" class="btn-primary mt-4 px-5 py-2.5 rounded-lg text-sm">Book a Session</button>
+                    </div>`;
+            } else {
+                body.innerHTML = items.map(bookingCard).join('');
+            }
+            if (window.lucide) lucide.createIcons();
+        }
+
+        async function refreshMyBookings() {
+            const body = document.getElementById('myBookingsBody');
+            if (body) body.innerHTML = '<p class="font-mono-code text-xs text-gray-500 py-6 text-center">Loading your bookings…</p>';
+            try {
+                const data = await API.get('/api/bookings/mine');
+                currentMyBookings = data.items || [];
+                renderMyBookings(currentMyBookings);
+            } catch (err) {
+                if (body) {
+                    body.innerHTML = `<div class="p-4 rounded-lg bg-red-50 border border-red-500 font-mono-code text-xs text-red-800">${escapeHtml(err.message)}</div>`;
+                }
+            }
+        }
+
+        async function claimBooking() {
+            const input = document.getElementById('claimRefInput');
+            const statusEl = document.getElementById('claimStatus');
+            const reference = (input.value || '').trim();
+            if (!reference) {
+                statusEl.textContent = 'Enter the reference shown on your reservation pass (e.g. #GLX-1234).';
+                statusEl.className = 'font-mono-code text-xs text-red-600 mt-2';
+                return;
+            }
+            statusEl.textContent = 'Linking…';
+            statusEl.className = 'font-mono-code text-xs text-gray-500 mt-2';
+            try {
+                await API.post('/api/bookings/claim', { reference });
+                statusEl.textContent = 'Booking linked to your account ✓';
+                statusEl.className = 'font-mono-code text-xs text-emerald-700 mt-2';
+                input.value = '';
+                await refreshMyBookings();
+            } catch (err) {
+                statusEl.textContent = err.message;
+                statusEl.className = 'font-mono-code text-xs text-red-600 mt-2';
+            }
+        }
+
+        function initAuthUI() {
+            // Close dropdowns when clicking outside.
+            document.addEventListener('click', (e) => {
+                const menu = document.getElementById('accountMenu');
+                if (menu && !menu.contains(e.target)) toggleAccountMenu(true);
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key !== 'Escape') return;
+                closeAuthModal();
+                closeMyBookings();
+                toggleAccountMenu(true);
+            });
+
+            const bind = () => {
+                if (!window.ArcadeAuth) return;
+                window.ArcadeAuth.subscribe(renderAuthState);
+            };
+            if (window.ArcadeAuth) bind();
+            else window.addEventListener('arcade-auth-ready', bind);
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initAuthUI);
+        } else {
+            initAuthUI();
         }
     </script>
 </body>

@@ -1,0 +1,15 @@
+{
+  "auth": {
+    "providers": {
+      "emailPassword": true,
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "Galaxy Gaming Arcade",
+        "supportEmail": "byiringirinnocent8@gmail.com",
+        "authorizedRedirectUris": [
+          "https://arcade-f78a5.firebaseapp.com/__/auth/handler",
+          "http://localhost"
+        ]
+      }
+    }
+  }
+}

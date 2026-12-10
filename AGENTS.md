@@ -1,0 +1,123 @@
+# Galaxy Gaming Arcade — coding agent context
+
+Galaxy Gaming Arcade (also branded **Galaxy Gamers**) is a marketing + booking
+site for a real gaming lounge on SH 6 Ave, Huye (Butare), Rwanda — near Huye
+Market, Instagram `@galaxy_arcadians_`.
+
+It is a **no-build, plain-HTML site served by a small Express API**. There is no
+bundler, no framework and no client-side router: `public/index.html` is the whole
+front-end, and `server.js` is the whole back-end.
+
+This file is the map and the rules. For what is *true right now* — what is
+verified, what is done, what is still open — read [`docs/STATUS.md`](docs/STATUS.md).
+
+## Commands
+
+```bash
+npm install          # installs express + firebase-admin
+npm start            # node --env-file-if-exists=.env server.js   → http://localhost:3000
+npm run dev          # same, with --watch for auto-restart
+```
+
+There is no test runner, no linter and no CI. A change is "verified" by calling
+the endpoint or loading the page. See `docs/STATUS.md` for the current state.
+
+The Firebase CLI is used ad-hoc (no global install needed):
+
+```bash
+npx -y firebase-tools@latest apps:list --project arcade-f78a5
+npx -y firebase-tools@latest apps:sdkconfig WEB <appId> --project arcade-f78a5
+npx -y firebase-tools@latest deploy --only auth --project arcade-f78a5
+```
+
+## Layout
+
+| Path | What it is |
+|------|------------|
+| `server.js` | Express app: every API route, static serving, central error handler |
+| `src/venue.js` | Venue open/closed logic, station catalogue, **server-authoritative pricing** |
+| `src/store.js` | JSON-file persistence for bookings / reviews / gallery (in-memory cache + atomic writes) |
+| `src/firebase.js` | Lazy Firebase Admin bootstrap, `verifyIdToken`, `isConfigured` |
+| `src/auth.js` | `bearerToken`, `optionalUser` / `requireUser` / `requireAdmin`, admin allowlist |
+| `public/index.html` | The entire public site — one file, inline `<style>` and inline JS |
+| `public/admin.html` | Separate `/admin` dashboard (admin allowlist only) |
+| `public/firebase-auth.js` | Client auth (ES module from the Firebase CDN), exposes `window.ArcadeAuth` |
+| `public/firebase-config.js` | `window.__FIREBASE_CONFIG__` — the public web config |
+| `data/*.json` | `bookings.json` (git-ignored), `reviews.json`, `gallery.json` |
+| `firebase.json` | Auth-provider config for `firebase deploy --only auth` |
+| `.env.example` | Documents every server variable; copy to `.env` |
+
+## Architecture rules
+
+- **The server owns money.** `venue.buildBooking()` recomputes every subtotal,
+  discount and total in RWF. The browser only sends intent (mode, guests, station,
+  hours, addons). Never trust a price from the client, and never duplicate the
+  pricing maths in the front-end.
+- **The front-end is one file and stays one file.** `public/index.html` carries
+  Tailwind (CDN), Lucide, QRCode.js and all of its own JS. Do not introduce a build
+  step, a bundler or a second stylesheet.
+- **Firebase Admin must stay lazy.** `src/firebase.js` only loads the SDK inside
+  `ensureFirebaseAdmin()`, so the server boots and guest bookings keep working with
+  an empty `.env`. Do not move `admin.initializeApp()` to module top level.
+- **Auth guards fail closed.** A request carrying a token is rejected (401) when the
+  server has no credentials, rather than being silently treated as a guest. Only
+  routes wrapped in `auth.optionalUser` tolerate an absent/absent-verifiable token.
+- **Guest booking is a product decision, not an oversight.** Anyone can book without
+  signing in; signing in unlocks "My Bookings" and lets a guest *claim* a booking
+  they already made, by reference. Keep `POST /api/bookings` on `optionalUser`.
+- **Admin is an email allowlist, not a role table.** `ADMIN_EMAILS` (comma-separated)
+  is the only source of admin truth; `isAdmin` is computed per request in
+  `src/auth.js`. There is no admin flag in the data files.
+- **References are normalised, not trusted.** `store.normalizeReference()` strips a
+  leading `#` and upper-cases, so `#glx-1234` and `GLX-1234` are the same booking.
+- **`data/` is single-process state.** The store keeps an in-memory cache and writes
+  whole files via a temp file + rename. Editing a `data/*.json` by hand has no effect
+  until the server restarts, and running two servers against one `data/` directory
+  will lose writes.
+
+## Environment
+
+Only Firebase Admin credentials are needed for sign-in; everything else has a
+working default.
+
+| Variable | Required for | Notes |
+|----------|--------------|-------|
+| `FIREBASE_PROJECT_ID` | verifying sign-ins | `arcade-f78a5` |
+| `FIREBASE_CLIENT_EMAIL` | verifying sign-ins | service-account email |
+| `FIREBASE_PRIVATE_KEY` | verifying sign-ins | the PEM key; `\n` escapes are accepted |
+| `ADMIN_EMAILS` | `/admin` and admin API | comma-separated; currently the owner's Gmail |
+| `PORT` | — | defaults to 3000 |
+
+The client half of Firebase lives in `public/firebase-config.js` and is public by
+design (it only identifies the project). The server half is secret and lives in
+`.env`, which is git-ignored.
+
+## Firebase
+
+- Project `arcade-f78a5`, web app `galaxyarcadians`.
+- Providers **Google** and **Email/Password** are enabled via
+  `firebase deploy --only auth` (see `firebase.json`); the console is not needed to
+  keep them in sync.
+- New deployments must add their domain under **Authentication → Settings →
+  Authorized domains** (`localhost` and `*.firebaseapp.com` already work).
+- The client loads the SDK as ES modules straight from
+  `https://www.gstatic.com/firebasejs/10.12.5/…`, so a build-free app can use it.
+
+## Front-end sections
+
+Anchors in `public/index.html`, in page order: `#experiences` (four floor zones),
+`#game-night-package`, `#booking-calculator`, `#games-lounge`, `#reviews`,
+`#gallery-events`, `#hours-location`. Header nav, mobile menu and footer all link to
+these.
+
+Two details that surprise people:
+
+- **Gallery images are generated, not stored.** `data/gallery.json` holds a text
+  `prompt` per item, and `galleryImageUrl()` builds a
+  `https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=…&image_size=…`
+  URL at render time. There are no image files in the repository, and the gallery
+  needs that service to be reachable.
+- **The design is a pixel-perfect port** of
+  `C:\Users\EKHS\Desktop\galaxy_gaming_arcade_huye_rwanda.html`. When changing
+  layout, keep the editorial theme: alabaster `#FAF9F6`, obsidian `#121316`,
+  gold `#D97706`, hard 1.5px borders and offset "hard shadow" cards.
