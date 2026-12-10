@@ -1,0 +1,1934 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galaxy Gaming Arcade | Premier Gaming Lounge &amp; Entertainment in Huye, Rwanda</title>
+    <meta name="description" content="Galaxy Gaming Arcade (Galaxy Gamers) on SH 6 Ave near Huye Market (i Huye kwisoko mu mujyi). PlayStation 5, Forza Horizon Racing Simulators, VR, Billiards, Darts, Drinks & Game Night Packages.">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- QRCode.js for scannable reservation passes -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <!-- Editorial & Technical Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-alabaster: #FAF9F6;
+            --surface-white: #FFFFFF;
+            --obsidian: #121316;
+            --slate-muted: #4B5563;
+            --gold-accent: #D97706;
+            --amber-bright: #F59E0B;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-alabaster);
+            color: var(--obsidian);
+            background-image: radial-gradient(rgba(18, 19, 22, 0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .font-mono-code {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* High-craft architectural structural cards */
+        .editorial-card {
+            background-color: var(--surface-white);
+            border: 1.5px solid var(--obsidian);
+            box-shadow: 4px 4px 0px var(--obsidian);
+            transition: transform 0.16s ease, box-shadow 0.16s ease;
+        }
+
+        .editorial-card:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px var(--obsidian);
+        }
+
+        .editorial-card-static {
+            background-color: var(--surface-white);
+            border: 1.5px solid var(--obsidian);
+            box-shadow: 4px 4px 0px var(--obsidian);
+        }
+
+        .btn-primary {
+            background-color: var(--obsidian);
+            color: #FFFFFF;
+            border: 1.5px solid var(--obsidian);
+            box-shadow: 3px 3px 0px var(--gold-accent);
+            font-weight: 700;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #1F2229;
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0px var(--gold-accent);
+        }
+
+        .btn-primary:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px var(--gold-accent);
+        }
+
+        .btn-gold {
+            background-color: var(--amber-bright);
+            color: var(--obsidian);
+            border: 1.5px solid var(--obsidian);
+            box-shadow: 3px 3px 0px var(--obsidian);
+            font-weight: 700;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .btn-gold:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 5px 5px 0px var(--obsidian);
+        }
+
+        .btn-gold:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px var(--obsidian);
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF9F6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #121316;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-300 selection:text-black">
+
+    <!-- 1. TOP ANNOUNCEMENT & LIVE VENUE STATUS BAR -->
+    <div class="bg-[#121316] text-white border-b border-black text-xs font-mono-code">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <!-- Live Venue Status Pill -->
+            <div class="flex items-center gap-2.5">
+                <span id="statusIndicatorDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span id="liveStatusText" class="font-semibold tracking-wide text-emerald-300">CHECKING HUYE HOURS (CAT)...</span>
+                <span class="hidden md:inline text-gray-500">|</span>
+                <span class="hidden md:inline text-gray-300">SH 6 Ave • Near Huye Market (<em>i Huye kwisoko mu mujyi</em>)</span>
+            </div>
+
+            <!-- Direct Contact & Social Bar -->
+            <div class="flex items-center gap-4">
+                <a href="https://wa.me/250780989988" target="_blank" rel="noopener" class="hover:text-amber-400 transition-colors flex items-center gap-1.5 font-medium">
+                    <i data-lucide="phone" class="w-3.5 h-3.5 text-amber-400"></i>
+                    <span>+250 780 989 988</span>
+                </a>
+                <span class="text-gray-600">|</span>
+                <a href="https://instagram.com/galaxy_arcadians_" target="_blank" rel="noopener" class="hover:text-amber-400 transition-colors flex items-center gap-1.5 font-medium">
+                    <i data-lucide="instagram" class="w-3.5 h-3.5 text-amber-400"></i>
+                    <span>@galaxy_arcadians_</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. STICKY NAVIGATION HEADER -->
+    <header class="sticky top-0 z-40 bg-[#FAF9F6]/95 backdrop-blur-md border-b-[1.5px] border-[#121316]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Identity -->
+            <a href="#" class="flex items-center gap-3.5 group">
+                <div class="w-11 h-11 bg-[#121316] text-amber-400 border-[1.5px] border-[#121316] shadow-[3px_3px_0px_#D97706] flex items-center justify-center rounded-lg group-hover:-translate-y-0.5 transition-transform">
+                    <i data-lucide="gamepad-2" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-[#121316]">GALAXY GAMING ARCADE</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs font-mono-code text-gray-600">
+                        <span>Huye, Rwanda</span>
+                        <span>•</span>
+                        <span class="text-amber-700 font-semibold">4.8★ Google (23)</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-gray-800">
+                <a href="#experiences" class="hover:text-amber-700 transition-colors">Experiences</a>
+                <a href="#game-night-package" class="hover:text-amber-700 transition-colors">Game Night Package</a>
+                <a href="#games-lounge" class="hover:text-amber-700 transition-colors">Games &amp; Lounge</a>
+                <a href="#gallery-events" class="hover:text-amber-700 transition-colors">Gallery &amp; Events</a>
+                <a href="#reviews" class="hover:text-amber-700 transition-colors">Reviews</a>
+                <a href="#hours-location" class="hover:text-amber-700 transition-colors">Hours &amp; Location</a>
+            </nav>
+
+            <!-- Primary CTA & Mobile Menu Button -->
+            <div class="flex items-center gap-3">
+                <a href="#booking-calculator" class="btn-primary px-4 sm:px-5 py-2.5 rounded-lg text-xs sm:text-sm flex items-center gap-2">
+                    <i data-lucide="calendar-check" class="w-4 h-4 text-amber-400"></i>
+                    <span>Book a Session</span>
+                </a>
+                <button type="button" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="lg:hidden p-2.5 border-[1.5px] border-[#121316] bg-white rounded-lg">
+                    <i data-lucide="menu" id="mobileMenuIcon" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobileNavDrawer" class="hidden lg:hidden bg-white border-t-[1.5px] border-[#121316] px-4 py-4 space-y-3 font-semibold text-sm">
+            <a href="#experiences" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-amber-700">Experiences &amp; Floor Zones</a>
+            <a href="#game-night-package" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-amber-700">Game Night Experience Package (5,000 RWF)</a>
+            <a href="#games-lounge" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-amber-700">Games, Simulators &amp; Lounge</a>
+            <a href="#gallery-events" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-amber-700">Gallery &amp; Events (@galaxy_arcadians_)</a>
+            <a href="#reviews" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-amber-700">Verified Guest Reviews (4.8★)</a>
+            <a href="#hours-location" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-amber-700">Operating Hours &amp; SH 6 Ave Directions</a>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <!-- 3. HERO SECTION -->
+        <section id="experiences" class="py-12 md:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Left Editorial Copy -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-white border-[1.5px] border-[#121316] font-mono-code text-xs font-semibold shadow-[2px_2px_0px_#121316]">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-600"></i>
+                            SH 6 Ave, Butare • Near Huye Market
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-amber-100 border-[1.5px] border-[#121316] font-mono-code text-xs font-semibold">
+                            <i data-lucide="star" class="w-3.5 h-3.5 text-amber-600 fill-amber-500"></i>
+                            4.8★ Google Rating (23 Reviews)
+                        </span>
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight leading-[1.08] text-[#121316]">
+                        Huye’s Premier Gaming Lounge &amp; Social Entertainment Venue.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-gray-700 leading-relaxed max-w-2xl">
+                        Located right by Huye Market (<strong><em>i Huye kwisoko mu mujyi</em></strong>) on SH 6 Ave, <strong>Galaxy Gaming Arcade</strong> (<em>Galaxy Gamers</em>) brings together next-gen PlayStation 5 titles, force-feedback Forza Horizon racing rigs, Virtual Reality pods, full-size billiards tables, darts, and cold refreshments—open <strong>24 hours every Saturday</strong>.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#booking-calculator" class="btn-primary px-6 py-3.5 rounded-lg text-sm sm:text-base flex items-center gap-2.5">
+                            <i data-lucide="ticket" class="w-5 h-5 text-amber-400"></i>
+                            <span>Reserve Your Session</span>
+                        </a>
+                        <a href="#game-night-package" class="btn-gold px-6 py-3.5 rounded-lg text-sm sm:text-base flex items-center gap-2">
+                            <span>Explore Game Night Package</span>
+                            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+
+                    <!-- Trust & Venue Highlights Strip -->
+                    <div class="pt-6 border-t border-gray-300 grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono-code">
+                        <div>
+                            <span class="text-xs text-gray-500 block">ESTABLISHED</span>
+                            <span class="font-bold text-sm text-[#121316]">August 2026</span>
+                        </div>
+                        <div>
+                            <span class="text-xs text-gray-500 block">SATURDAY HOURS</span>
+                            <span class="font-bold text-sm text-amber-700">Open 24 Hours</span>
+                        </div>
+                        <div>
+                            <span class="text-xs text-gray-500 block">GROUP PACKAGE</span>
+                            <span class="font-bold text-sm text-[#121316]">From 5,000 RWF</span>
+                        </div>
+                        <div>
+                            <span class="text-xs text-gray-500 block">DIRECT DESK</span>
+                            <span class="font-bold text-sm text-[#121316]">+250 780 989 988</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Architectural Floor-Zone Preview Card -->
+                <div class="lg:col-span-5">
+                    <div class="editorial-card-static rounded-xl p-5 sm:p-6 bg-white">
+                        <div class="flex items-center justify-between border-b-[1.5px] border-[#121316] pb-3.5 mb-5">
+                            <div>
+                                <span class="font-mono-code text-[11px] font-bold uppercase tracking-wider text-amber-700 block">VENUE ARCHITECTURE</span>
+                                <h2 class="font-display font-bold text-lg text-[#121316]">Four Dedicated Entertainment Zones</h2>
+                            </div>
+                            <span class="px-2.5 py-1 bg-[#121316] text-amber-400 font-mono-code text-xs font-bold rounded">SH 6 AVE</span>
+                        </div>
+
+                        <div class="space-y-3.5">
+                            <!-- Zone 01 -->
+                            <div class="p-3.5 rounded-lg border-[1.5px] border-[#121316] bg-[#FAF9F6] flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-lg bg-[#121316] text-amber-400 flex items-center justify-center shrink-0">
+                                    <i data-lucide="monitor-play" class="w-5 h-5"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between">
+                                        <h3 class="font-bold text-sm text-[#121316]">01. Console &amp; Pro Sim Arena</h3>
+                                        <span class="font-mono-code text-[11px] font-semibold text-gray-600">PS5 + WHEEL</span>
+                                    </div>
+                                    <p class="text-xs text-gray-600 mt-1">4K PlayStation stations featuring EA FC, NBA 2K26 &amp; GTA V alongside full-cockpit Forza Horizon steering wheel &amp; pedal rigs.</p>
+                                </div>
+                            </div>
+
+                            <!-- Zone 02 -->
+                            <div class="p-3.5 rounded-lg border-[1.5px] border-[#121316] bg-[#FAF9F6] flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-lg bg-amber-400 text-[#121316] border border-[#121316] flex items-center justify-center shrink-0">
+                                    <i data-lucide="glasses" class="w-5 h-5"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between">
+                                        <h3 class="font-bold text-sm text-[#121316]">02. Virtual Reality (VR) Pod</h3>
+                                        <span class="font-mono-code text-[11px] font-semibold text-gray-600">360° VR</span>
+                                    </div>
+                                    <p class="text-xs text-gray-600 mt-1">Room-scale immersive VR experiences built for solo thrill-seekers, student hangouts, and competitive party challenges.</p>
+                                </div>
+                            </div>
+
+                            <!-- Zone 03 -->
+                            <div class="p-3.5 rounded-lg border-[1.5px] border-[#121316] bg-[#FAF9F6] flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-lg bg-[#121316] text-white flex items-center justify-center shrink-0">
+                                    <i data-lucide="circle-dot" class="w-5 h-5 text-amber-400"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between">
+                                        <h3 class="font-bold text-sm text-[#121316]">03. Billiards, Darts &amp; Card Lounge</h3>
+                                        <span class="font-mono-code text-[11px] font-semibold text-gray-600">TABLES</span>
+                                    </div>
+                                    <p class="text-xs text-gray-600 mt-1">Full-size billiards/pool tables, competitive darts boards, and dedicated card tables for relaxed social sessions.</p>
+                                </div>
+                            </div>
+
+                            <!-- Zone 04 -->
+                            <div class="p-3.5 rounded-lg border-[1.5px] border-[#121316] bg-[#FAF9F6] flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-900 border border-[#121316] flex items-center justify-center shrink-0">
+                                    <i data-lucide="cup-soda" class="w-5 h-5"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between">
+                                        <h3 class="font-bold text-sm text-[#121316]">04. Refreshment Bar &amp; Event Space</h3>
+                                        <span class="font-mono-code text-[11px] font-semibold text-gray-600">ON-SITE</span>
+                                    </div>
+                                    <p class="text-xs text-gray-600 mt-1">Chilled soft drinks, water, alcoholic beverages, and snacks—hosting weekend hangouts and evening social events.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-gray-200 flex items-center justify-between text-xs font-mono-code">
+                            <span class="text-gray-600">Host: <strong>GALAXY GAMING ARCADES</strong></span>
+                            <a href="#booking-calculator" class="font-bold text-amber-700 hover:underline">Select a Zone →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SIGNATURE "GAME NIGHT EXPERIENCE" PACKAGE SHOWCASE -->
+        <section id="game-night-package" class="py-16 md:py-20 bg-[#121316] text-white border-y-[1.5px] border-[#121316]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+                    <div class="max-w-2xl">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-amber-400 text-[#121316] font-mono-code text-xs font-bold">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> SIGNATURE CURATED EXPERIENCE
+                        </span>
+                        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mt-4 tracking-tight">
+                            The Game Night Experience Package
+                        </h2>
+                        <p class="text-gray-300 text-sm sm:text-base mt-3 leading-relaxed">
+                            Designed for couples, university squads, birthdays, and weekend nights out in Huye. Rotate seamlessly across five curated activities over <strong>2 to 3 hours</strong>—with drinks included and automatic group discounts.
+                        </p>
+                    </div>
+
+                    <div class="bg-[#1B1D22] border-[1.5px] border-amber-400 p-5 rounded-xl shrink-0">
+                        <span class="font-mono-code text-xs text-gray-400 block">STARTING RATE</span>
+                        <div class="flex items-baseline gap-2 mt-1">
+                            <span class="font-display text-3xl sm:text-4xl font-bold text-amber-400">5,000 RWF</span>
+                            <span class="font-mono-code text-xs text-gray-300">/ guest</span>
+                        </div>
+                        <span class="font-mono-code text-[11px] text-emerald-400 mt-1 block">✓ Soft drink or bottled water included</span>
+                    </div>
+                </div>
+
+                <!-- 5-Step Curated Itinerary Timeline -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-10">
+                    <!-- Step 1 -->
+                    <div class="bg-[#1B1D22] border border-gray-700 hover:border-amber-400 transition-colors rounded-xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between font-mono-code text-xs mb-3">
+                                <span class="px-2 py-0.5 bg-amber-400 text-black font-bold rounded">STAGE 01</span>
+                                <span class="text-amber-300 font-semibold">30 MINS</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-white">Console Gaming</h3>
+                            <p class="text-xs text-gray-400 mt-2 leading-relaxed">
+                                Head-to-head matches on PlayStation 5 featuring EA FC, NBA 2K26, or GTA V lounge sessions.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-gray-800 font-mono-code text-[11px] text-gray-400">
+                            PS5 Arena • 4K Displays
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="bg-[#1B1D22] border border-gray-700 hover:border-amber-400 transition-colors rounded-xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between font-mono-code text-xs mb-3">
+                                <span class="px-2 py-0.5 bg-amber-400 text-black font-bold rounded">STAGE 02</span>
+                                <span class="text-amber-300 font-semibold">30 MINS</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-white">Arcade Challenge</h3>
+                            <p class="text-xs text-gray-400 mt-2 leading-relaxed">
+                                High-energy arcade competition and Forza Horizon racing wheel time-trials to test your group’s reflexes.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-gray-800 font-mono-code text-[11px] text-gray-400">
+                            Leaderboard Bracket
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="bg-[#1B1D22] border border-gray-700 hover:border-amber-400 transition-colors rounded-xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between font-mono-code text-xs mb-3">
+                                <span class="px-2 py-0.5 bg-amber-400 text-black font-bold rounded">STAGE 03</span>
+                                <span class="text-amber-300 font-semibold">30 MINS</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-white">Pool / Billiards</h3>
+                            <p class="text-xs text-gray-400 mt-2 leading-relaxed">
+                                Reserved billiards table time for singles or doubles 8-ball frames with full cue and chalk setup.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-gray-800 font-mono-code text-[11px] text-gray-400">
+                            Full-Size Billiards Table
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="bg-[#1B1D22] border border-gray-700 hover:border-amber-400 transition-colors rounded-xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between font-mono-code text-xs mb-3">
+                                <span class="px-2 py-0.5 bg-amber-400 text-black font-bold rounded">STAGE 04</span>
+                                <span class="text-amber-300 font-semibold">15 MINS</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-white">Darts Experience</h3>
+                            <p class="text-xs text-gray-400 mt-2 leading-relaxed">
+                                Fast-paced group darts round to settle tie-breakers and rack up points before the social break.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-gray-800 font-mono-code text-[11px] text-gray-400">
+                            Lounge Darts Zone
+                        </div>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div class="bg-[#1B1D22] border border-gray-700 hover:border-amber-400 transition-colors rounded-xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between font-mono-code text-xs mb-3">
+                                <span class="px-2 py-0.5 bg-emerald-400 text-black font-bold rounded">STAGE 05</span>
+                                <span class="text-emerald-300 font-semibold">20 MINS</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-white">Refreshment Break</h3>
+                            <p class="text-xs text-gray-400 mt-2 leading-relaxed">
+                                Wind down with your included cold soft drink or water—with optional snack platters and drinks available.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-gray-800 font-mono-code text-[11px] text-emerald-400">
+                            Drink Included
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add-Ons & Squad Group Discount Tiers -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                    <!-- Optional Add-Ons Card -->
+                    <div class="lg:col-span-6 bg-[#1B1D22] border border-gray-700 rounded-xl p-6 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-white flex items-center gap-2">
+                                <i data-lucide="plus-circle" class="w-5 h-5 text-amber-400"></i>
+                                Included Refreshments &amp; Optional Add-Ons
+                            </h3>
+                            <p class="text-xs text-gray-400 mt-1">Customize your group session when reserving online or at the SH 6 Ave desk.</p>
+
+                            <div class="mt-4 space-y-2.5 font-mono-code text-xs">
+                                <div class="flex items-center justify-between p-3 rounded-lg bg-black/50 border border-gray-800">
+                                    <span class="text-gray-200">Soft Drink or Bottled Water</span>
+                                    <span class="text-emerald-400 font-bold">INCLUDED</span>
+                                </div>
+                                <div class="flex items-center justify-between p-3 rounded-lg bg-black/50 border border-gray-800">
+                                    <span class="text-gray-200">Alcoholic Beverages Upgrade</span>
+                                    <span class="text-amber-400 font-bold">+1,500 RWF / guest</span>
+                                </div>
+                                <div class="flex items-center justify-between p-3 rounded-lg bg-black/50 border border-gray-800">
+                                    <span class="text-gray-200">Lounge Snacks &amp; Bites</span>
+                                    <span class="text-amber-400 font-bold">+3,500 RWF / guest</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Group / Squad Discounts Card -->
+                    <div class="lg:col-span-6 bg-[#1B1D22] border border-gray-700 rounded-xl p-6 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-white flex items-center gap-2">
+                                <i data-lucide="users" class="w-5 h-5 text-amber-400"></i>
+                                Automatic Group &amp; Squad Discounts
+                            </h3>
+                            <p class="text-xs text-gray-400 mt-1">Bringing the whole class, dorm, or office crew? Discounts apply automatically by headcount.</p>
+
+                            <div class="grid grid-cols-3 gap-3 mt-4 font-mono-code">
+                                <div class="p-3.5 rounded-lg bg-black/50 border border-gray-700 text-center">
+                                    <span class="text-xs text-gray-400 block">5+ GUESTS</span>
+                                    <span class="text-xl font-bold text-amber-400 mt-1 block">-2% OFF</span>
+                                    <span class="text-[11px] text-gray-400 mt-1 block">Small Squad</span>
+                                </div>
+                                <div class="p-3.5 rounded-lg bg-black/50 border border-amber-400/60 text-center">
+                                    <span class="text-xs text-gray-400 block">10+ GUESTS</span>
+                                    <span class="text-xl font-bold text-amber-400 mt-1 block">-5% OFF</span>
+                                    <span class="text-[11px] text-gray-400 mt-1 block">Group Hangout</span>
+                                </div>
+                                <div class="p-3.5 rounded-lg bg-black/50 border border-emerald-400/60 text-center">
+                                    <span class="text-xs text-gray-400 block">20+ GUESTS</span>
+                                    <span class="text-xl font-bold text-emerald-400 mt-1 block">-10% OFF</span>
+                                    <span class="text-[11px] text-gray-400 mt-1 block">Full Party</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-gray-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                            <span class="text-xs text-gray-400 font-mono-code">Available daily &amp; during Saturday 24H nights</span>
+                            <button type="button" onclick="selectBookingMode('package'); scrollToSection('booking-calculator');" class="btn-gold px-4 py-2 rounded-lg text-xs font-mono-code">
+                                Configure Group Package →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. INTERACTIVE SESSION & PACKAGE BOOKING CALCULATOR + INSTANT WHATSAPP RESERVATION BUILDER -->
+        <section id="booking-calculator" class="py-16 md:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-10">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-white border-[1.5px] border-[#121316] font-mono-code text-xs font-bold shadow-[2px_2px_0px_#121316]">
+                    <i data-lucide="calculator" class="w-3.5 h-3.5 text-amber-600"></i> LIVE BOOKING &amp; RATE CALCULATOR
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold mt-4 tracking-tight text-[#121316]">
+                    Reserve Your Station or Group Package
+                </h2>
+                <p class="text-gray-700 text-sm sm:text-base mt-2">
+                    Calculate exact RWF totals with automatic group discounts, generate a scannable arrival pass, and send your booking directly to our SH 6 Ave desk via WhatsApp (<strong>+250 780 989 988</strong>).
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left 7 Columns: Interactive Controls -->
+                <div class="lg:col-span-7">
+                    <div class="editorial-card-static rounded-xl p-6 sm:p-8 bg-white">
+                        <!-- Mode Switcher Tabs -->
+                        <div class="mb-6">
+                            <label class="block font-mono-code text-xs font-bold text-gray-700 uppercase mb-2">1. Choose Booking Type</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <button type="button" id="modePackageBtn" onclick="selectBookingMode('package')" class="p-3.5 rounded-lg border-[1.5px] border-[#121316] bg-[#121316] text-white text-left transition-all">
+                                    <div class="flex items-center justify-between font-mono-code text-xs">
+                                        <span class="font-bold text-amber-400">GAME NIGHT PACKAGE</span>
+                                        <span class="bg-amber-400 text-black px-1.5 py-0.5 rounded font-bold">5,000 RWF</span>
+                                    </div>
+                                    <p class="text-xs text-gray-300 mt-1">2–3 Hr All-Access Rotation + Drink Included</p>
+                                </button>
+
+                                <button type="button" id="modeStationBtn" onclick="selectBookingMode('station')" class="p-3.5 rounded-lg border-[1.5px] border-[#121316] bg-[#FAF9F6] text-[#121316] text-left hover:bg-amber-50 transition-all">
+                                    <div class="flex items-center justify-between font-mono-code text-xs">
+                                        <span class="font-bold">INDIVIDUAL STATION</span>
+                                        <span class="bg-gray-200 text-black px-1.5 py-0.5 rounded font-bold">HOURLY</span>
+                                    </div>
+                                    <p class="text-xs text-gray-600 mt-1">PS5, Forza Racing Wheel, VR, Pool or Darts</p>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Conditional Individual Station Selector -->
+                        <div id="stationOptionsWrapper" class="hidden mb-6 space-y-4 p-4 rounded-xl bg-[#FAF9F6] border-[1.5px] border-[#121316]">
+                            <div>
+                                <label class="block font-mono-code text-xs font-bold text-gray-700 uppercase mb-2">Select Station / Table</label>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                    <button type="button" onclick="selectStation('PlayStation 5 (EA FC / NBA 2K26 / GTA V)', 1500)" class="station-choice-btn active p-3 rounded-lg border-[1.5px] border-[#121316] bg-amber-100 text-left font-mono-code text-xs">
+                                        <div class="font-bold flex justify-between">
+                                            <span>PlayStation 5 Pod</span>
+                                            <span>1,500 RWF/hr</span>
+                                        </div>
+                                        <span class="text-[11px] text-gray-600 block mt-0.5">EA FC, NBA 2K26, GTA V</span>
+                                    </button>
+
+                                    <button type="button" onclick="selectStation('Forza Horizon Racing Simulator', 2500)" class="station-choice-btn p-3 rounded-lg border-[1.5px] border-[#121316] bg-white text-left font-mono-code text-xs hover:bg-gray-50">
+                                        <div class="font-bold flex justify-between">
+                                            <span>Forza Racing Wheel</span>
+                                            <span>2,500 RWF/hr</span>
+                                        </div>
+                                        <span class="text-[11px] text-gray-600 block mt-0.5">Steering Wheel + Pedals Rig</span>
+                                    </button>
+
+                                    <button type="button" onclick="selectStation('Virtual Reality (VR) Pod', 3000)" class="station-choice-btn p-3 rounded-lg border-[1.5px] border-[#121316] bg-white text-left font-mono-code text-xs hover:bg-gray-50">
+                                        <div class="font-bold flex justify-between">
+                                            <span>Virtual Reality (VR)</span>
+                                            <span>3,000 RWF/hr</span>
+                                        </div>
+                                        <span class="text-[11px] text-gray-600 block mt-0.5">Immersive 360° VR Headset</span>
+                                    </button>
+
+                                    <button type="button" onclick="selectStation('Billiards / Pool & Darts Table', 1500)" class="station-choice-btn p-3 rounded-lg border-[1.5px] border-[#121316] bg-white text-left font-mono-code text-xs hover:bg-gray-50">
+                                        <div class="font-bold flex justify-between">
+                                            <span>Billiards / Pool Table</span>
+                                            <span>1,500 RWF/hr</span>
+                                        </div>
+                                        <span class="text-[11px] text-gray-600 block mt-0.5">Full-Size Pool, Darts &amp; Cards</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block font-mono-code text-xs font-bold text-gray-700 uppercase mb-2">Duration (Hours)</label>
+                                <div class="grid grid-cols-4 gap-2 font-mono-code text-xs">
+                                    <button type="button" onclick="selectHours(1)" class="hours-choice-btn active py-2 border-[1.5px] border-[#121316] rounded-lg bg-[#121316] text-white font-bold">1 Hr</button>
+                                    <button type="button" onclick="selectHours(2)" class="hours-choice-btn py-2 border-[1.5px] border-[#121316] rounded-lg bg-white font-bold">2 Hrs</button>
+                                    <button type="button" onclick="selectHours(3)" class="hours-choice-btn py-2 border-[1.5px] border-[#121316] rounded-lg bg-white font-bold">3 Hrs</button>
+                                    <button type="button" onclick="selectHours(5)" class="hours-choice-btn py-2 border-[1.5px] border-[#121316] rounded-lg bg-white font-bold">5 Hrs</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Guest Count Stepper & Automatic Tier Indicator -->
+                        <div class="mb-6">
+                            <div class="flex items-center justify-between mb-2">
+                                <label for="guestCountInput" class="font-mono-code text-xs font-bold text-gray-700 uppercase">2. Number of Guests (1 – 30)</label>
+                                <span id="discountTierBadge" class="font-mono-code text-xs font-bold px-2.5 py-0.5 rounded bg-gray-100 border border-gray-300 text-gray-700">
+                                    Standard Rate (Add 5+ for Group Discount)
+                                </span>
+                            </div>
+
+                            <div class="flex items-center gap-3">
+                                <button type="button" onclick="adjustGuests(-1)" aria-label="Decrease guests" class="w-12 h-12 rounded-lg border-[1.5px] border-[#121316] bg-[#FAF9F6] hover:bg-amber-100 font-bold text-lg flex items-center justify-center">
+                                    −
+                                </button>
+                                <input type="number" id="guestCountInput" min="1" max="30" value="4" oninput="recalculateBooking()" class="flex-1 h-12 text-center font-mono-code font-bold text-lg border-[1.5px] border-[#121316] rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                <button type="button" onclick="adjustGuests(1)" aria-label="Increase guests" class="w-12 h-12 rounded-lg border-[1.5px] border-[#121316] bg-[#FAF9F6] hover:bg-amber-100 font-bold text-lg flex items-center justify-center">
+                                    +
+                                </button>
+                            </div>
+                            <div class="flex flex-wrap gap-2 mt-2 font-mono-code text-[11px]">
+                                <button type="button" onclick="setGuests(2)" class="px-2.5 py-1 rounded border border-gray-300 bg-gray-50 hover:border-black">2 Guests (Duo)</button>
+                                <button type="button" onclick="setGuests(5)" class="px-2.5 py-1 rounded border border-gray-300 bg-gray-50 hover:border-black">5 Guests (-2%)</button>
+                                <button type="button" onclick="setGuests(10)" class="px-2.5 py-1 rounded border border-gray-300 bg-gray-50 hover:border-black">10 Guests (-5%)</button>
+                                <button type="button" onclick="setGuests(20)" class="px-2.5 py-1 rounded border border-gray-300 bg-gray-50 hover:border-black">20 Guests (-10%)</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Optional Refreshment & Snack Add-Ons -->
+                        <div class="mb-6">
+                            <label class="block font-mono-code text-xs font-bold text-gray-700 uppercase mb-2">3. Refreshments &amp; Add-Ons</label>
+                            <div class="space-y-2.5">
+                                <div class="p-3 rounded-lg border border-gray-300 bg-emerald-50/70 flex items-center justify-between">
+                                    <div class="flex items-center gap-2.5">
+                                        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-700"></i>
+                                        <span class="text-xs font-semibold text-gray-800">Soft Drink or Bottled Water (Included with Game Night Package)</span>
+                                    </div>
+                                    <span class="font-mono-code text-xs font-bold text-emerald-800">0 RWF</span>
+                                </div>
+
+                                <label class="p-3 rounded-lg border-[1.5px] border-[#121316] bg-white hover:bg-amber-50/40 flex items-center justify-between cursor-pointer">
+                                    <div class="flex items-center gap-3">
+                                        <input type="checkbox" id="addonAlcohol" onchange="recalculateBooking()" class="w-4 h-4 accent-[#121316]">
+                                        <div>
+                                            <span class="text-xs font-bold text-[#121316] block">Alcoholic Drinks Upgrade</span>
+                                            <span class="text-[11px] text-gray-500">Chilled beer or cider selection per guest</span>
+                                        </div>
+                                    </div>
+                                    <span class="font-mono-code text-xs font-bold text-amber-800">+1,500 RWF / guest</span>
+                                </label>
+
+                                <label class="p-3 rounded-lg border-[1.5px] border-[#121316] bg-white hover:bg-amber-50/40 flex items-center justify-between cursor-pointer">
+                                    <div class="flex items-center gap-3">
+                                        <input type="checkbox" id="addonSnacks" onchange="recalculateBooking()" class="w-4 h-4 accent-[#121316]">
+                                        <div>
+                                            <span class="text-xs font-bold text-[#121316] block">Lounge Snacks &amp; Bites Platter</span>
+                                            <span class="text-[11px] text-gray-500">Savory lounge snacks served during your session</span>
+                                        </div>
+                                    </div>
+                                    <span class="font-mono-code text-xs font-bold text-amber-800">+3,500 RWF / guest</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Guest Name, Date & Arrival Time -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label for="guestNameInput" class="block font-mono-code text-xs font-bold text-gray-700 uppercase mb-1">Guest / Group Name</label>
+                                <input type="text" id="guestNameInput" value="Eric Mugisha" oninput="recalculateBooking()" placeholder="Your full name" class="w-full h-11 px-3 rounded-lg border-[1.5px] border-[#121316] bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            </div>
+                            <div>
+                                <label for="bookingDateInput" class="block font-mono-code text-xs font-bold text-gray-700 uppercase mb-1">Preferred Date</label>
+                                <input type="date" id="bookingDateInput" onchange="recalculateBooking()" class="w-full h-11 px-3 rounded-lg border-[1.5px] border-[#121316] bg-white font-mono-code text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            </div>
+                            <div>
+                                <label for="bookingTimeInput" class="block font-mono-code text-xs font-bold text-gray-700 uppercase mb-1">Arrival Time (CAT)</label>
+                                <input type="time" id="bookingTimeInput" value="19:00" onchange="recalculateBooking()" class="w-full h-11 px-3 rounded-lg border-[1.5px] border-[#121316] bg-white font-mono-code text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right 5 Columns: Live Scannable Reservation Pass & Breakdown -->
+                <div class="lg:col-span-5">
+                    <div class="editorial-card-static rounded-xl p-6 bg-white">
+                        <div class="flex items-center justify-between border-b-[1.5px] border-[#121316] pb-3.5 mb-5">
+                            <div>
+                                <span class="font-mono-code text-[11px] font-bold text-amber-700 block">INSTANT RESERVATION SUMMARY</span>
+                                <h3 class="font-display font-bold text-lg text-[#121316]">Galaxy Arcade Guest Pass</h3>
+                            </div>
+                            <span id="reservationRefCode" class="font-mono-code text-xs font-bold px-2.5 py-1 bg-[#FAF9F6] border border-[#121316] rounded">#GLX-2026</span>
+                        </div>
+
+                        <!-- Guest & Schedule Details -->
+                        <div class="space-y-3 text-xs font-mono-code border-b border-dashed border-gray-300 pb-4 mb-4">
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">PRIMARY GUEST:</span>
+                                <span id="summaryGuestName" class="font-bold text-[#121316]">Eric Mugisha</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">EXPERIENCE:</span>
+                                <span id="summaryExperience" class="font-bold text-[#121316] text-right">Game Night Package (2–3 Hrs)</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">PARTY SIZE:</span>
+                                <span id="summaryGuests" class="font-bold text-[#121316]">4 Guests</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">DATE &amp; TIME:</span>
+                                <span id="summaryDateTime" class="font-bold text-[#121316]">Today • 19:00 CAT</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">VENUE:</span>
+                                <span class="font-bold text-gray-800">SH 6 Ave, Butare (Huye Market)</span>
+                            </div>
+                        </div>
+
+                        <!-- Financial Breakdown -->
+                        <div class="space-y-2 text-xs font-mono-code mb-5">
+                            <div class="flex justify-between text-gray-600">
+                                <span id="baseLineLabel">Base Rate (4 × 5,000 RWF):</span>
+                                <span id="baseSubtotalText">20,000 RWF</span>
+                            </div>
+                            <div id="addonsLineRow" class="hidden flex justify-between text-gray-600">
+                                <span id="addonsLineLabel">Add-Ons:</span>
+                                <span id="addonsSubtotalText">0 RWF</span>
+                            </div>
+                            <div id="discountLineRow" class="hidden flex justify-between text-emerald-700 font-bold">
+                                <span id="discountLineLabel">Squad Discount:</span>
+                                <span id="discountAmountText">-0 RWF</span>
+                            </div>
+                            <div class="pt-3 border-t-[1.5px] border-[#121316] flex items-baseline justify-between">
+                                <span class="font-bold text-sm text-[#121316]">ESTIMATED TOTAL:</span>
+                                <span id="grandTotalText" class="font-display font-bold text-2xl text-[#121316]">20,000 RWF</span>
+                            </div>
+                        </div>
+
+                        <!-- Scannable QR Code + Action Buttons -->
+                        <div class="p-4 rounded-xl bg-[#FAF9F6] border border-gray-300 flex items-center gap-4 mb-5">
+                            <div id="reservationQr" class="p-1.5 bg-white border border-[#121316] rounded shrink-0"></div>
+                            <div class="text-xs">
+                                <span class="font-mono-code font-bold text-[#121316] block">FRONT DESK CHECK-IN PASS</span>
+                                <p class="text-gray-600 mt-1 leading-relaxed">
+                                    Present this QR code upon arrival at SH 6 Ave or send it via WhatsApp to lock in your stations ahead of time.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2.5">
+                            <button type="button" onclick="confirmAndSendWhatsApp()" class="btn-primary w-full py-3.5 rounded-lg text-sm flex items-center justify-center gap-2">
+                                <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i>
+                                <span>Confirm &amp; Send via WhatsApp</span>
+                            </button>
+                            <button type="button" onclick="refreshPassCode()" class="w-full py-2.5 rounded-lg border-[1.5px] border-[#121316] bg-white hover:bg-gray-50 font-mono-code text-xs font-bold flex items-center justify-center gap-1.5">
+                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                                <span>Generate New Pass Code</span>
+                            </button>
+                        </div>
+
+                        <div id="bookingSyncStatus" class="hidden mt-3 p-2.5 rounded-lg border font-mono-code text-xs"></div>
+
+                        <div id="bookingConfirmationBanner" class="hidden mt-4 p-3 rounded-lg bg-emerald-50 border border-emerald-600 text-emerald-900 font-mono-code text-xs">
+                            Reservation pass <strong id="confirmedCodeSpan">#GLX-2026</strong> prepared for WhatsApp (+250 780 989 988).
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. GAMES, SIMULATORS & LOUNGE AMENITIES GRID (FILTERABLE) -->
+        <section id="games-lounge" class="py-16 md:py-20 bg-white border-y-[1.5px] border-[#121316]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-amber-100 border-[1.5px] border-[#121316] font-mono-code text-xs font-bold">
+                            GAMES, SIMULATORS &amp; HOSPITALITY
+                        </span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-3 tracking-tight text-[#121316]">
+                            What’s Available at Galaxy Gaming Arcade
+                        </h2>
+                    </div>
+
+                    <!-- Category Filter Pills -->
+                    <div class="flex flex-wrap gap-2 font-mono-code text-xs">
+                        <button type="button" onclick="filterCatalog('ALL')" class="catalog-filter-btn active px-3.5 py-2 rounded-lg border-[1.5px] border-[#121316] bg-[#121316] text-white font-bold">All Experiences</button>
+                        <button type="button" onclick="filterCatalog('CONSOLE')" class="catalog-filter-btn px-3.5 py-2 rounded-lg border-[1.5px] border-[#121316] bg-[#FAF9F6] text-[#121316] font-bold hover:bg-amber-100">Console &amp; Simulators</button>
+                        <button type="button" onclick="filterCatalog('VR')" class="catalog-filter-btn px-3.5 py-2 rounded-lg border-[1.5px] border-[#121316] bg-[#FAF9F6] text-[#121316] font-bold hover:bg-amber-100">Virtual Reality</button>
+                        <button type="button" onclick="filterCatalog('TABLE')" class="catalog-filter-btn px-3.5 py-2 rounded-lg border-[1.5px] border-[#121316] bg-[#FAF9F6] text-[#121316] font-bold hover:bg-amber-100">Table &amp; Lounge</button>
+                        <button type="button" onclick="filterCatalog('EVENTS')" class="catalog-filter-btn px-3.5 py-2 rounded-lg border-[1.5px] border-[#121316] bg-[#FAF9F6] text-[#121316] font-bold hover:bg-amber-100">Drinks &amp; Events</button>
+                    </div>
+                </div>
+
+                <!-- Dynamic Catalog Grid -->
+                <div id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Populated cleanly via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. VERIFIED CUSTOMER REVIEWS & VENUE REPUTATION -->
+        <section id="reviews" class="py-16 md:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-white border-[1.5px] border-[#121316] font-mono-code text-xs font-bold shadow-[2px_2px_0px_#121316]">
+                        <i data-lucide="award" class="w-3.5 h-3.5 text-amber-600"></i> GUEST REPUTATION IN HUYE
+                    </span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold mt-3 tracking-tight text-[#121316]">
+                        Rated 4.8★ on Google Across 23 Reviews
+                    </h2>
+                    <p class="text-gray-700 text-sm sm:text-base mt-2 max-w-2xl">
+                        Since opening in August 2026 on SH 6 Ave, Galaxy Gaming Arcade has become a top-rated social spot for Huye students, local gamers, and weekend groups.
+                    </p>
+                </div>
+
+                <div class="editorial-card-static px-5 py-3.5 rounded-xl bg-white flex items-center gap-4 shrink-0">
+                    <div class="font-display text-3xl font-bold text-[#121316]"><span id="reviewAggregateRating">4.8</span><span class="text-lg text-amber-600">/5</span></div>
+                    <div class="border-l border-gray-300 pl-4">
+                        <div class="flex items-center gap-0.5 text-amber-500">
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                        </div>
+                        <span class="font-mono-code text-xs text-gray-600 block mt-0.5"><span id="reviewAggregateCount">23</span> Verified Google Reviews</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="reviewsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Review 1 -->
+                <div class="editorial-card rounded-xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-1 text-amber-500">
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                            </div>
+                            <span class="font-mono-code text-[11px] text-gray-500">Google Review</span>
+                        </div>
+                        <p class="text-sm text-gray-700 leading-relaxed">
+                            “Best spot in Huye town right near the market. We booked the Game Night Experience for six of us—rotating between NBA 2K26, billiards, and darts with drinks included made it super organized.”
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gray-200 flex items-center justify-between">
+                        <div>
+                            <span class="font-bold text-sm text-[#121316] block">Jean-Claude N.</span>
+                            <span class="font-mono-code text-xs text-gray-500">Butare • Group Session</span>
+                        </div>
+                        <span class="px-2 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded font-mono-code text-[11px] font-semibold">Verified Guest</span>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="editorial-card rounded-xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-1 text-amber-500">
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                            </div>
+                            <span class="font-mono-code text-[11px] text-gray-500">Google Review</span>
+                        </div>
+                        <p class="text-sm text-gray-700 leading-relaxed">
+                            “The Forza Horizon steering wheel setup and VR pods are on another level compared to regular game rooms. Clean setup, responsive controllers, and great atmosphere on weekend evenings.”
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gray-200 flex items-center justify-between">
+                        <div>
+                            <span class="font-bold text-sm text-[#121316] block">Patrick K.</span>
+                            <span class="font-mono-code text-xs text-gray-500">Huye • Sim &amp; VR Player</span>
+                        </div>
+                        <span class="px-2 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded font-mono-code text-[11px] font-semibold">Verified Guest</span>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="editorial-card rounded-xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-1 text-amber-500">
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                            </div>
+                            <span class="font-mono-code text-[11px] text-gray-500">Google Review</span>
+                        </div>
+                        <p class="text-sm text-gray-700 leading-relaxed">
+                            “Love that they stay open 24 hours on Saturdays. Even if you don't play console games, you can play pool, darts, or cards with friends and grab cold drinks right on SH 6 Ave.”
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gray-200 flex items-center justify-between">
+                        <div>
+                            <span class="font-bold text-sm text-[#121316] block">Aline U.</span>
+                            <span class="font-mono-code text-xs text-gray-500">Huye Town • Weekend Regular</span>
+                        </div>
+                        <span class="px-2 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded font-mono-code text-[11px] font-semibold">Verified Guest</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Guest review submission (POST /api/reviews) -->
+            <form id="reviewForm" class="editorial-card-static rounded-xl p-6 mt-8 bg-white" onsubmit="submitReview(event)">
+                <div class="flex items-center gap-2 mb-4">
+                    <i data-lucide="pen-line" class="w-5 h-5 text-amber-600"></i>
+                    <h3 class="font-display font-bold text-lg text-[#121316]">Share Your Experience</h3>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <input type="text" name="name" required placeholder="Your name" class="h-11 px-3 rounded-lg border-[1.5px] border-[#121316] bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    <input type="text" name="location" placeholder="Huye • Squad / Solo (optional)" class="h-11 px-3 rounded-lg border-[1.5px] border-[#121316] bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    <select name="rating" class="h-11 px-3 rounded-lg border-[1.5px] border-[#121316] bg-white font-mono-code text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        <option value="5">★★★★★ (5)</option>
+                        <option value="4">★★★★☆ (4)</option>
+                        <option value="3">★★★☆☆ (3)</option>
+                        <option value="2">★★☆☆☆ (2)</option>
+                        <option value="1">★☆☆☆☆ (1)</option>
+                    </select>
+                    <textarea name="text" required rows="3" placeholder="Tell us about your visit to SH 6 Ave…" class="sm:col-span-3 px-3 py-2.5 rounded-lg border-[1.5px] border-[#121316] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+                </div>
+                <div class="mt-4 flex items-center justify-between gap-3 flex-wrap">
+                    <span id="reviewFormStatus" class="font-mono-code text-xs text-gray-500">Reviews are stored on our server and appear instantly.</span>
+                    <button type="submit" class="btn-primary px-5 py-2.5 rounded-lg text-sm flex items-center gap-2">
+                        <i data-lucide="send" class="w-4 h-4 text-amber-400"></i>
+                        <span>Post Review</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- 7B. GALLERY & EVENTS -->
+        <section id="gallery-events" class="py-16 md:py-20 bg-white border-y-[1.5px] border-[#121316]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div class="max-w-2xl">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-amber-100 border-[1.5px] border-[#121316] font-mono-code text-xs font-bold">
+                            <i data-lucide="images" class="w-3.5 h-3.5 text-amber-700"></i> GALLERY &amp; EVENTS
+                        </span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-3 tracking-tight text-[#121316]">
+                            Inside Galaxy Gaming Arcade &amp; Our Event Nights
+                        </h2>
+                        <p class="text-gray-700 text-sm sm:text-base mt-2">
+                            A look at our four floor zones on SH 6 Ave and the weekly event nights — curated from our Instagram <strong>@galaxy_arcadians_</strong>. Tap any tile to view it full size.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 font-mono-code text-xs">
+                        <button type="button" onclick="filterGallery('ALL')" class="gallery-filter-btn active px-3.5 py-2 rounded-lg border-[1.5px] border-[#121316] bg-[#121316] text-white font-bold">All</button>
+                        <button type="button" onclick="filterGallery('PHOTOS')" class="gallery-filter-btn px-3.5 py-2 rounded-lg border-[1.5px] border-[#121316] bg-[#FAF9F6] text-[#121316] font-bold hover:bg-amber-100">Venue Photos</button>
+                        <button type="button" onclick="filterGallery('EVENTS')" class="gallery-filter-btn px-3.5 py-2 rounded-lg border-[1.5px] border-[#121316] bg-[#FAF9F6] text-[#121316] font-bold hover:bg-amber-100">Event Nights</button>
+                    </div>
+                </div>
+
+                <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="sm:col-span-2 lg:col-span-3 py-14 text-center font-mono-code text-sm text-gray-500">Loading gallery from the SH 6 Ave server…</div>
+                </div>
+
+                <div class="mt-10 flex justify-center">
+                    <a href="https://instagram.com/galaxy_arcadians_" target="_blank" rel="noopener" class="btn-primary px-6 py-3 rounded-lg text-sm flex items-center gap-2">
+                        <i data-lucide="instagram" class="w-4 h-4 text-amber-400"></i>
+                        <span>Follow @galaxy_arcadians_ for the latest event nights</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Lightbox -->
+        <div id="galleryLightbox" class="hidden fixed inset-0 z-[60] bg-black/85 items-center justify-center p-4">
+            <div class="max-w-4xl w-full bg-white border-[1.5px] border-[#121316] rounded-xl overflow-hidden shadow-[6px_6px_0px_#D97706]">
+                <div class="flex items-center justify-between px-4 py-3 border-b-[1.5px] border-[#121316]">
+                    <span id="lightboxTitle" class="font-display font-bold text-[#121316]"></span>
+                    <button type="button" onclick="closeLightbox()" aria-label="Close" class="p-1.5 border-[1.5px] border-[#121316] rounded-lg hover:bg-amber-100">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <img id="lightboxImage" src="" alt="" class="w-full max-h-[70vh] object-contain bg-[#0b0c0e]">
+                <div class="px-4 py-3 border-t-[1.5px] border-[#121316] flex items-center justify-between gap-3">
+                    <p id="lightboxCaption" class="text-xs text-gray-600 leading-relaxed"></p>
+                    <span id="lightboxTag" class="font-mono-code text-[11px] font-bold px-2.5 py-0.5 rounded bg-amber-100 border border-[#121316] shrink-0"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. OPERATING HOURS, LOCATION & DIRECTIONS SECTION -->
+        <section id="hours-location" class="py-16 md:py-20 bg-[#FAF9F6] border-t-[1.5px] border-[#121316]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-10">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-white border-[1.5px] border-[#121316] font-mono-code text-xs font-bold shadow-[2px_2px_0px_#121316]">
+                        VISIT US IN HUYE
+                    </span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold mt-3 tracking-tight text-[#121316]">
+                        Operating Hours &amp; Venue Directions
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                    <!-- Left 6 Columns: Official Operating Hours -->
+                    <div class="lg:col-span-6">
+                        <div class="editorial-card-static rounded-xl p-6 sm:p-8 bg-white h-full flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between border-b-[1.5px] border-[#121316] pb-4 mb-6">
+                                    <div class="flex items-center gap-2.5">
+                                        <i data-lucide="clock" class="w-5 h-5 text-amber-600"></i>
+                                        <h3 class="font-display font-bold text-xl text-[#121316]">Weekly Schedule (CAT)</h3>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded bg-amber-400 text-[#121316] border border-[#121316] font-mono-code text-xs font-bold">
+                                        SAT: OPEN 24 HRS
+                                    </span>
+                                </div>
+
+                                <div class="space-y-3 font-mono-code text-sm">
+                                    <div class="flex items-center justify-between p-3.5 rounded-lg bg-[#FAF9F6] border border-gray-200">
+                                        <span class="font-semibold text-gray-800">Monday – Thursday</span>
+                                        <span class="font-bold text-[#121316]">1:00 PM – 11:00 PM</span>
+                                    </div>
+
+                                    <div class="flex items-center justify-between p-3.5 rounded-lg bg-[#FAF9F6] border border-gray-200">
+                                        <span class="font-semibold text-gray-800">Friday</span>
+                                        <span class="font-bold text-[#121316]">12:00 PM – 11:30 PM</span>
+                                    </div>
+
+                                    <div class="flex items-center justify-between p-4 rounded-lg bg-[#121316] text-white border-[1.5px] border-[#121316]">
+                                        <div class="flex items-center gap-2">
+                                            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                                            <span class="font-bold text-amber-400">Saturday</span>
+                                        </div>
+                                        <span class="font-bold text-amber-400">Open 24 Hours</span>
+                                    </div>
+
+                                    <div class="flex items-center justify-between p-3.5 rounded-lg bg-[#FAF9F6] border border-gray-200">
+                                        <span class="font-semibold text-gray-800">Sunday</span>
+                                        <span class="font-bold text-[#121316]">10:30 AM – 11:30 PM</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 pt-4 border-t border-gray-200 flex items-center justify-between text-xs font-mono-code text-gray-600">
+                                <span>Central Africa Time (UTC+2)</span>
+                                <span>Walk-ins &amp; advance bookings welcome</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right 6 Columns: Location, Landmark Guide & Contact -->
+                    <div class="lg:col-span-6">
+                        <div class="editorial-card-static rounded-xl p-6 sm:p-8 bg-white h-full flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between border-b-[1.5px] border-[#121316] pb-4 mb-6">
+                                    <div class="flex items-center gap-2.5">
+                                        <i data-lucide="map-pin" class="w-5 h-5 text-amber-600"></i>
+                                        <h3 class="font-display font-bold text-xl text-[#121316]">Location &amp; Landmark Guide</h3>
+                                    </div>
+                                    <span class="font-mono-code text-xs font-semibold text-gray-600">Southern Province</span>
+                                </div>
+
+                                <div class="space-y-4">
+                                    <div class="p-4 rounded-lg bg-[#FAF9F6] border-[1.5px] border-[#121316]">
+                                        <span class="font-mono-code text-[11px] font-bold text-amber-700 uppercase block">STREET ADDRESS</span>
+                                        <p class="font-bold text-base text-[#121316] mt-1">
+                                            SH 6 Ave, Butare (Huye Town, near Huye Market)
+                                        </p>
+                                        <p class="text-xs text-gray-600 mt-1">
+                                            Known locally as <strong>“i Huye kwisoko mu mujyi”</strong> — centrally accessible in Huye town center, minutes from campus and main transit stops.
+                                        </p>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono-code text-xs">
+                                        <a href="https://wa.me/250780989988" target="_blank" rel="noopener" class="p-3.5 rounded-lg border-[1.5px] border-[#121316] bg-white hover:bg-emerald-50 transition-colors flex items-center gap-3">
+                                            <i data-lucide="phone-call" class="w-4 h-4 text-emerald-700 shrink-0"></i>
+                                            <div>
+                                                <span class="text-gray-500 block text-[10px]">PHONE / WHATSAPP</span>
+                                                <span class="font-bold text-[#121316]">+250 780 989 988</span>
+                                            </div>
+                                        </a>
+
+                                        <a href="https://instagram.com/galaxy_arcadians_" target="_blank" rel="noopener" class="p-3.5 rounded-lg border-[1.5px] border-[#121316] bg-white hover:bg-amber-50 transition-colors flex items-center gap-3">
+                                            <i data-lucide="instagram" class="w-4 h-4 text-amber-700 shrink-0"></i>
+                                            <div>
+                                                <span class="text-gray-500 block text-[10px]">INSTAGRAM UPDATES</span>
+                                                <span class="font-bold text-[#121316]">@galaxy_arcadians_</span>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 pt-4 border-t border-gray-200 flex flex-col sm:flex-row gap-3">
+                                <a href="https://www.google.com/maps/search/?api=1&query=Galaxy+Gaming+Arcade+SH+6+Ave+Huye+Rwanda" target="_blank" rel="noopener" class="btn-primary flex-1 py-3 px-4 rounded-lg text-xs font-mono-code flex items-center justify-center gap-2">
+                                    <i data-lucide="navigation" class="w-4 h-4 text-amber-400"></i>
+                                    <span>Open in Google Maps</span>
+                                </a>
+                                <a href="https://wa.me/250780989988?text=Hello%20Galaxy%20Gaming%20Arcade%20Huye%2C%20I%20would%20like%20directions%20or%20station%20availability%20on%20SH%206%20Ave." target="_blank" rel="noopener" class="btn-gold flex-1 py-3 px-4 rounded-lg text-xs font-mono-code flex items-center justify-center gap-2">
+                                    <i data-lucide="message-square" class="w-4 h-4"></i>
+                                    <span>Message Front Desk</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 9. COMMERCIAL FOOTER -->
+    <footer class="bg-[#121316] text-white border-t-[1.5px] border-[#121316] py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-gray-800">
+                <!-- Col 1: Brand Summary -->
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-lg bg-amber-400 text-[#121316] flex items-center justify-center">
+                            <i data-lucide="gamepad-2" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-display font-bold text-lg tracking-tight">GALAXY GAMING ARCADE</span>
+                    </div>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        Also known as <strong>Galaxy Gamers</strong> (<span class="text-amber-400">@galaxy_arcadians_</span>). Huye’s premier gaming lounge &amp; social entertainment venue on SH 6 Ave near Huye Market. Opened August 2026 • Rated 4.8★ on Google.
+                    </p>
+                </div>
+
+                <!-- Col 2: Quick Navigation -->
+                <div>
+                    <h4 class="font-mono-code text-xs font-bold uppercase tracking-wider text-amber-400 mb-3">Navigation</h4>
+                    <ul class="space-y-2 text-xs text-gray-300">
+                        <li><a href="#experiences" class="hover:text-white">Venue Zones &amp; Experiences</a></li>
+                        <li><a href="#game-night-package" class="hover:text-white">Game Night Package (5,000 RWF)</a></li>
+                        <li><a href="#booking-calculator" class="hover:text-white">Booking &amp; Rate Calculator</a></li>
+                        <li><a href="#games-lounge" class="hover:text-white">Games, Simulators &amp; Lounge</a></li>
+                        <li><a href="#gallery-events" class="hover:text-white">Gallery &amp; Events</a></li>
+                        <li><a href="#reviews" class="hover:text-white">Google Reviews (4.8★)</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Operating Hours Summary -->
+                <div>
+                    <h4 class="font-mono-code text-xs font-bold uppercase tracking-wider text-amber-400 mb-3">Hours (CAT)</h4>
+                    <ul class="space-y-2 font-mono-code text-xs text-gray-300">
+                        <li class="flex justify-between"><span>Mon – Thu:</span><span>1:00 PM – 11:00 PM</span></li>
+                        <li class="flex justify-between"><span>Friday:</span><span>12:00 PM – 11:30 PM</span></li>
+                        <li class="flex justify-between text-amber-400 font-bold"><span>Saturday:</span><span>Open 24 Hours</span></li>
+                        <li class="flex justify-between"><span>Sunday:</span><span>10:30 AM – 11:30 PM</span></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Contact & Address -->
+                <div>
+                    <h4 class="font-mono-code text-xs font-bold uppercase tracking-wider text-amber-400 mb-3">Contact &amp; Location</h4>
+                    <ul class="space-y-2.5 text-xs text-gray-300">
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+                            <span>SH 6 Ave, Butare (Near Huye Market / <em>i Huye kwisoko mu mujyi</em>), Huye, Rwanda</span>
+                        </li>
+                        <li class="flex items-center gap-2 font-mono-code">
+                            <i data-lucide="phone" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                            <a href="https://wa.me/250780989988" target="_blank" rel="noopener" class="hover:text-white">+250 780 989 988</a>
+                        </li>
+                        <li class="flex items-center gap-2 font-mono-code">
+                            <i data-lucide="instagram" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                            <a href="https://instagram.com/galaxy_arcadians_" target="_blank" rel="noopener" class="hover:text-white">@galaxy_arcadians_</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono-code text-xs text-gray-500">
+                <span>© 2026 Galaxy Gaming Arcade (Galaxy Gamers). All rights reserved.</span>
+                <span>SH 6 Ave • Huye, Southern Province, Rwanda</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- APPLICATION LOGIC -->
+    <script>
+        // Booking State
+        let bookingMode = 'package'; // 'package' | 'station'
+        let selectedStationName = 'PlayStation 5 (EA FC / NBA 2K26 / GTA V)';
+        let selectedStationRate = 1500;
+        let selectedStationHours = 1;
+        let passReferenceCode = '#GLX-4821';
+        let qrInstance = null;
+
+        // Complete Games, Simulators & Amenities Catalog
+        const venueCatalog = [
+            {
+                category: 'CONSOLE',
+                badge: 'PLAYSTATION 5',
+                title: 'EA Sports FC & NBA 2K26',
+                rate: '1,500 RWF / hr',
+                description: 'High-definition 4K PlayStation 5 setups configured for 1v1 and 2v2 local matches with responsive controllers.',
+                meta: 'PS5 Arena • Singles & Doubles'
+            },
+            {
+                category: 'CONSOLE',
+                badge: 'OPEN WORLD',
+                title: 'Grand Theft Auto V (GTA V)',
+                rate: '1,500 RWF / hr',
+                description: 'Full console access for free-roam sessions, missions, and multiplayer lounge hangouts.',
+                meta: 'PlayStation 5 Lounge'
+            },
+            {
+                category: 'CONSOLE',
+                badge: 'DRIVING SIMULATOR',
+                title: 'Forza Horizon Racing Rig',
+                rate: '2,500 RWF / hr',
+                description: 'Dedicated driving cockpit equipped with force-feedback steering wheel, pedals, and racing seat.',
+                meta: 'Steering Wheel & Pedals Setup'
+            },
+            {
+                category: 'VR',
+                badge: 'VIRTUAL REALITY',
+                title: 'Virtual Reality (VR) Pods',
+                rate: '3,000 RWF / hr',
+                description: 'Immersive 360-degree VR headsets offering action, rhythm, sports, and interactive party experiences.',
+                meta: 'Guided Setup • Solo & Group Turns'
+            },
+            {
+                category: 'TABLE',
+                badge: 'BILLIARDS LOUNGE',
+                title: 'Billiards / Pool Tables',
+                rate: '1,500 RWF / hr',
+                description: 'Full-size pool tables maintained for casual frames, doubles matches, and evening bracket nights.',
+                meta: 'Full Cues & Chalk Included'
+            },
+            {
+                category: 'TABLE',
+                badge: 'SOCIAL GAMES',
+                title: 'Darts & Card Tables',
+                rate: 'Included / Lounge',
+                description: 'Dedicated darts zone and social card tables ideal for mixed groups and Game Night Experience rotations.',
+                meta: 'Lounge Area • Group Friendly'
+            },
+            {
+                category: 'EVENTS',
+                badge: 'REFRESHMENTS',
+                title: 'On-Site Drinks & Snacks',
+                rate: 'From 1,500 RWF',
+                description: 'Chilled soft drinks, bottled water, alcoholic beverages (+1,500 RWF), and lounge snacks (+3,500 RWF).',
+                meta: 'Refreshment Bar • SH 6 Ave'
+            },
+            {
+                category: 'EVENTS',
+                badge: 'WEEKEND NIGHTS',
+                title: 'Evening Parties & Sat 24H Nights',
+                rate: 'Custom / Group Rates',
+                description: 'Weekly Saturday 24-hour marathon sessions, student hangouts, and private group celebrations near Huye Market.',
+                meta: 'Open 24 Hours Every Saturday'
+            },
+            {
+                category: 'EVENTS',
+                badge: 'ALL-ACCESS PACKAGE',
+                title: 'Game Night Experience (2–3 Hrs)',
+                rate: '5,000 RWF / guest',
+                description: 'Curated rotation across Console Gaming, Arcade Challenge, Pool, Darts, and a Refreshment Break with drink included.',
+                meta: 'Up to -10% Group Discount'
+            }
+        ];
+
+        // Mutable catalog source: seeded from the static fallback above, refreshed from the backend.
+        let catalogData = venueCatalog;
+        let currentCatalogFilter = 'ALL';
+
+        // Initialize Page on Load
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            setDefaultBookingDate();
+            initQrCode();
+            recalculateBooking();
+            refreshVenueStatus();
+            setInterval(refreshVenueStatus, 60000);
+            loadCatalog();
+            loadGallery();
+            loadReviews();
+        });
+
+        // Mobile Navigation Drawer Toggle
+        function toggleMobileMenu() {
+            const drawer = document.getElementById('mobileNavDrawer');
+            drawer.classList.toggle('hidden');
+        }
+
+        // Smooth Scroll Helper
+        function scrollToSection(sectionId) {
+            const target = document.getElementById(sectionId);
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Set Default Date Input to Today (Local)
+        function setDefaultBookingDate() {
+            const dateInput = document.getElementById('bookingDateInput');
+            if (!dateInput) return;
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+            dateInput.value = `${yyyy}-${mm}-${dd}`;
+        }
+
+        // Dynamic Kigali / CAT Operating Hours Status Checker
+        function updateLiveVenueStatus() {
+            const dot = document.getElementById('statusIndicatorDot');
+            const textEl = document.getElementById('liveStatusText');
+            if (!dot || !textEl) return;
+
+            try {
+                const now = new Date();
+                const catNow = new Date(now.toLocaleString('en-US', { timeZone: 'Africa/Kigali' }));
+                const day = catNow.getDay(); // 0=Sun, 1=Mon ... 6=Sat
+                const totalMins = catNow.getHours() * 60 + catNow.getMinutes();
+
+                let isOpen = false;
+                let label = '';
+
+                if (day === 6) {
+                    // Saturday: Open 24 hours
+                    isOpen = true;
+                    label = 'OPEN NOW • SATURDAY 24-HOUR SESSION';
+                } else if (day === 5) {
+                    // Friday: 12:00 PM (720) – 11:30 PM (1410)
+                    isOpen = totalMins >= 720 && totalMins <= 1410;
+                    label = isOpen ? 'OPEN NOW • CLOSES 11:30 PM CAT' : 'CLOSED • OPENS FRIDAY AT 12:00 PM CAT';
+                } else if (day === 0) {
+                    // Sunday: 10:30 AM (630) – 11:30 PM (1410)
+                    isOpen = totalMins >= 630 && totalMins <= 1410;
+                    label = isOpen ? 'OPEN NOW • CLOSES 11:30 PM CAT' : 'CLOSED • OPENS SUNDAY AT 10:30 AM CAT';
+                } else {
+                    // Monday – Thursday: 1:00 PM (780) – 11:00 PM (1380)
+                    isOpen = totalMins >= 780 && totalMins <= 1380;
+                    label = isOpen ? 'OPEN NOW • CLOSES 11:00 PM CAT' : 'CLOSED • OPENS AT 1:00 PM CAT';
+                }
+
+                textEl.textContent = label;
+                if (isOpen) {
+                    dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse';
+                    textEl.className = 'font-semibold tracking-wide text-emerald-300';
+                } else {
+                    dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
+                    textEl.className = 'font-semibold tracking-wide text-amber-300';
+                }
+            } catch (err) {
+                textEl.textContent = 'OPEN DAILY • SATURDAY 24 HOURS';
+            }
+        }
+
+        // Initialize QR Code Instance
+        function initQrCode() {
+            const container = document.getElementById('reservationQr');
+            if (!container) return;
+            container.innerHTML = '';
+            qrInstance = new QRCode(container, {
+                text: 'GALAXY-GAMING-ARCADE-HUYE|#GLX-4821',
+                width: 74,
+                height: 74,
+                colorDark: '#121316',
+                colorLight: '#FFFFFF',
+                correctLevel: QRCode.CorrectLevel.M
+            });
+        }
+
+        // Booking Mode Switcher ('package' vs 'station')
+        function selectBookingMode(mode) {
+            bookingMode = mode;
+            const pkgBtn = document.getElementById('modePackageBtn');
+            const stnBtn = document.getElementById('modeStationBtn');
+            const stationWrapper = document.getElementById('stationOptionsWrapper');
+
+            if (mode === 'package') {
+                pkgBtn.className = 'p-3.5 rounded-lg border-[1.5px] border-[#121316] bg-[#121316] text-white text-left transition-all';
+                pkgBtn.querySelector('span').className = 'font-bold text-amber-400';
+                pkgBtn.querySelector('p').className = 'text-xs text-gray-300 mt-1';
+
+                stnBtn.className = 'p-3.5 rounded-lg border-[1.5px] border-[#121316] bg-[#FAF9F6] text-[#121316] text-left hover:bg-amber-50 transition-all';
+                stnBtn.querySelector('span').className = 'font-bold';
+                stnBtn.querySelector('p').className = 'text-xs text-gray-600 mt-1';
+
+                stationWrapper.classList.add('hidden');
+            } else {
+                stnBtn.className = 'p-3.5 rounded-lg border-[1.5px] border-[#121316] bg-[#121316] text-white text-left transition-all';
+                stnBtn.querySelector('span').className = 'font-bold text-amber-400';
+                stnBtn.querySelector('p').className = 'text-xs text-gray-300 mt-1';
+
+                pkgBtn.className = 'p-3.5 rounded-lg border-[1.5px] border-[#121316] bg-[#FAF9F6] text-[#121316] text-left hover:bg-amber-50 transition-all';
+                pkgBtn.querySelector('span').className = 'font-bold';
+                pkgBtn.querySelector('p').className = 'text-xs text-gray-600 mt-1';
+
+                stationWrapper.classList.remove('hidden');
+            }
+
+            recalculateBooking();
+        }
+
+        // Individual Station Selection
+        function selectStation(stationName, hourlyRate) {
+            selectedStationName = stationName;
+            selectedStationRate = hourlyRate;
+
+            document.querySelectorAll('.station-choice-btn').forEach(btn => {
+                if (btn.innerText.includes(stationName.split(' ')[0])) {
+                    btn.classList.add('bg-amber-100', 'active');
+                    btn.classList.remove('bg-white');
+                } else {
+                    btn.classList.remove('bg-amber-100', 'active');
+                    btn.classList.add('bg-white');
+                }
+            });
+
+            recalculateBooking();
+        }
+
+        // Individual Station Hours Selection
+        function selectHours(hours) {
+            selectedStationHours = hours;
+            document.querySelectorAll('.hours-choice-btn').forEach(btn => {
+                if (btn.innerText.startsWith(`${hours} `)) {
+                    btn.classList.add('bg-[#121316]', 'text-white', 'active');
+                    btn.classList.remove('bg-white');
+                } else {
+                    btn.classList.remove('bg-[#121316]', 'text-white', 'active');
+                    btn.classList.add('bg-white');
+                }
+            });
+
+            recalculateBooking();
+        }
+
+        // Guest Stepper Controls
+        function adjustGuests(delta) {
+            const input = document.getElementById('guestCountInput');
+            const current = parseInt(input.value, 10) || 1;
+            const next = Math.min(30, Math.max(1, current + delta));
+            input.value = next;
+            recalculateBooking();
+        }
+
+        function setGuests(count) {
+            const input = document.getElementById('guestCountInput');
+            input.value = count;
+            recalculateBooking();
+        }
+
+        // Recalculate RWF Pricing, Discounts & Live Pass Preview
+        function recalculateBooking() {
+            const guestInput = document.getElementById('guestCountInput');
+            let guests = parseInt(guestInput.value, 10);
+            if (isNaN(guests) || guests < 1) guests = 1;
+            if (guests > 30) {
+                guests = 30;
+                guestInput.value = 30;
+            }
+
+            const addonAlcohol = document.getElementById('addonAlcohol').checked;
+            const addonSnacks = document.getElementById('addonSnacks').checked;
+            const guestName = document.getElementById('guestNameInput').value.trim() || 'Guest';
+            const dateVal = document.getElementById('bookingDateInput').value || 'Today';
+            const timeVal = document.getElementById('bookingTimeInput').value || '19:00';
+
+            // Determine Automatic Group Discount Tier
+            let discountRate = 0;
+            let tierLabel = 'Standard Rate (5+ Guests unlocks -2%)';
+            if (guests >= 20) {
+                discountRate = 0.10;
+                tierLabel = '20+ Guests Tier: -10% Group Discount Applied';
+            } else if (guests >= 10) {
+                discountRate = 0.05;
+                tierLabel = '10+ Guests Tier: -5% Group Discount Applied';
+            } else if (guests >= 5) {
+                discountRate = 0.02;
+                tierLabel = '5+ Guests Tier: -2% Group Discount Applied';
+            }
+
+            const tierBadge = document.getElementById('discountTierBadge');
+            tierBadge.textContent = tierLabel;
+            if (discountRate > 0) {
+                tierBadge.className = 'font-mono-code text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-100 border border-emerald-600 text-emerald-900';
+            } else {
+                tierBadge.className = 'font-mono-code text-xs font-bold px-2.5 py-0.5 rounded bg-gray-100 border border-gray-300 text-gray-700';
+            }
+
+            // Calculate Base Subtotal
+            let baseSubtotal = 0;
+            let baseLabel = '';
+            let experienceSummary = '';
+
+            if (bookingMode === 'package') {
+                const perGuestRate = 5000;
+                baseSubtotal = guests * perGuestRate;
+                baseLabel = `Game Night Package (${guests} × 5,000 RWF):`;
+                experienceSummary = 'Game Night Experience (2–3 Hrs)';
+            } else {
+                baseSubtotal = guests * selectedStationRate * selectedStationHours;
+                baseLabel = `${selectedStationName.split(' ')[0]} (${guests} guest${guests > 1 ? 's' : ''} × ${selectedStationHours}h × ${selectedStationRate.toLocaleString()} RWF):`;
+                experienceSummary = `${selectedStationName} (${selectedStationHours} Hr${selectedStationHours > 1 ? 's' : ''})`;
+            }
+
+            // Calculate Per-Guest Add-Ons
+            let perGuestAddon = 0;
+            const addonNames = [];
+            if (addonAlcohol) {
+                perGuestAddon += 1500;
+                addonNames.push('Alcoholic Drinks');
+            }
+            if (addonSnacks) {
+                perGuestAddon += 3500;
+                addonNames.push('Snacks');
+            }
+            const addonsSubtotal = guests * perGuestAddon;
+
+            // Gross & Discount
+            const grossTotal = baseSubtotal + addonsSubtotal;
+            const discountAmount = Math.round((grossTotal * discountRate) / 50) * 50;
+            const finalTotal = grossTotal - discountAmount;
+
+            // Update Summary Card DOM
+            document.getElementById('summaryGuestName').textContent = guestName;
+            document.getElementById('summaryExperience').textContent = experienceSummary;
+            document.getElementById('summaryGuests').textContent = `${guests} Guest${guests > 1 ? 's' : ''}`;
+            document.getElementById('summaryDateTime').textContent = `${dateVal} • ${timeVal} CAT`;
+
+            document.getElementById('baseLineLabel').textContent = baseLabel;
+            document.getElementById('baseSubtotalText').textContent = `${baseSubtotal.toLocaleString()} RWF`;
+
+            const addonsRow = document.getElementById('addonsLineRow');
+            if (addonsSubtotal > 0) {
+                addonsRow.classList.remove('hidden');
+                document.getElementById('addonsLineLabel').textContent = `Add-Ons (${addonNames.join(' + ')}):`;
+                document.getElementById('addonsSubtotalText').textContent = `+${addonsSubtotal.toLocaleString()} RWF`;
+            } else {
+                addonsRow.classList.add('hidden');
+            }
+
+            const discountRow = document.getElementById('discountLineRow');
+            if (discountAmount > 0) {
+                discountRow.classList.remove('hidden');
+                document.getElementById('discountLineLabel').textContent = `Group Discount (-${Math.round(discountRate * 100)}%):`;
+                document.getElementById('discountAmountText').textContent = `-${discountAmount.toLocaleString()} RWF`;
+            } else {
+                discountRow.classList.add('hidden');
+            }
+
+            document.getElementById('grandTotalText').textContent = `${finalTotal.toLocaleString()} RWF`;
+
+            // Update QR Code Payload
+            if (qrInstance) {
+                qrInstance.clear();
+                qrInstance.makeCode(`GALAXY-HUYE|${passReferenceCode}|${guestName}|${guests}P|${finalTotal}RWF`);
+            }
+        }
+
+        // Generate Fresh Pass Reference Code
+        function refreshPassCode() {
+            const randomDigits = Math.floor(1000 + Math.random() * 9000);
+            passReferenceCode = `#GLX-${randomDigits}`;
+            document.getElementById('reservationRefCode').textContent = passReferenceCode;
+            recalculateBooking();
+        }
+
+        // Collect the current calculator state into an API payload.
+        function collectBookingPayload() {
+            return {
+                mode: bookingMode,
+                stationName: selectedStationName,
+                hours: selectedStationHours,
+                guests: parseInt(document.getElementById('guestCountInput').value, 10) || 1,
+                name: document.getElementById('guestNameInput').value.trim(),
+                date: document.getElementById('bookingDateInput').value,
+                time: document.getElementById('bookingTimeInput').value,
+                addons: {
+                    alcohol: document.getElementById('addonAlcohol').checked,
+                    snacks: document.getElementById('addonSnacks').checked
+                }
+            };
+        }
+
+        // Persist the reservation to the SH 6 Ave backend, then hand off to WhatsApp.
+        async function confirmAndSendWhatsApp() {
+            recalculateBooking();
+            const guestName = document.getElementById('summaryGuestName').textContent;
+            const experience = document.getElementById('summaryExperience').textContent;
+            const guests = document.getElementById('summaryGuests').textContent;
+            const dateTime = document.getElementById('summaryDateTime').textContent;
+            const total = document.getElementById('grandTotalText').textContent;
+
+            const banner = document.getElementById('bookingConfirmationBanner');
+            const sync = document.getElementById('bookingSyncStatus');
+            const setSync = (msg, cls) => {
+                if (!sync) return;
+                sync.classList.remove('hidden');
+                sync.textContent = msg;
+                sync.className = `mt-3 p-2.5 rounded-lg border font-mono-code text-xs ${cls}`;
+            };
+
+            setSync('Saving reservation to the SH 6 Ave desk…', 'bg-amber-50 border-amber-500 text-amber-900');
+
+            let booking;
+            try {
+                const data = await API.post('/api/bookings', collectBookingPayload());
+                booking = data.booking;
+            } catch (err) {
+                setSync(`Could not save reservation: ${err.message}`, 'bg-red-50 border-red-500 text-red-800');
+                return;
+            }
+
+            // Adopt the server-issued reference + authoritative totals on the pass.
+            passReferenceCode = booking.reference;
+            document.getElementById('reservationRefCode').textContent = booking.reference;
+            document.getElementById('grandTotalText').textContent = `${booking.total.toLocaleString()} RWF`;
+            if (qrInstance) {
+                qrInstance.clear();
+                qrInstance.makeCode(booking.qrPayload);
+            }
+
+            setSync(`Saved ✓ Reference ${booking.reference} — ${booking.total.toLocaleString()} RWF`, 'bg-emerald-50 border-emerald-600 text-emerald-900');
+            document.getElementById('confirmedCodeSpan').textContent = booking.reference;
+            banner.classList.remove('hidden');
+
+            const message = encodeURIComponent(
+                `Hello Galaxy Gaming Arcade (SH 6 Ave, Huye),\n\nI would like to book a session:\n• Reference: ${booking.reference}\n• Guest Name: ${guestName}\n• Experience: ${experience}\n• Party Size: ${guests}\n• Date & Time: ${dateTime}\n• Estimated Total: ${total}\n\nPlease confirm availability.`
+            );
+            window.open(`https://wa.me/250780989988?text=${message}`, '_blank');
+        }
+
+        // Render & Filter Venue Catalog Grid
+        function renderCatalog(categoryFilter) {
+            const grid = document.getElementById('catalogGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            const items = categoryFilter === 'ALL'
+                ? catalogData
+                : catalogData.filter(item => item.category === categoryFilter);
+
+            items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'editorial-card rounded-xl p-6 flex flex-col justify-between';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="font-mono-code text-[11px] font-bold px-2.5 py-0.5 rounded bg-amber-100 border border-[#121316] text-[#121316]">${item.badge}</span>
+                            <span class="font-mono-code text-xs font-bold text-gray-800">${item.rate}</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-[#121316]">${item.title}</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 mt-2 leading-relaxed">${item.description}</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gray-200 flex items-center justify-between font-mono-code text-xs">
+                        <span class="text-gray-500">${item.meta}</span>
+                        <button type="button" onclick="bookFromCatalog('${item.category}', '${item.title}')" class="font-bold text-amber-700 hover:underline">
+                            Book →
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterCatalog(category) {
+            currentCatalogFilter = category;
+            document.querySelectorAll('.catalog-filter-btn').forEach(btn => {
+                const text = btn.innerText.toUpperCase();
+                const isMatch = (category === 'ALL' && text.includes('ALL')) ||
+                                (category === 'CONSOLE' && text.includes('CONSOLE')) ||
+                                (category === 'VR' && text.includes('VIRTUAL')) ||
+                                (category === 'TABLE' && text.includes('TABLE')) ||
+                                (category === 'EVENTS' && text.includes('DRINKS'));
+                if (isMatch) {
+                    btn.className = 'catalog-filter-btn active px-3.5 py-2 rounded-lg border-[1.5px] border-[#121316] bg-[#121316] text-white font-bold';
+                } else {
+                    btn.className = 'catalog-filter-btn px-3.5 py-2 rounded-lg border-[1.5px] border-[#121316] bg-[#FAF9F6] text-[#121316] font-bold hover:bg-amber-100';
+                }
+            });
+            renderCatalog(category);
+        }
+
+        function bookFromCatalog(category, title) {
+            if (title.includes('Game Night Experience')) {
+                selectBookingMode('package');
+            } else {
+                selectBookingMode('station');
+                if (title.includes('Forza')) {
+                    selectStation('Forza Horizon Racing Simulator', 2500);
+                } else if (category === 'VR') {
+                    selectStation('Virtual Reality (VR) Pod', 3000);
+                } else if (category === 'TABLE') {
+                    selectStation('Billiards / Pool & Darts Table', 1500);
+                } else {
+                    selectStation('PlayStation 5 (EA FC / NBA 2K26 / GTA V)', 1500);
+                }
+            }
+            scrollToSection('booking-calculator');
+        }
+
+        /* ================================================================
+           BACKEND INTEGRATION (Express API on the same origin)
+           ================================================================ */
+
+        const API = {
+            async get(path) {
+                const res = await fetch(path, { headers: { Accept: 'application/json' } });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+                return data;
+            },
+            async post(path, body) {
+                const res = await fetch(path, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body || {})
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+                return data;
+            }
+        };
+
+        function escapeHtml(value) {
+            return String(value == null ? '' : value).replace(/[&<>"']/g, (c) => (
+                { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+            ));
+        }
+
+        /* ---------------- Live venue status (GET /api/status) ---------------- */
+
+        function applyVenueStatus(status) {
+            const dot = document.getElementById('statusIndicatorDot');
+            const textEl = document.getElementById('liveStatusText');
+            if (!dot || !textEl || !status) return;
+            textEl.textContent = status.label;
+            if (status.isOpen) {
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse';
+                textEl.className = 'font-semibold tracking-wide text-emerald-300';
+            } else {
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
+                textEl.className = 'font-semibold tracking-wide text-amber-300';
+            }
+        }
+
+        async function refreshVenueStatus() {
+            try {
+                const data = await API.get('/api/status');
+                applyVenueStatus(data.status);
+            } catch (err) {
+                // Offline fallback: compute the schedule locally.
+                updateLiveVenueStatus();
+            }
+        }
+
+        /* ---------------- Catalog (GET /api/catalog) ---------------- */
+
+        async function loadCatalog() {
+            try {
+                const data = await API.get('/api/catalog');
+                if (Array.isArray(data.items) && data.items.length) {
+                    catalogData = data.items;
+                    renderCatalog(currentCatalogFilter);
+                }
+            } catch (err) {
+                // Keep the bundled fallback catalog.
+            }
+        }
+
+        /* ---------------- Gallery & Events (GET /api/gallery) ---------------- */
+
+        let galleryItems = [];
+        let currentGalleryFilter = 'ALL';
+
+        function galleryImageUrl(item) {
+            const size = item.size || 'landscape_4_3';
+            return `https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=${encodeURIComponent(item.prompt)}&image_size=${size}`;
+        }
+
+        async function loadGallery() {
+            const grid = document.getElementById('galleryGrid');
+            if (!grid) return;
+            try {
+                const data = await API.get('/api/gallery');
+                galleryItems = data.items || [];
+                renderGallery();
+            } catch (err) {
+                grid.innerHTML = `<div class="sm:col-span-2 lg:col-span-3 py-14 text-center font-mono-code text-sm text-red-600">Could not load the gallery (${escapeHtml(err.message)}).</div>`;
+            }
+        }
+
+        function renderGallery() {
+            const grid = document.getElementById('galleryGrid');
+            if (!grid) return;
+            const items = currentGalleryFilter === 'ALL'
+                ? galleryItems
+                : galleryItems.filter((i) => i.category === currentGalleryFilter);
+
+            if (!items.length) {
+                grid.innerHTML = '<div class="sm:col-span-2 lg:col-span-3 py-14 text-center font-mono-code text-sm text-gray-500">No items in this category yet.</div>';
+                return;
+            }
+
+            grid.innerHTML = items.map((item) => `
+                <figure class="editorial-card rounded-xl overflow-hidden bg-white flex flex-col justify-between">
+                    <button type="button" onclick="openLightbox('${item.id}')" class="group relative block w-full aspect-[4/3] overflow-hidden border-b-[1.5px] border-[#121316] bg-[#FAF9F6]">
+                        <img src="${galleryImageUrl(item)}" alt="${escapeHtml(item.title)} — Galaxy Gaming Arcade, Huye" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded bg-[#121316] text-amber-400 font-mono-code text-[11px] font-bold">${escapeHtml(item.tag)}</span>
+                        <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded bg-white border border-[#121316] font-mono-code text-[11px] font-bold opacity-0 group-hover:opacity-100 transition-opacity">View →</span>
+                    </button>
+                    <figcaption class="p-5">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <h3 class="font-display font-bold text-lg text-[#121316]">${escapeHtml(item.title)}</h3>
+                            <span class="font-mono-code text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 border border-[#121316] text-[#121316]">${escapeHtml(item.category)}</span>
+                        </div>
+                        <p class="text-xs text-gray-600 leading-relaxed">${escapeHtml(item.caption)}</p>
+                    </figcaption>
+                </figure>
+            `).join('');
+        }
+
+        function filterGallery(category) {
+            currentGalleryFilter = category;
+            document.querySelectorAll('.gallery-filter-btn').forEach((btn) => {
+                const isMatch = (category === 'ALL' && btn.textContent.trim() === 'All') ||
+                                (category === 'PHOTOS' && btn.textContent.includes('Venue Photos')) ||
+                                (category === 'EVENTS' && btn.textContent.includes('Event Nights'));
+                btn.className = isMatch
+                    ? 'gallery-filter-btn active px-3.5 py-2 rounded-lg border-[1.5px] border-[#121316] bg-[#121316] text-white font-bold'
+                    : 'gallery-filter-btn px-3.5 py-2 rounded-lg border-[1.5px] border-[#121316] bg-[#FAF9F6] text-[#121316] font-bold hover:bg-amber-100';
+            });
+            renderGallery();
+        }
+
+        function openLightbox(id) {
+            const item = galleryItems.find((i) => i.id === id);
+            const modal = document.getElementById('galleryLightbox');
+            if (!item || !modal) return;
+            document.getElementById('lightboxTitle').textContent = item.title;
+            document.getElementById('lightboxImage').src = galleryImageUrl(item);
+            document.getElementById('lightboxImage').alt = `${item.title} — Galaxy Gaming Arcade, Huye`;
+            document.getElementById('lightboxCaption').textContent = item.caption;
+            document.getElementById('lightboxTag').textContent = item.tag;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('galleryLightbox');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        /* ---------------- Reviews (GET + POST /api/reviews) ---------------- */
+
+        function starRow(rating) {
+            let out = '';
+            for (let i = 0; i < 5; i++) {
+                out += `<i data-lucide="star" class="w-4 h-4 ${i < rating ? 'fill-amber-500' : 'text-gray-300'}"></i>`;
+            }
+            return `<div class="flex items-center gap-1 text-amber-500">${out}</div>`;
+        }
+
+        function reviewCard(r) {
+            const badge = r.verified
+                ? '<span class="px-2 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded font-mono-code text-[11px] font-semibold">Verified Guest</span>'
+                : '<span class="px-2 py-0.5 bg-amber-50 text-amber-800 border border-amber-200 rounded font-mono-code text-[11px] font-semibold">Website Guest</span>';
+            return `
+                <div class="editorial-card rounded-xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            ${starRow(r.rating)}
+                            <span class="font-mono-code text-[11px] text-gray-500">${escapeHtml(r.source || 'Google Review')}</span>
+                        </div>
+                        <p class="text-sm text-gray-700 leading-relaxed">“${escapeHtml(r.text)}”</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gray-200 flex items-center justify-between">
+                        <div>
+                            <span class="font-bold text-sm text-[#121316] block">${escapeHtml(r.name)}</span>
+                            <span class="font-mono-code text-xs text-gray-500">${escapeHtml(r.location || 'Huye, Rwanda')}</span>
+                        </div>
+                        ${badge}
+                    </div>
+                </div>
+            `;
+        }
+
+        async function loadReviews() {
+            const grid = document.getElementById('reviewsGrid');
+            if (!grid) return;
+            try {
+                const data = await API.get('/api/reviews');
+                if (Array.isArray(data.items) && data.items.length) {
+                    grid.innerHTML = data.items.map(reviewCard).join('');
+                }
+                const ratingEl = document.getElementById('reviewAggregateRating');
+                const countEl = document.getElementById('reviewAggregateCount');
+                if (ratingEl && data.google) ratingEl.textContent = data.google.rating;
+                if (countEl && data.google) countEl.textContent = data.google.count;
+                if (window.lucide) lucide.createIcons();
+            } catch (err) {
+                // Keep the static fallback reviews already in the DOM.
+            }
+        }
+
+        async function submitReview(event) {
+            event.preventDefault();
+            const form = event.target;
+            const statusEl = document.getElementById('reviewFormStatus');
+            const fields = form.elements;
+            const payload = {
+                name: fields.name.value,
+                location: fields.location.value,
+                rating: fields.rating.value,
+                text: fields.text.value
+            };
+            try {
+                if (statusEl) statusEl.textContent = 'Posting your review…';
+                await API.post('/api/reviews', payload);
+                form.reset();
+                if (statusEl) statusEl.textContent = 'Thanks! Your review is now live.';
+                if (statusEl) statusEl.className = 'font-mono-code text-xs text-emerald-700';
+                loadReviews();
+            } catch (err) {
+                if (statusEl) statusEl.textContent = err.message;
+                if (statusEl) statusEl.className = 'font-mono-code text-xs text-red-600';
+            }
+        }
+    </script>
+</body>
+</html>

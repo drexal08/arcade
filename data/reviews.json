@@ -1,0 +1,32 @@
+[
+  {
+    "id": "rev-1001",
+    "name": "Jean-Claude N.",
+    "location": "Butare • Group Session",
+    "rating": 5,
+    "text": "Best spot in Huye town right near the market. We booked the Game Night Experience for six of us—rotating between NBA 2K26, billiards, and darts with drinks included made it super organized.",
+    "verified": true,
+    "source": "Google Review",
+    "createdAt": "2026-11-02T18:20:00.000Z"
+  },
+  {
+    "id": "rev-1002",
+    "name": "Patrick K.",
+    "location": "Huye • Sim & VR Player",
+    "rating": 5,
+    "text": "The Forza Horizon steering wheel setup and VR pods are on another level compared to regular game rooms. Clean setup, responsive controllers, and great atmosphere on weekend evenings.",
+    "verified": true,
+    "source": "Google Review",
+    "createdAt": "2026-11-10T20:05:00.000Z"
+  },
+  {
+    "id": "rev-1003",
+    "name": "Aline U.",
+    "location": "Huye Town • Weekend Regular",
+    "rating": 5,
+    "text": "Love that they stay open 24 hours on Saturdays. Even if you don't play console games, you can play pool, darts, or cards with friends and grab cold drinks right on SH 6 Ave.",
+    "verified": true,
+    "source": "Google Review",
+    "createdAt": "2026-11-19T21:40:00.000Z"
+  }
+]

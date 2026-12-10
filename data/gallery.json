@@ -1,0 +1,83 @@
+[
+  {
+    "id": "gal-01",
+    "category": "PHOTOS",
+    "title": "PS5 Console Arena",
+    "tag": "SH 6 AVE",
+    "caption": "4K PlayStation 5 stations configured for EA Sports FC, NBA 2K26 and GTA V lounge sessions.",
+    "size": "landscape_4_3",
+    "prompt": "Photorealistic modern gaming arcade interior, PlayStation 5 consoles connected to large 4K screens, young Black African adults playing a football video game on a sofa, black and amber color scheme, warm ambient lighting, clean minimal editorial architecture"
+  },
+  {
+    "id": "gal-02",
+    "category": "PHOTOS",
+    "title": "Forza Racing Cockpit",
+    "tag": "SIM RIG",
+    "caption": "Force-feedback steering wheel, pedals and racing seat tuned for Forza Horizon time-trials.",
+    "size": "landscape_4_3",
+    "prompt": "Photorealistic driving simulator cockpit with force feedback steering wheel and pedal set, racing bucket seat, wide monitors showing a racing game, dark lounge with amber accent lighting"
+  },
+  {
+    "id": "gal-03",
+    "category": "PHOTOS",
+    "title": "Virtual Reality Pod",
+    "tag": "360° VR",
+    "caption": "Room-scale immersive VR headsets for solo thrill-seekers and party challenges.",
+    "size": "landscape_4_3",
+    "prompt": "Photorealistic young African man wearing a virtual reality headset standing inside an immersive VR pod, glowing blue and purple light, hands raised, modern arcade space"
+  },
+  {
+    "id": "gal-04",
+    "category": "PHOTOS",
+    "title": "Billiards & Pool Lounge",
+    "tag": "TABLES",
+    "caption": "Full-size pool tables with cues and chalk for casual frames and doubles matches.",
+    "size": "landscape_4_3",
+    "prompt": "Photorealistic full size billiards pool table in a stylish dim lounge, two African players holding cues, warm hanging lamps, black and wood interior"
+  },
+  {
+    "id": "gal-05",
+    "category": "PHOTOS",
+    "title": "Darts, Cards & Refreshment Bar",
+    "tag": "LOUNGE",
+    "caption": "Darts boards, card tables and a stocked refreshment bar right on SH 6 Ave.",
+    "size": "landscape_4_3",
+    "prompt": "Photorealistic social lounge corner with a dartboard on the wall, wooden card table, and bar counter with cold bottled drinks, warm amber lighting, contemporary interior"
+  },
+  {
+    "id": "gal-06",
+    "category": "EVENTS",
+    "title": "Game Night Experience",
+    "tag": "5,000 RWF",
+    "caption": "Five-stage curated rotation across console, arcade, pool, darts and a refreshment break.",
+    "size": "landscape_4_3",
+    "prompt": "Photorealistic group of young African friends at a game night in an arcade lounge, celebrating with soft drinks, PlayStation controllers and a pool table behind, festive warm lighting"
+  },
+  {
+    "id": "gal-07",
+    "category": "EVENTS",
+    "title": "Saturday 24-Hour Marathon",
+    "tag": "OPEN 24H",
+    "caption": "Weekly all-night Saturday sessions running from open to close with non-stop play.",
+    "size": "landscape_4_3",
+    "prompt": "Photorealistic night time gaming arcade full of young African people playing video games and pool, neon amber signage, lively party atmosphere after dark"
+  },
+  {
+    "id": "gal-08",
+    "category": "EVENTS",
+    "title": "Birthdays & Group Celebrations",
+    "tag": "PRIVATE",
+    "caption": "Birthday and squad celebrations with reserved stations and optional add-on platters.",
+    "size": "landscape_4_3",
+    "prompt": "Photorealistic birthday celebration inside a gaming arcade, African friends gathered around a table with cake and drinks, balloons, PlayStation controllers, joyful warm lighting"
+  },
+  {
+    "id": "gal-09",
+    "category": "EVENTS",
+    "title": "Student Squad Hangouts",
+    "tag": "HUYE",
+    "caption": "University squads and dorm crews rotating through the floor zones near Huye Market.",
+    "size": "landscape_4_3",
+    "prompt": "Photorealistic group of Rwandan university students laughing together inside a modern gaming arcade, casual streetwear, daytime light through windows, black and amber interior"
+  }
+]
