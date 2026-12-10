@@ -18,9 +18,10 @@ repository contradicts it, this file wins until the other is corrected.
 | | |
 |---|---|
 | Remote | `https://github.com/drexal08/arcade.git` |
-| Branch | `main` |
-| Head before the auth commit | `bbeaeaa` — *Add Express backend and make the site fully functional* |
-| Earlier | `d35bfc4` — *Initial commit* (the pixel-perfect port of the source HTML) |
+| Branch | `main` (tracking `origin/main`, in sync) |
+| Head | `f2bf0ff` — *Add Firebase sign-in, My Bookings and an admin dashboard* |
+| Earlier | `bbeaeaa` — *Add Express backend and make the site fully functional* |
+| First | `d35bfc4` — *Initial commit* (the pixel-perfect port of the source HTML) |
 | Local | `http://localhost:3000` (`npm start`), admin at `/admin` |
 | Deployed | **nothing yet** — see ["No deployment"](#1-no-deployment) |
 
@@ -69,7 +70,7 @@ only the DOM wiring is unchecked.
 2. **`bbeaeaa` — the back-end.** Express server, `src/venue.js` (hours + pricing),
    `src/store.js` (JSON persistence), the reviews form, the gallery section and the
    booking calculator wired to real endpoints instead of being static markup.
-3. **This commit — accounts.** Firebase Auth (Google + email/password),
+3. **`f2bf0ff` — accounts.** Firebase Auth (Google + email/password),
    `My Bookings` with claim-by-reference, and a separate `/admin` dashboard.
    The auth design was adapted from the sibling `Music/busbook` project
    (lazy admin init, bearer-token guard, fail-closed routes, Firebase error-code
