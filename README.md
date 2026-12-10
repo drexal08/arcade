@@ -112,6 +112,18 @@ atomically (temp file + rename). `data/bookings.json` is git-ignored. Editing a
 file by hand requires a server restart, and the store assumes a single server
 process — see [docs/STATUS.md](docs/STATUS.md) before running more than one.
 
+## Deployment
+
+Live at **https://galaxyarcadians.vercel.app/** — but that is the **static front-end
+only**. The Express API is not deployed, so `/api/*` returns `404` and booking,
+reviews, sign-in and `/admin` do not work there yet. The full explanation and the
+fix list are in
+[docs/STATUS.md → the Vercel deploy is static-only](docs/STATUS.md#1-the-vercel-deploy-is-static-only).
+
+Making it work end-to-end needs: the API on a Node host (or as a Vercel function),
+the four environment variables set there, the JSON store replaced with persistent
+storage, and `galaxyarcadians.vercel.app` added to Firebase **Authorized domains**.
+
 ## Documentation
 
 | Question | File |

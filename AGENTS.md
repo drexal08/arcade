@@ -99,9 +99,20 @@ design (it only identifies the project). The server half is secret and lives in
   `firebase deploy --only auth` (see `firebase.json`); the console is not needed to
   keep them in sync.
 - New deployments must add their domain under **Authentication → Settings →
-  Authorized domains** (`localhost` and `*.firebaseapp.com` already work).
+  Authorized domains** (`localhost` and `*.firebaseapp.com` already work; the Vercel
+  domain `galaxyarcadians.vercel.app` still needs adding).
 - The client loads the SDK as ES modules straight from
   `https://www.gstatic.com/firebasejs/10.12.5/…`, so a build-free app can use it.
+
+## Deployment
+
+Deployed on Vercel at `https://galaxyarcadians.vercel.app/`, but as a **static site
+only** — the Express API is not running there, so every `/api/*` call returns `404`.
+Do not assume the deployed site is functional. There is no `vercel.json`,
+`server.js` calls `app.listen()` instead of exporting the app, the JSON store cannot
+write to a read-only serverless filesystem, and the Firebase env vars are not set in
+the Vercel project. The full list is in
+[`docs/STATUS.md`](docs/STATUS.md#1-the-vercel-deploy-is-static-only).
 
 ## Front-end sections
 
