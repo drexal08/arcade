@@ -18,15 +18,15 @@ repository contradicts it, this file wins until the other is corrected.
 | | |
 |---|---|
 | Remote | `https://github.com/drexal08/arcade.git` |
-| Branch | `main` (tracking `origin/main`, in sync) |
-| Head | `eec46bf` — *Document the static-only Vercel deployment and its API gap* (docs only) |
-| Previous | `c23c91c` — *Record the pushed auth commit in STATUS.md* |
-| Earlier | `f2bf0ff` — *Add Firebase sign-in, My Bookings and an admin dashboard* |
+| Branch | `main` (tracking `origin/main`, **1 commit ahead** — the migration is committed but not pushed) |
+| Head | `1a8eaa2` — *Move storage to Postgres and make the API deployable on Vercel* |
+| Previous | `eec46bf` — *Document the static-only Vercel deployment and its API gap* |
+| Earlier | `c23c91c` — *Record the pushed auth commit in STATUS.md* |
+| Accounts | `f2bf0ff` — *Add Firebase sign-in, My Bookings and an admin dashboard* |
 | Back-end | `bbeaeaa` — *Add Express backend and make the site fully functional* |
 | First | `d35bfc4` — *Initial commit* (the pixel-perfect port of the source HTML) |
-| Uncommitted | The **Neon + serverless migration** is written and verified locally but not yet committed or deployed — see ["The migration is ready; the deploy is not"](#1-the-migration-is-ready-the-deploy-is-not) |
 | Local | `http://localhost:3000` (`npm start`), admin at `/admin` |
-| Deployed | `https://galaxyarcadians.vercel.app/` — still the **pre-migration build**: the front-end is served, the API answers `404`, and there is no database — see [item 1](#1-the-migration-is-ready-the-deploy-is-not) |
+| Deployed | `https://galaxyarcadians.vercel.app/` — still the **pre-migration build** (`eec46bf`): the front-end is served, the API answers `404`, and there is no database. Committing changed nothing live — see [item 1](#1-the-migration-is-ready-the-deploy-is-not) |
 
 ---
 
@@ -96,9 +96,9 @@ only the DOM wiring is unchecked.
 5. **Deployed to Vercel** — `https://galaxyarcadians.vercel.app/` serves the static
    front-end only; the API is not wired (see
    [item 1](#1-the-migration-is-ready-the-deploy-is-not)).
-6. **The Neon + serverless migration** (working tree, not yet committed or deployed).
-   The JSON file store was replaced with **Postgres** (`pg`): `src/store.js` is now
-   async, creates its schema lazily, and seeds the reviews table from
+6. **`1a8eaa2` — the Neon + serverless migration.** Committed, not pushed, not
+   deployed. The JSON file store was replaced with **Postgres** (`pg`): `src/store.js`
+   is now async, creates its schema lazily, and seeds the reviews table from
    `data/reviews.json` once. `server.js` exports the app and only calls `app.listen()`
    when run directly, `api/[...path].js` was added as the Vercel catch-all that hands
    every `/api/*` request to that app, and `vercel.json` turns on `cleanUrls` so
