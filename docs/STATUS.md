@@ -57,7 +57,7 @@ server, and the Vercel rows by calling the live domain (there is no test suite).
 | `require('./api/[...path].js')` | ✅ returns the exact same object as `server.js`; the `vercel.json` rewrite sends `/api/*` to it |
 | Postgres | ✅ dedicated `arcade` database on the Neon project; `bookings` + `reviews` created on first use, reviews seeded (3 rows) |
 | `GET /api/health`, `/api/status`, `/api/gallery`, `/api/catalog`, `/api/auth/config` | ✅ `200` — none of them needs the database |
-| Gallery and logo assets | ✅ `GET /api/gallery` returns 5 items; every `/gallery/*.jpeg`, `/assets/logo-mark.png`, `/assets/favicon.png` and `/assets/apple-touch-icon.png` returns `200`; no text-to-image URL remains |
+| Gallery and logo assets | ✅ Local `GET /api/gallery` returns 12 items and every image returns `200`; production was last verified with 5 items and needs a new deployment to pick up the additions. No text-to-image URL remains |
 | `GET /api/reviews` with `DATABASE_URL` | ✅ `200`, 3 reviews from Postgres |
 | Storage gate (verified with `DATABASE_URL` unset) | ✅ `/api/reviews` returned `503` `{"ok":false,"error":"No database configured. Set DATABASE_URL."}` — an honest refusal, not a crash |
 | Boot log without `DATABASE_URL` | ✅ `Postgres: not configured — set DATABASE_URL to enable bookings and reviews.` |
@@ -134,6 +134,10 @@ not just `localhost`.
    page, `/admin`, every API route, the Postgres reviews and all image assets answer
    `200`; the guards answer `401`. Google sign-in is allowed because
    `galaxyarcadians.vercel.app` is already in Firebase's authorized domains.
+9. **Expand the gallery with seven more owner-supplied photos.** Added seven
+   additional photographs from `Music/Pics For GGA` to `public/gallery/` and
+   `data/gallery.json`, bringing the source gallery to twelve items. Production
+   still serves the previously deployed five-item gallery until a new deploy.
 
 ---
 
@@ -142,8 +146,8 @@ not just `localhost`.
 **Public site** — hero, four floor zones, the Game Night Experience package, the
 station catalogue, the booking + rate calculator with a server-computed RWF
 breakdown, a QR arrival pass, a WhatsApp hand-off, live venue hours for
-`Africa/Kigali`, seeded Google reviews plus a public review form, and a five-photo
-gallery of real venue shots.
+`Africa/Kigali`, seeded Google reviews plus a public review form, and a twelve-photo
+gallery of owner-supplied venue shots.
 
 **Accounts** — Firebase Auth with Google and email/password; a header account menu;
 My Bookings; claim-by-reference for bookings made as a guest; sign-out. Guests can

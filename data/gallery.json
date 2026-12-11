@@ -43,5 +43,68 @@
     "caption": "Friends ducking the camera between sessions — the group nights that fill the floor near Huye Market.",
     "image": "/gallery/squad-hangout.jpeg",
     "focus": "center 30%"
+  },
+  {
+    "id": "gal-06",
+    "category": "EVENTS",
+    "title": "Pool Night with the Crew",
+    "tag": "GAME NIGHT",
+    "caption": "Friends gather around the table for a lively pool match at the lounge.",
+    "image": "/gallery/pool-table-crowd.jpeg",
+    "focus": "center 50%"
+  },
+  {
+    "id": "gal-07",
+    "category": "PHOTOS",
+    "title": "Pool and Cards",
+    "tag": "TABLES",
+    "caption": "A pool match and a hand of cards share the floor on a busy afternoon.",
+    "image": "/gallery/pool-and-card-game.jpeg",
+    "focus": "center 50%"
+  },
+  {
+    "id": "gal-08",
+    "category": "PHOTOS",
+    "title": "Cards by the Pool Table",
+    "tag": "GAME NIGHT",
+    "caption": "The crew keeps the games going between pool shots and friendly rounds of cards.",
+    "image": "/gallery/poolside-card-game.jpeg",
+    "focus": "center 50%"
+  },
+  {
+    "id": "gal-09",
+    "category": "PHOTOS",
+    "title": "At the Gaming Station",
+    "tag": "PC GAMING",
+    "caption": "A player settles in at one of the lounge's gaming stations.",
+    "image": "/gallery/gaming-station-player.jpeg",
+    "focus": "center 40%"
+  },
+  {
+    "id": "gal-10",
+    "category": "PHOTOS",
+    "title": "Aiming for the Corner Pocket",
+    "tag": "BILLIARDS",
+    "caption": "A close-up of a focused shot at the pool table.",
+    "image": "/gallery/pool-shot.jpeg",
+    "focus": "center 50%"
+  },
+  {
+    "id": "gal-11",
+    "category": "EVENTS",
+    "title": "Racing Simulator Session",
+    "tag": "SIM RACING",
+    "caption": "Friends take turns at the racing wheel while the lounge lights glow around them.",
+    "image": "/gallery/racing-simulator.jpeg",
+    "focus": "center 50%"
+  },
+  {
+    "id": "gal-12",
+    "category": "EVENTS",
+    "title": "Pool Under the Blue Lights",
+    "tag": "EVENING GAMES",
+    "caption": "A late-night pool game beneath the lounge's blue and green lights.",
+    "image": "/gallery/blue-light-pool-night.jpeg",
+    "focus": "center 55%"
   }
 ]
