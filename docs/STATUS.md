@@ -18,10 +18,10 @@ repository contradicts it, this file wins until the other is corrected.
 | | |
 |---|---|
 | Remote | `https://github.com/drexal08/arcade.git` |
-| Branch | `main` (tracking `origin/main`, **1 commit ahead** — the migration is committed but not pushed) |
-| Head | `1a8eaa2` — *Move storage to Postgres and make the API deployable on Vercel* |
-| Previous | `eec46bf` — *Document the static-only Vercel deployment and its API gap* |
-| Earlier | `c23c91c` — *Record the pushed auth commit in STATUS.md* |
+| Branch | `main` (tracking `origin/main`, **committed but not pushed** — the migration, the gallery/logo fix and this status entry are local only) |
+| Head | `b280f1b` — *Use real venue photos and the delivered logo; fix stuck Sign In* |
+| Previous | `bdec69d` — *Record the Postgres migration commit in STATUS.md* |
+| Earlier | `1a8eaa2` — *Move storage to Postgres and make the API deployable on Vercel* |
 | Accounts | `f2bf0ff` — *Add Firebase sign-in, My Bookings and an admin dashboard* |
 | Back-end | `bbeaeaa` — *Add Express backend and make the site fully functional* |
 | First | `d35bfc4` — *Initial commit* (the pixel-perfect port of the source HTML) |
@@ -56,6 +56,7 @@ server (there is no test suite). Re-run them with the server up:
 | `require('./server.js')` | ✅ exports the Express app (`typeof === 'function'`) — a Vercel function shape |
 | `require('./api/[...path].js')` | ✅ returns the exact same object as `server.js`; the catch-all is wired to the app |
 | `GET /api/health`, `/api/status`, `/api/gallery`, `/api/catalog`, `/api/auth/config` | ✅ `200` — all work with **no** `DATABASE_URL` |
+| Gallery and logo assets | ✅ `GET /api/gallery` returns 5 items; every `/gallery/*.jpeg`, `/assets/logo-mark.png`, `/assets/favicon.png` and `/assets/apple-touch-icon.png` returns `200`; no text-to-image URL remains |
 | `GET /api/reviews` (no `DATABASE_URL`) | ✅ `503` `{"ok":false,"error":"No database configured. Set DATABASE_URL."}` — the storage gate is an honest refusal, not a crash |
 | Boot log without `DATABASE_URL` | ✅ `Postgres: not configured — set DATABASE_URL to enable bookings and reviews.` |
 | Vercel `/` | ✅ `200`, serves `public/index.html` (brand present, header links to `/admin`) |
@@ -107,6 +108,14 @@ so only the remaining DOM wiring is unchecked.
    so the store had to move off disk *before* the API could be deployed there.
    Verified locally — the app exports, the catch-all is identical to it, and
    `/api/reviews` answers `503` without `DATABASE_URL`.
+7. **`b280f1b` — real photos, the delivered logo and a sign-in fix.** The gallery
+   moved off the text-to-image service: five owner-supplied photographs live in
+   `public/gallery/` and `data/gallery.json` names each file, with a crop focus for
+   the portrait shots. The delivered logo became `public/assets/logo-mark.png` plus
+   favicons and now appears in the public and admin headers. Separately, the desktop
+   **Sign In** button stayed visible after Google sign-in because its `sm:flex` class
+   outranked `hidden`; `renderAuthState()` now toggles `sm:flex` instead. Verified
+   locally: the gallery returns five items and every image and logo asset is `200`.
 
 ---
 
