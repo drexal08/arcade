@@ -266,8 +266,12 @@ app.post('/api/contact', (req, res) => {
 
 app.use(express.static(PUBLIC_DIR, { extensions: ['html'] }));
 
-// SPA-style fallback so deep links still serve the app shell.
+// SPA-style fallback so deep links still serve the app shell. Unknown API paths
+// stay JSON: on Vercel only /api/* reaches this app, so an HTML reply would be wrong.
 app.use((req, res) => {
+  if (req.path.startsWith('/api/')) {
+    return fail(res, 404, 'Not found.');
+  }
   res.status(404).sendFile(path.join(PUBLIC_DIR, 'index.html'));
 });
 

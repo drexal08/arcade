@@ -1,7 +1,7 @@
 'use strict';
 
-// Vercel function entry. Files under api/ become routes at /api/*, and a
-// catch-all segment means this single function serves every API path. It hands
-// the request to the Express app so the routes are identical locally and in
-// production, and req.url keeps its full path (/api/bookings/mine) for routing.
+// Vercel function entry. The file lives at api/[...path].js, but Vercel Functions
+// only match one path segment for that name, so `vercel.json` rewrites every
+// /api/* request here. The Express app then sees the original URL (/api/bookings/mine)
+// and routes it exactly as it does locally.
 module.exports = require('../server');
