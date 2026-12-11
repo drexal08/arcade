@@ -272,7 +272,7 @@ app.use((req, res) => {
 });
 
 // Central error handler (incl. malformed JSON bodies and auth errors).
-app.use((err, req, res, next) => {
+app.use((err, req, res, _next) => {
   if (err && err.type === 'entity.parse.failed') return fail(res, 400, 'Invalid JSON body.');
   if (err && err.statusCode) return fail(res, err.statusCode, err.message);
   console.error('[server] Unhandled error:', err);

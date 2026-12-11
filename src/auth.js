@@ -50,7 +50,7 @@ async function resolveUser(req) {
   let decoded;
   try {
     decoded = await verifyIdToken(idToken);
-  } catch (err) {
+  } catch {
     throw authError('Your session has expired. Please sign in again.', 401);
   }
 

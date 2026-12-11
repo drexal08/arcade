@@ -90,7 +90,7 @@ async function fetchProfile(idToken) {
     }
     if (res.status === 503) state.authEnabled = false;
     return null;
-  } catch (err) {
+  } catch {
     return null;
   }
 }
@@ -135,7 +135,7 @@ export async function getIdToken() {
   if (!auth || !auth.currentUser) return null;
   try {
     return await auth.currentUser.getIdToken();
-  } catch (err) {
+  } catch {
     return null;
   }
 }
