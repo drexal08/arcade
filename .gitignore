@@ -2,3 +2,6 @@ node_modules/
 data/bookings.json
 *.log
 .env
+.env.local
+.vercel
+.neon

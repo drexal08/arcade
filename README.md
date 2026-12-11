@@ -15,14 +15,16 @@ no framework.
 
 ```bash
 npm install
-cp .env.example .env      # then fill in the Firebase Admin values (see below)
+cp .env.example .env      # Firebase Admin values + DATABASE_URL (see below)
 npm start                 # → http://localhost:3000
 ```
 
 `npm run dev` is the same with `--watch`.
 
-The site works **without** any credentials: the catalogue, venue hours, gallery,
-reviews and guest bookings all function. Only sign-in and `/admin` need Firebase.
+Without credentials the site still loads: the catalogue, venue hours and gallery all
+work, and guests can browse. Sign-in and `/admin` need Firebase, and anything that
+reads or writes bookings or reviews needs `DATABASE_URL` — without it those endpoints
+answer `503`.
 
 ## What it does
 
@@ -96,10 +98,13 @@ FIREBASE_PROJECT_ID=arcade-f78a5
 FIREBASE_CLIENT_EMAIL=firebase-adminsdk-…@arcade-f78a5.iam.gserviceaccount.com
 FIREBASE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n…\n-----END PRIVATE KEY-----\n"
 ADMIN_EMAILS=you@example.com
+DATABASE_URL=postgresql://…-pooler…        # Neon; bookings + reviews
 ```
 
-The public Firebase web config lives in `public/firebase-config.js`. Sign-in
-providers are declared in `firebase.json` and applied with:
+Locally, `npx -y vercel@latest env pull .env.local` fills `DATABASE_URL` from the
+linked Vercel project. The public Firebase web config lives in
+`public/firebase-config.js`. Sign-in providers are declared in `firebase.json` and
+applied with:
 
 ```bash
 npx -y firebase-tools@latest deploy --only auth --project arcade-f78a5
@@ -107,22 +112,27 @@ npx -y firebase-tools@latest deploy --only auth --project arcade-f78a5
 
 ## Storage
 
-Bookings, reviews and gallery items are JSON files under `data/`, written
-atomically (temp file + rename). `data/bookings.json` is git-ignored. Editing a
-file by hand requires a server restart, and the store assumes a single server
-process — see [docs/STATUS.md](docs/STATUS.md) before running more than one.
+Bookings and reviews live in **Postgres (Neon)**. `src/store.js` opens a `pg` pool on
+`DATABASE_URL`, creates its schema on first use, and seeds the reviews table once
+from `data/reviews.json` when it is empty. `data/gallery.json` is read-only reference
+data bundled with the code. Nothing is written to disk, which is what lets the API
+run unchanged on a serverless platform.
 
 ## Deployment
 
-Live at **https://galaxyarcadians.vercel.app/** — but that is the **static front-end
-only**. The Express API is not deployed, so `/api/*` returns `404` and booking,
-reviews, sign-in and `/admin` do not work there yet. The full explanation and the
-fix list are in
-[docs/STATUS.md → the Vercel deploy is static-only](docs/STATUS.md#1-the-vercel-deploy-is-static-only).
+One Vercel project serves everything at **https://galaxyarcadians.vercel.app/**:
 
-Making it work end-to-end needs: the API on a Node host (or as a Vercel function),
-the four environment variables set there, the JSON store replaced with persistent
-storage, and `galaxyarcadians.vercel.app` added to Firebase **Authorized domains**.
+- `public/` is served as static output;
+- `api/[...path].js` is a catch-all serverless function that hands `/api/*` to the
+  Express app in `server.js`;
+- bookings and reviews persist in **Neon Postgres** via `DATABASE_URL`, injected by
+  the Vercel–Neon integration;
+- `vercel.json` enables `cleanUrls` so `/admin` serves `public/admin.html`.
+
+Set `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY` and
+`ADMIN_EMAILS` in the Vercel project, and add the production domain under Firebase
+**Authentication → Settings → Authorized domains**. What is actually verified is in
+[docs/STATUS.md](docs/STATUS.md).
 
 ## Documentation
 

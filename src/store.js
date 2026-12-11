@@ -1,68 +1,94 @@
 'use strict';
 
-const fs = require('fs');
-const path = require('path');
+const { Pool } = require('pg');
 
-const DATA_DIR = path.join(__dirname, '..', 'data');
-const FILES = {
-  bookings: path.join(DATA_DIR, 'bookings.json'),
-  reviews: path.join(DATA_DIR, 'reviews.json'),
-  gallery: path.join(DATA_DIR, 'gallery.json')
-};
+// Read-only reference data stays in the repository and is bundled with the
+// function. Only bookings and reviews are mutable, so only they need the database.
+const GALLERY = require('../data/gallery.json');
+const SEED_REVIEWS = require('../data/reviews.json');
 
-const cache = {};
+const connectionString = process.env.DATABASE_URL || '';
 
-function ensureDataDir() {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
+let pool = null;
+let schemaReady = null;
+
+/** True when a database is configured (Neon injects DATABASE_URL on Vercel). */
+function isConfigured() {
+  return Boolean(connectionString);
+}
+
+function getPool() {
+  if (!pool) {
+    pool = new Pool({
+      connectionString,
+      max: 3,
+      idleTimeoutMillis: 10000,
+      ssl: /sslmode=disable/i.test(connectionString) ? false : { rejectUnauthorized: false }
+    });
+    // A pool-level error must not take the process down with it.
+    pool.on('error', (err) => console.error('[store] Postgres pool error:', err.message));
+  }
+  return pool;
+}
+
+async function query(text, params) {
+  if (!isConfigured()) {
+    const err = new Error('No database configured. Set DATABASE_URL.');
+    err.statusCode = 503;
+    throw err;
+  }
+  return getPool().query(text, params);
+}
+
+const SCHEMA = `
+CREATE TABLE IF NOT EXISTS bookings (
+  reference  TEXT PRIMARY KEY,
+  status     TEXT NOT NULL DEFAULT 'pending',
+  user_id    TEXT,
+  user_email TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  data       JSONB NOT NULL
+);
+CREATE INDEX IF NOT EXISTS bookings_user_id_idx ON bookings (user_id);
+CREATE INDEX IF NOT EXISTS bookings_user_email_idx ON bookings (lower(user_email));
+CREATE INDEX IF NOT EXISTS bookings_created_at_idx ON bookings (created_at DESC);
+
+CREATE TABLE IF NOT EXISTS reviews (
+  id         TEXT PRIMARY KEY,
+  rating     INTEGER NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  data       JSONB NOT NULL
+);
+CREATE INDEX IF NOT EXISTS reviews_created_at_idx ON reviews (created_at DESC);
+`;
+
+async function seedReviews() {
+  const { rows } = await query('SELECT count(*)::int AS n FROM reviews');
+  if (rows[0].n > 0) return;
+  for (const review of SEED_REVIEWS) {
+    await query(
+      `INSERT INTO reviews (id, rating, created_at, data)
+       VALUES ($1, $2, $3, $4) ON CONFLICT (id) DO NOTHING`,
+      [review.id, review.rating, review.createdAt || new Date().toISOString(), review]
+    );
   }
 }
 
-function readRaw(key, fallback) {
-  ensureDataDir();
-  const file = FILES[key];
-  if (!fs.existsSync(file)) {
-    writeRaw(key, fallback);
-    return JSON.parse(JSON.stringify(fallback));
+// Runs once per warm instance; a failure clears the cache so the next request retries.
+function ensureSchema() {
+  if (!schemaReady) {
+    schemaReady = (async () => {
+      await query(SCHEMA);
+      await seedReviews();
+    })().catch((err) => {
+      schemaReady = null;
+      throw err;
+    });
   }
-  try {
-    const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
-    return Array.isArray(parsed) ? parsed : fallback;
-  } catch (err) {
-    console.error(`[store] Failed to parse ${file}, using fallback.`, err.message);
-    return JSON.parse(JSON.stringify(fallback));
-  }
-}
-
-function writeRaw(key, data) {
-  ensureDataDir();
-  const file = FILES[key];
-  const tmp = `${file}.${process.pid}.tmp`;
-  fs.writeFileSync(tmp, JSON.stringify(data, null, 2), 'utf8');
-  fs.renameSync(tmp, file);
-}
-
-function load(key, fallback) {
-  if (!cache[key]) cache[key] = readRaw(key, fallback);
-  return cache[key];
-}
-
-function persist(key) {
-  writeRaw(key, cache[key] || []);
+  return schemaReady;
 }
 
 /* ---------------- Bookings ---------------- */
-
-function getBookings() {
-  return load('bookings', []);
-}
-
-function addBooking(booking) {
-  const list = getBookings();
-  list.unshift(booking);
-  persist('bookings');
-  return booking;
-}
 
 function normalizeReference(value) {
   return String(value || '').trim().toUpperCase().replace(/^#/, '');
@@ -72,41 +98,80 @@ function normalizeEmail(value) {
   return String(value || '').trim().toLowerCase();
 }
 
-function findBooking(reference) {
-  const target = normalizeReference(reference);
-  return getBookings().find((b) => normalizeReference(b.reference) === target) || null;
+async function addBooking(booking) {
+  await ensureSchema();
+  await query(
+    `INSERT INTO bookings (reference, status, user_id, user_email, created_at, data)
+     VALUES ($1, $2, $3, $4, $5, $6)`,
+    [
+      normalizeReference(booking.reference),
+      booking.status || 'pending',
+      booking.userId || null,
+      normalizeEmail(booking.userEmail) || null,
+      booking.createdAt || new Date().toISOString(),
+      booking
+    ]
+  );
+  return booking;
 }
 
-function updateBooking(reference, patch) {
-  const target = normalizeReference(reference);
-  const list = getBookings();
-  const index = list.findIndex((b) => normalizeReference(b.reference) === target);
-  if (index === -1) return null;
-  list[index] = { ...list[index], ...patch, updatedAt: new Date().toISOString() };
-  persist('bookings');
-  return list[index];
+async function findBooking(reference) {
+  await ensureSchema();
+  const { rows } = await query('SELECT data FROM bookings WHERE reference = $1', [
+    normalizeReference(reference)
+  ]);
+  return rows[0] ? rows[0].data : null;
+}
+
+async function updateBooking(reference, patch) {
+  await ensureSchema();
+  const existing = await findBooking(reference);
+  if (!existing) return null;
+
+  const updated = { ...existing, ...patch, updatedAt: new Date().toISOString() };
+  await query(
+    `UPDATE bookings SET status = $2, user_id = $3, user_email = $4, data = $5
+      WHERE reference = $1`,
+    [
+      normalizeReference(reference),
+      updated.status || 'pending',
+      updated.userId || null,
+      normalizeEmail(updated.userEmail) || null,
+      updated
+    ]
+  );
+  return updated;
+}
+
+async function getBookings() {
+  await ensureSchema();
+  const { rows } = await query('SELECT data FROM bookings ORDER BY created_at DESC');
+  return rows.map((row) => row.data);
 }
 
 /** Bookings owned by this account (by uid, or by the email the guest booked with). */
-function getBookingsByUser(uid, email) {
-  const targetEmail = normalizeEmail(email);
-  return getBookings().filter(
-    (b) =>
-      (uid && b.userId === uid) ||
-      (targetEmail && normalizeEmail(b.userEmail) === targetEmail)
+async function getBookingsByUser(uid, email) {
+  await ensureSchema();
+  const { rows } = await query(
+    `SELECT data FROM bookings
+      WHERE ($1 <> '' AND user_id = $1)
+         OR ($2 <> '' AND lower(user_email) = $2)
+      ORDER BY created_at DESC`,
+    [uid || '', normalizeEmail(email)]
   );
+  return rows.map((row) => row.data);
 }
 
 /**
  * Links a previously-created guest booking to the signed-in account. A booking that is
  * already owned by someone else cannot be taken over.
  */
-function claimBooking(reference, { uid, email }) {
-  const booking = findBooking(reference);
+async function claimBooking(reference, { uid, email }) {
+  const booking = await findBooking(reference);
   if (!booking) return { ok: false, error: 'not_found' };
   if (booking.userId && booking.userId !== uid) return { ok: false, error: 'already_claimed' };
 
-  const updated = updateBooking(booking.reference, {
+  const updated = await updateBooking(booking.reference, {
     userId: uid,
     userEmail: normalizeEmail(email) || booking.userEmail || null,
     claimedAt: new Date().toISOString()
@@ -116,37 +181,44 @@ function claimBooking(reference, { uid, email }) {
 
 /* ---------------- Reviews ---------------- */
 
-function getReviews() {
-  return load('reviews', []);
+async function getReviews() {
+  await ensureSchema();
+  const { rows } = await query('SELECT data FROM reviews ORDER BY created_at DESC');
+  return rows.map((row) => row.data);
 }
 
-function addReview(review) {
-  const list = getReviews();
-  list.unshift(review);
-  persist('reviews');
+async function addReview(review) {
+  await ensureSchema();
+  await query(
+    `INSERT INTO reviews (id, rating, created_at, data)
+     VALUES ($1, $2, $3, $4) ON CONFLICT (id) DO NOTHING`,
+    [review.id, review.rating, review.createdAt || new Date().toISOString(), review]
+  );
   return review;
 }
 
-function getReviewAggregate() {
-  const list = getReviews();
-  const count = list.length;
-  const average = count
-    ? Math.round((list.reduce((sum, r) => sum + r.rating, 0) / count) * 10) / 10
-    : 0;
-  return { count, average };
+async function getReviewAggregate() {
+  await ensureSchema();
+  const { rows } = await query(
+    `SELECT count(*)::int AS count,
+            coalesce(round(avg(rating)::numeric, 1), 0)::float AS average
+       FROM reviews`
+  );
+  return { count: rows[0].count, average: rows[0].average };
 }
 
-/* ---------------- Gallery ---------------- */
+/* ---------------- Gallery (read-only) ---------------- */
 
 function getGallery() {
-  return load('gallery', []);
+  return GALLERY;
 }
 
 module.exports = {
-  getBookings,
+  isConfigured,
   addBooking,
   findBooking,
   updateBooking,
+  getBookings,
   getBookingsByUser,
   claimBooking,
   getReviews,
