@@ -101,10 +101,10 @@ ADMIN_EMAILS=you@example.com
 DATABASE_URL=postgresql://…-pooler…        # Neon; bookings + reviews
 ```
 
-Locally, `npx -y vercel@latest env pull .env.local` fills `DATABASE_URL` from the
-linked Vercel project. The public Firebase web config lives in
-`public/firebase-config.js`. Sign-in providers are declared in `firebase.json` and
-applied with:
+Locally, copy the pooled `DATABASE_URL` into `.env`; the Vercel variables are stored
+as Secrets, so `vercel env pull` cannot read them back. The public Firebase web config
+lives in `public/firebase-config.js`. Sign-in providers are declared in `firebase.json`
+and applied with:
 
 ```bash
 npx -y firebase-tools@latest deploy --only auth --project arcade-f78a5
@@ -123,16 +123,17 @@ run unchanged on a serverless platform.
 One Vercel project serves everything at **https://galaxyarcadians.vercel.app/**:
 
 - `public/` is served as static output;
-- `api/[...path].js` is a catch-all serverless function that hands `/api/*` to the
-  Express app in `server.js`;
-- bookings and reviews persist in **Neon Postgres** via `DATABASE_URL`, injected by
-  the Vercel–Neon integration;
+- `api/[...path].js` is the serverless function that hands `/api/*` to the Express app
+  in `server.js`; `vercel.json` rewrites `/api/(.*)` to it, because Vercel Functions
+  match only one path segment for that filename;
+- bookings and reviews persist in **Neon Postgres** through the `DATABASE_URL` set in
+  the Vercel project (a dedicated `arcade` database);
 - `vercel.json` enables `cleanUrls` so `/admin` serves `public/admin.html`.
 
-Set `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY` and
-`ADMIN_EMAILS` in the Vercel project, and add the production domain under Firebase
-**Authentication → Settings → Authorized domains**. What is actually verified is in
-[docs/STATUS.md](docs/STATUS.md).
+The required Vercel environment variables are `FIREBASE_PROJECT_ID`,
+`FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY`, `ADMIN_EMAILS` and `DATABASE_URL`.
+The production domain is already listed under Firebase **Authentication → Settings →
+Authorized domains**. What is actually verified is in [docs/STATUS.md](docs/STATUS.md).
 
 ## Documentation
 

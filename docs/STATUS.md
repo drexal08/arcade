@@ -18,22 +18,22 @@ repository contradicts it, this file wins until the other is corrected.
 | | |
 |---|---|
 | Remote | `https://github.com/drexal08/arcade.git` |
-| Branch | `main` (tracking `origin/main`, **committed but not pushed** — the migration, the gallery/logo fix and this status entry are local only) |
-| Head | `b280f1b` — *Use real venue photos and the delivered logo; fix stuck Sign In* |
-| Previous | `bdec69d` — *Record the Postgres migration commit in STATUS.md* |
-| Earlier | `1a8eaa2` — *Move storage to Postgres and make the API deployable on Vercel* |
+| Branch | `main` (tracking `origin/main`, **7 commits ahead** — the migration, the gallery/logo fix, the deploy fixes and the docs entries are committed but not pushed) |
+| Head | `99ef8c8` — *Route nested API paths to the Express function on Vercel* |
+| Previous | `a369cd2` — *Clean up unused catch bindings flagged by aislop* |
+| Earlier | `a22d99e` — *Record the gallery/logo and sign-in fix in STATUS.md* |
 | Accounts | `f2bf0ff` — *Add Firebase sign-in, My Bookings and an admin dashboard* |
 | Back-end | `bbeaeaa` — *Add Express backend and make the site fully functional* |
 | First | `d35bfc4` — *Initial commit* (the pixel-perfect port of the source HTML) |
 | Local | `http://localhost:3000` (`npm start`), admin at `/admin` |
-| Deployed | `https://galaxyarcadians.vercel.app/` — still the **pre-migration build** (`eec46bf`): the front-end is served, the API answers `404`, and there is no database. Committing changed nothing live — see [item 1](#1-the-migration-is-ready-the-deploy-is-not) |
+| Deployed | `https://galaxyarcadians.vercel.app/` — ✅ **live with the full API** (deployment `dpl_BN1Zv9ke7J7mPxVArrwE2Quaf2zN`): front-end, `/admin`, every `/api/*` route and the Postgres store work. Earlier deployments were the pre-migration static build |
 
 ---
 
 ## Verified state
 
 Everything below was checked against the tree as it stands, by calling the running
-server (there is no test suite). Re-run them with the server up:
+server, and the Vercel rows by calling the live domain (there is no test suite).
 
 | Check | Result |
 |-------|--------|
@@ -54,25 +54,30 @@ server (there is no test suite). Re-run them with the server up:
 | `GET /api/admin/*` (no token) | ✅ `401` |
 | Pricing engine | ✅ `6 guests + alcohol` → base 30,000 + add-ons 9,000 − discount 800 = **38,200 RWF** |
 | `require('./server.js')` | ✅ exports the Express app (`typeof === 'function'`) — a Vercel function shape |
-| `require('./api/[...path].js')` | ✅ returns the exact same object as `server.js`; the catch-all is wired to the app |
-| `GET /api/health`, `/api/status`, `/api/gallery`, `/api/catalog`, `/api/auth/config` | ✅ `200` — all work with **no** `DATABASE_URL` |
+| `require('./api/[...path].js')` | ✅ returns the exact same object as `server.js`; the `vercel.json` rewrite sends `/api/*` to it |
+| Postgres | ✅ dedicated `arcade` database on the Neon project; `bookings` + `reviews` created on first use, reviews seeded (3 rows) |
+| `GET /api/health`, `/api/status`, `/api/gallery`, `/api/catalog`, `/api/auth/config` | ✅ `200` — none of them needs the database |
 | Gallery and logo assets | ✅ `GET /api/gallery` returns 5 items; every `/gallery/*.jpeg`, `/assets/logo-mark.png`, `/assets/favicon.png` and `/assets/apple-touch-icon.png` returns `200`; no text-to-image URL remains |
-| `GET /api/reviews` (no `DATABASE_URL`) | ✅ `503` `{"ok":false,"error":"No database configured. Set DATABASE_URL."}` — the storage gate is an honest refusal, not a crash |
+| `GET /api/reviews` with `DATABASE_URL` | ✅ `200`, 3 reviews from Postgres |
+| Storage gate (verified with `DATABASE_URL` unset) | ✅ `/api/reviews` returned `503` `{"ok":false,"error":"No database configured. Set DATABASE_URL."}` — an honest refusal, not a crash |
 | Boot log without `DATABASE_URL` | ✅ `Postgres: not configured — set DATABASE_URL to enable bookings and reviews.` |
-| Vercel `/` | ✅ `200`, serves `public/index.html` (brand present, header links to `/admin`) |
+| Vercel `/` and `/admin` | ✅ `200`; `cleanUrls` serves `admin.html` at `/admin`, and the page carries the logo and sign-in fix |
 | Vercel `/firebase-config.js`, `/firebase-auth.js` | ✅ `200` (static assets served) |
-| Vercel `/api/*` | ❌ `404` — the deployed build predates the migration, so the function is not live yet (see [item 1](#1-the-migration-is-ready-the-deploy-is-not)) |
-| Vercel `/admin` | ❌ `404` — the deployed build predates `cleanUrls`; `/admin.html` serves |
+| Vercel `/api/health`, `/api/status`, `/api/gallery`, `/api/catalog`, `/api/auth/config`, `/api/reviews` | ✅ `200`; `authEnabled: true`, gallery `5`, reviews `3` from Postgres |
+| Vercel nested API paths | ✅ `/api/auth/me`, `/api/bookings/mine` and `/api/admin/bookings` answer `401` JSON, so the rewrite really reaches the function |
+| Vercel unknown API path | ✅ `/api/nope/x` → `404` JSON (not the HTML shell) |
+| Vercel malformed JSON | ✅ `POST /api/bookings` with `{bad json` → `400` |
+| Vercel assets | ✅ logo, favicons and all five `/gallery/*.jpeg` files `200` |
 
 End-to-end auth was verified with a throwaway Admin SDK user which was deleted
 afterwards; the probe bookings it created were removed. With the store now on
-Postgres, `data/bookings.json` is **legacy** — nothing reads or writes it (see
-[item 3](#3-the-store-is-postgres-but-it-is-not-provisioned)).
+Postgres, `data/bookings.json` is **legacy** — nothing reads or writes it.
 
 **Not yet verified by a human in a browser:** My Bookings, the claim box and the
 whole `/admin` page. Google sign-in itself has been confirmed by the owner (the
 header switches to the account menu); the server-side counterparts are all proven,
-so only the remaining DOM wiring is unchecked.
+so only the remaining DOM wiring is unchecked. Run that pass against the live site,
+not just `localhost`.
 
 ---
 
@@ -95,19 +100,19 @@ so only the remaining DOM wiring is unchecked.
    enabled with `firebase deploy --only auth`, and its service account wired into
    `.env`.
 4. **`c23c91c` — docs.** `STATUS.md` refreshed to record the pushed auth commit.
-5. **Deployed to Vercel** — `https://galaxyarcadians.vercel.app/` serves the static
-   front-end only; the API is not wired (see
-   [item 1](#1-the-migration-is-ready-the-deploy-is-not)).
-6. **`1a8eaa2` — the Neon + serverless migration.** Committed, not pushed, not
-   deployed. The JSON file store was replaced with **Postgres** (`pg`): `src/store.js`
+5. **First Vercel deployment** — `https://galaxyarcadians.vercel.app/` served the
+   static front-end only; the API was not wired (superseded by item 8).
+6. **`1a8eaa2` — the Neon + serverless migration.** Committed, not pushed at the
+   time; superseded by item 8. The JSON file store was replaced with
+   **Postgres** (`pg`): `src/store.js`
    is now async, creates its schema lazily, and seeds the reviews table from
    `data/reviews.json` once. `server.js` exports the app and only calls `app.listen()`
-   when run directly, `api/[...path].js` was added as the Vercel catch-all that hands
-   every `/api/*` request to that app, and `vercel.json` turns on `cleanUrls` so
-   `/admin` resolves. Why: a Vercel function cannot write the repository filesystem,
-   so the store had to move off disk *before* the API could be deployed there.
-   Verified locally — the app exports, the catch-all is identical to it, and
-   `/api/reviews` answers `503` without `DATABASE_URL`.
+   when run directly, `api/[...path].js` was added to hand `/api/*` requests to that
+   app (nested paths needed the rewrite added in item 8), and `vercel.json` turns on
+   `cleanUrls` so `/admin` resolves. Why: a Vercel function cannot write the
+   repository filesystem, so the store had to move off disk *before* the API could be
+   deployed there. Verified locally — the app exports, the function is identical to
+   it, and `/api/reviews` answers `503` without `DATABASE_URL`.
 7. **`b280f1b` — real photos, the delivered logo and a sign-in fix.** The gallery
    moved off the text-to-image service: five owner-supplied photographs live in
    `public/gallery/` and `data/gallery.json` names each file, with a crop focus for
@@ -116,6 +121,19 @@ so only the remaining DOM wiring is unchecked.
    **Sign In** button stayed visible after Google sign-in because its `sm:flex` class
    outranked `hidden`; `renderAuthState()` now toggles `sm:flex` instead. Verified
    locally: the gallery returns five items and every image and logo asset is `200`.
+8. **The production deploy.** `vercel link` bound this directory to the existing
+   `drexal08s-projects/arcade` project, the five server variables were added to its
+   production and preview environments, and `vercel deploy --prod` shipped the
+   migration and the real photo/logo build. Bookings and reviews use a dedicated
+   `arcade` database created on the existing Neon project (the scoped Neon key cannot
+   create a new project), so its tables stay separate from the other apps on that
+   branch. The first deploy exposed a Vercel routing quirk: `api/[...path].js` matched
+   only one path segment, so `/api/auth/config` and every nested route 404'd at the
+   edge while `/api/health` worked. `99ef8c8` added a `/api/(.*)` rewrite to that
+   function and a JSON 404 for unknown API paths. Verified on the live domain: the
+   page, `/admin`, every API route, the Postgres reviews and all image assets answer
+   `200`; the guards answer `401`. Google sign-in is allowed because
+   `galaxyarcadians.vercel.app` is already in Firebase's authorized domains.
 
 ---
 
@@ -145,31 +163,14 @@ and auth errors to their status codes; a one-line request log for `/api/*`.
 
 Ordered by how much it matters.
 
-### 1. The migration is ready; the deploy is not
+### 1. The deploy is live, but the commits are not pushed
 
-`https://galaxyarcadians.vercel.app/` is still the **pre-migration build**: it serves
-the front-end, every `/api/*` call returns `404`, and nothing is stored. The code to
-fix that is written and verified locally (see [history 6](#history)), but it has not
-been pushed or deployed. What is left:
-
-- **Vercel authentication.** The CLI on this machine is logged in as `drexal08`;
-  the project is not linked in this directory, so the first Vercel command will ask
-  which project to use (choose `galaxyarcadians`).
-- **Provision Postgres.** `DATABASE_URL` is **not** set. The Neon org here is
-  Vercel-managed (`organization is managed by Vercel`), so `neon projects create`
-  refuses — the database must be created through the **Vercel–Neon integration**,
-  which also injects `DATABASE_URL` into the project. Locally, pull it with
-  `vercel env pull .env.local`.
-- **Set the Firebase env vars in the project.** `FIREBASE_PROJECT_ID`,
-  `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY` and `ADMIN_EMAILS` are only in the
-  local `.env`; without them in Vercel, sign-in and `/admin` 401 in production.
-- **Deploy, then re-verify.** `vercel deploy --prod`, then confirm `/api/*` and
-  `/admin` answer on the deployed domain instead of `404`.
-- **Authorized domain.** Add `galaxyarcadians.vercel.app` under **Firebase
-  Authentication → Settings → Authorized domains**, or Google sign-in fails on the
-  deployed domain.
-
-Nothing about this touches `localhost`, where the whole system is proven working.
+`https://galaxyarcadians.vercel.app/` runs this tree and the API works, but
+`origin/main` is seven commits behind. `git push` is the remaining step. Related:
+GitHub-triggered deployments are disabled on the Vercel project
+(`gitProviderOptions.createDeployments: "disabled"`), so a push will not redeploy by
+itself — deploy with `npx -y vercel@latest deploy --prod`, or re-enable Git
+deployments in the project settings.
 
 ### 2. No complete signed-in browser pass
 
@@ -178,26 +179,10 @@ account menu, which exposed a desktop-only bug where the guest **Sign In** butto
 stayed visible (fixed in `renderAuthState`). Still unchecked: email/password sign-in,
 the auth modal's validation, the account dropdown, the My Bookings list, the claim box,
 and the `/admin` table with its status dropdowns and CSV export. This is the cheapest
-remaining task and should be done before any deployment. Sign in as the address in
+remaining task; run it against the live site, signing in as the address in
 `ADMIN_EMAILS` to reach `/admin`.
 
-### 3. The store is Postgres, but it is not provisioned
-
-`src/store.js` no longer touches the filesystem: every read and write is a query
-through a `pg` pool on `DATABASE_URL`, the schema is created on first use, and the
-reviews table is seeded from `data/reviews.json` exactly once. That removes the old
-single-process problem (two instances can no longer clobber each other's writes, and
-bookings survive a deploy).
-
-What is missing is the database itself: `DATABASE_URL` is unset, so `/api/reviews`
-and every booking route answer `503` locally, and nothing is stored anywhere. The
-`...-pooler` pooled connection string is the one to use on serverless. Provisioning
-is the remaining blocker — see [item 1](#1-the-migration-is-ready-the-deploy-is-not).
-
-`data/bookings.json` is now **legacy**: nothing reads or writes it, and it can be
-deleted at any time.
-
-### 4. No tests, no lint, no CI
+### 3. No tests, no lint, no CI
 
 There is not a single test. The pricing engine in `src/venue.js` is pure and
 deterministic and is the most valuable thing to test first — the discount tiers,
@@ -205,30 +190,34 @@ the round-to-nearest-50 step, the add-on multiplication and the `HH:MM`/`YYYY-MM
 validation are all easy to pin. There is no lint config and no workflow, unlike the
 sibling `Music/class` project, which runs typecheck/lint/test/build on every push.
 
-### 5. Reviews are public and unmoderated
+### 4. Reviews are public and unmoderated
 
 `POST /api/reviews` is unauthenticated, unthrottled and inserts straight into the
 `reviews` table; the new review is returned immediately. There is no spam
 protection, no moderation queue and no way for an admin to delete one. Worth at
 least a rate limit, or reuse of the admin allowlist for deletion.
 
-### 6. Admin can set a status but not much else
+### 5. Admin can set a status but not much else
 
 There is no way to delete a booking, edit a guest's details, or export anything but
 the whole table. `PATCH /api/admin/bookings/:reference` accepts a status and nothing
 else.
 
-### 7. The contact form only logs
+### 6. The contact form only logs
 
 `POST /api/contact` validates the name and message and prints them to the server
 console. Nothing is stored and no mail is sent, so a message is lost on restart.
 
-### 8. Loose ends
+### 7. Loose ends
 
 - The loose service-account JSON that was on the Desktop
   (`arcade-f78a5-firebase-adminsdk-fbsvc-52a8f57074.json`) has been **deleted**; the
-  key now lives only in `.env` (git-ignored) — set the same values in the Vercel
-  project's environment variables before deploying.
+  key now lives only in `.env` (git-ignored) and in the Vercel project's production
+  and preview environment variables.
+- The database is a dedicated `arcade` database on the Neon project, not a separate
+  Neon project: the same branch also hosts another app's database, so they share
+  compute and free-tier quotas but not tables. A separate project would isolate those
+  limits if that ever matters.
 - `public/firebase-config.js` and `firebase.json` are committed on purpose (public
   values only). `.env` is git-ignored — keep it that way.
 - The project `arcade-331ea` also exists in the Firebase account and is unused; it is

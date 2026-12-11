@@ -31,20 +31,24 @@ npx -y firebase-tools@latest deploy --only auth --project arcade-f78a5
 ```
 
 The Vercel CLI is used the same way — ad-hoc, before any global install. `vercel
-login` is interactive, so a human runs it once:
+login` is interactive, so a human runs it once. The project is already linked in this
+directory (`.vercel/project.json`, git-ignored):
 
 ```bash
 npx -y vercel@latest login
-npx -y vercel@latest env pull .env.local   # DATABASE_URL etc. for local dev
-npx -y vercel@latest deploy                # production deploy
+npx -y vercel@latest deploy --prod         # production deploy (Git deploys are off)
+npx -y vercel@latest env ls --environment production
 ```
+
+The project's variables are stored as Secrets, so `vercel env pull` cannot read their
+values back; keep the source values in `.env`.
 
 ## Layout
 
 | Path | What it is |
 |------|------------|
 | `server.js` | Express app: every API route, static serving, central error handler. Exports the app; only starts a listener when run directly |
-| `api/[...path].js` | Vercel function entry — hands every `/api/*` request to the Express app |
+| `api/[...path].js` | Vercel function entry — hands every `/api/*` request to the Express app; the `vercel.json` rewrite is what sends nested paths to it |
 | `src/venue.js` | Venue open/closed logic, station catalogue, **server-authoritative pricing** |
 | `src/store.js` | Postgres persistence for bookings / reviews; gallery is read-only JSON |
 | `src/firebase.js` | Lazy Firebase Admin bootstrap, `verifyIdToken`, `isConfigured` |
@@ -56,7 +60,7 @@ npx -y vercel@latest deploy                # production deploy
 | `public/gallery/*.jpeg` | Real venue photographs; `data/gallery.json` names the file for each tile |
 | `public/assets/` | Brand logo: `logo-mark.png` (cropped square for the UI), `favicon.png`, `apple-touch-icon.png`; `logo.jpeg` is the delivered source |
 | `data/*.json` | Seed/reference data only: `reviews.json` seeds the reviews table once, `gallery.json` is read-only. `bookings.json` is legacy (git-ignored, no longer read) |
-| `vercel.json` | Vercel config — `cleanUrls` so `/admin` serves `admin.html` |
+| `vercel.json` | Vercel config — `cleanUrls` so `/admin` serves `admin.html`, plus a rewrite of `/api/*` to the function |
 | `firebase.json` | Auth-provider config for `firebase deploy --only auth` |
 | `.env.example` | Documents every server variable; copy to `.env` |
 
@@ -103,7 +107,7 @@ reviews; everything else has a working default.
 | `FIREBASE_CLIENT_EMAIL` | verifying sign-ins | service-account email |
 | `FIREBASE_PRIVATE_KEY` | verifying sign-ins | the PEM key; `\n` escapes are accepted |
 | `ADMIN_EMAILS` | `/admin` and admin API | comma-separated; currently the owner's Gmail |
-| `DATABASE_URL` | bookings + reviews | Postgres (Neon). Auto-injected by the Vercel–Neon integration; use the pooled string on serverless |
+| `DATABASE_URL` | bookings + reviews | Postgres (Neon); set in the Vercel project for production + preview. Use the pooled `-pooler` string on serverless |
 | `PORT` | — | defaults to 3000 |
 
 The client half of Firebase lives in `public/firebase-config.js` and is public by
@@ -117,8 +121,8 @@ design (it only identifies the project). The server half is secret and lives in
   `firebase deploy --only auth` (see `firebase.json`); the console is not needed to
   keep them in sync.
 - New deployments must add their domain under **Authentication → Settings →
-  Authorized domains** (`localhost` and `*.firebaseapp.com` already work; the Vercel
-  domain `galaxyarcadians.vercel.app` still needs adding).
+  Authorized domains**. `localhost`, `*.firebaseapp.com` and
+  `galaxyarcadians.vercel.app` are already listed.
 - The client loads the SDK as ES modules straight from
   `https://www.gstatic.com/firebasejs/10.12.5/…`, so a build-free app can use it.
 
@@ -128,19 +132,24 @@ Everything runs on one Vercel project, `https://galaxyarcadians.vercel.app/`:
 
 - **Static front-end** — Vercel serves `public/` as the output directory (no build
   command, no framework).
-- **API** — `api/[...path].js` is a catch-all Vercel function that hands every
-  `/api/*` request to the Express app exported by `server.js`. That is why
-  `server.js` must keep exporting the app and only listen when run directly.
-- **Data** — bookings and reviews go to Neon Postgres through `DATABASE_URL`, which
-  the Vercel–Neon integration injects. Nothing writes to the filesystem, which is
-  read-only on serverless.
+- **API** — `api/[...path].js` is a Vercel function that hands every `/api/*`
+  request to the Express app exported by `server.js`. Vercel Functions only match one
+  path segment for that name, so `vercel.json` rewrites `/api/(.*)` to it; without
+  that rewrite `/api/auth/config` and `/api/bookings/:reference` 404 at the edge while
+  `/api/health` works. The function receives the original URL, so Express routes it
+  exactly as it does locally. That is why `server.js` must keep exporting the app and
+  only listen when run directly.
+- **Data** — bookings and reviews go to Neon Postgres through `DATABASE_URL`, set in
+  the Vercel project (production + preview). The database is a dedicated `arcade`
+  database on the existing Neon project, so its tables do not mix with other apps.
+  Nothing writes to the filesystem, which is read-only on serverless.
 - `vercel.json` sets `cleanUrls` so `/admin` serves `public/admin.html`.
 
 Required Vercel environment variables: `FIREBASE_PROJECT_ID`,
-`FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY`, `ADMIN_EMAILS` (plus the
-integration's `DATABASE_URL`). The production domain must also be listed under
-Firebase **Authentication → Settings → Authorized domains**, or Google sign-in fails
-there. [`docs/STATUS.md`](docs/STATUS.md) records what is actually verified.
+`FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY`, `ADMIN_EMAILS` and `DATABASE_URL`.
+The production domain is already listed under Firebase **Authentication → Settings →
+Authorized domains**. [`docs/STATUS.md`](docs/STATUS.md) records what is actually
+verified.
 
 ## Front-end sections
 
