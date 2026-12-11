@@ -110,6 +110,20 @@ app.post(
 
 /* ------------------------------ Auth ------------------------------- */
 
+// Firebase's browser config is public by design, but keep its source out of Git.
+app.get('/api/auth/client-config.js', (req, res) => {
+  const config = {
+    apiKey: process.env.FIREBASE_WEB_API_KEY || '',
+    authDomain: process.env.FIREBASE_WEB_AUTH_DOMAIN || '',
+    projectId: process.env.FIREBASE_WEB_PROJECT_ID || '',
+    storageBucket: process.env.FIREBASE_WEB_STORAGE_BUCKET || '',
+    messagingSenderId: process.env.FIREBASE_WEB_MESSAGING_SENDER_ID || '',
+    appId: process.env.FIREBASE_WEB_APP_ID || '',
+    measurementId: process.env.FIREBASE_WEB_MEASUREMENT_ID || ''
+  };
+  res.type('application/javascript').send(`window.__FIREBASE_CONFIG__ = ${JSON.stringify(config)};`);
+});
+
 // Tells the frontend whether the server can verify sign-ins yet.
 app.get('/api/auth/config', (req, res) => {
   res.json({ ok: true, authEnabled: firebase.isConfigured() });

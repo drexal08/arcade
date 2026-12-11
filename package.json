@@ -5,8 +5,8 @@
   "description": "Galaxy Gaming Arcade (Huye, Rwanda) — full-stack booking, gallery and events site",
   "main": "server.js",
   "scripts": {
-    "start": "node --env-file-if-exists=.env --env-file-if-exists=.env.local server.js",
-    "dev": "node --env-file-if-exists=.env --env-file-if-exists=.env.local --watch server.js"
+    "start": "node --env-file-if-exists=.env --env-file-if-exists=.env.local --env-file-if-exists=.env.firebase.local server.js",
+    "dev": "node --env-file-if-exists=.env --env-file-if-exists=.env.local --env-file-if-exists=.env.firebase.local --watch server.js"
   },
   "engines": {
     "node": ">=22"

@@ -3,5 +3,6 @@ data/bookings.json
 *.log
 .env
 .env.local
+.env.firebase.local
 .vercel
 .neon

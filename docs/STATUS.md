@@ -18,13 +18,8 @@ repository contradicts it, this file wins until the other is corrected.
 | | |
 |---|---|
 | Remote | `https://github.com/drexal08/arcade.git` |
-| Branch | `main` (tracking `origin/main`, **7 commits ahead** — the migration, the gallery/logo fix, the deploy fixes and the docs entries are committed but not pushed) |
-| Head | `99ef8c8` — *Route nested API paths to the Express function on Vercel* |
-| Previous | `a369cd2` — *Clean up unused catch bindings flagged by aislop* |
-| Earlier | `a22d99e` — *Record the gallery/logo and sign-in fix in STATUS.md* |
-| Accounts | `f2bf0ff` — *Add Firebase sign-in, My Bookings and an admin dashboard* |
-| Back-end | `bbeaeaa` — *Add Express backend and make the site fully functional* |
-| First | `d35bfc4` — *Initial commit* (the pixel-perfect port of the source HTML) |
+| Branch | `main` (tracking `origin/main`; history cleanup removes the committed browser config) |
+| Head | *Firebase web config is served from runtime environment variables* |
 | Local | `http://localhost:3000` (`npm start`), admin at `/admin` |
 | Deployed | `https://galaxyarcadians.vercel.app/` — ✅ **live with the full API** (deployment `dpl_BN1Zv9ke7J7mPxVArrwE2Quaf2zN`): front-end, `/admin`, every `/api/*` route and the Postgres store work. Earlier deployments were the pre-migration static build |
 
@@ -62,7 +57,7 @@ server, and the Vercel rows by calling the live domain (there is no test suite).
 | Storage gate (verified with `DATABASE_URL` unset) | ✅ `/api/reviews` returned `503` `{"ok":false,"error":"No database configured. Set DATABASE_URL."}` — an honest refusal, not a crash |
 | Boot log without `DATABASE_URL` | ✅ `Postgres: not configured — set DATABASE_URL to enable bookings and reviews.` |
 | Vercel `/` and `/admin` | ✅ `200`; `cleanUrls` serves `admin.html` at `/admin`, and the page carries the logo and sign-in fix |
-| Vercel `/firebase-config.js`, `/firebase-auth.js` | ✅ `200` (static assets served) |
+| Firebase browser config after next Vercel deploy | ⏳ Set `FIREBASE_WEB_*` in production and preview, then verify `/api/auth/client-config.js` |
 | Vercel `/api/health`, `/api/status`, `/api/gallery`, `/api/catalog`, `/api/auth/config`, `/api/reviews` | ✅ `200`; `authEnabled: true`, gallery `5`, reviews `3` from Postgres |
 | Vercel nested API paths | ✅ `/api/auth/me`, `/api/bookings/mine` and `/api/admin/bookings` answer `401` JSON, so the rewrite really reaches the function |
 | Vercel unknown API path | ✅ `/api/nope/x` → `404` JSON (not the HTML shell) |
@@ -83,26 +78,26 @@ not just `localhost`.
 
 ## History
 
-1. **`d35bfc4` — the port.** `C:\Users\EKHS\Desktop\galaxy_gaming_arcade_huye_rwanda.html`
+1. **The port.** `C:\Users\EKHS\Desktop\galaxy_gaming_arcade_huye_rwanda.html`
    was rebuilt as `public/index.html`, preserving the design (alabaster `#FAF9F6`,
    obsidian `#121316`, gold `#D97706`, Space Grotesk / Plus Jakarta Sans /
    JetBrains Mono, 1.5px borders and offset hard shadows).
-2. **`bbeaeaa` — the back-end.** Express server, `src/venue.js` (hours + pricing),
+2. **The back-end.** Express server, `src/venue.js` (hours + pricing),
    `src/store.js` (JSON persistence), the reviews form, the gallery section and the
    booking calculator wired to real endpoints instead of being static markup.
-3. **`f2bf0ff` — accounts.** Firebase Auth (Google + email/password),
+3. **Accounts.** Firebase Auth (Google + email/password),
    `My Bookings` with claim-by-reference, and a separate `/admin` dashboard.
    The auth design was adapted from the sibling `Music/busbook` project
    (lazy admin init, bearer-token guard, fail-closed routes, Firebase error-code
    mapping), reworked for a no-build plain-JS app: the client config is served from
-   `public/firebase-config.js` and the SDK is imported from the Firebase CDN as ES
-   modules. Firebase project `arcade-f78a5` was located with the CLI, its providers
+   `/api/auth/client-config.js` using environment variables and the SDK is imported
+   from the Firebase CDN as ES modules. Firebase project `arcade-f78a5` was located with the CLI, its providers
    enabled with `firebase deploy --only auth`, and its service account wired into
    `.env`.
-4. **`c23c91c` — docs.** `STATUS.md` refreshed to record the pushed auth commit.
+4. **Docs.** `STATUS.md` refreshed to record the auth integration.
 5. **First Vercel deployment** — `https://galaxyarcadians.vercel.app/` served the
    static front-end only; the API was not wired (superseded by item 8).
-6. **`1a8eaa2` — the Neon + serverless migration.** Committed, not pushed at the
+6. **The Neon + serverless migration.** Committed, not pushed at the
    time; superseded by item 8. The JSON file store was replaced with
    **Postgres** (`pg`): `src/store.js`
    is now async, creates its schema lazily, and seeds the reviews table from
@@ -113,7 +108,7 @@ not just `localhost`.
    repository filesystem, so the store had to move off disk *before* the API could be
    deployed there. Verified locally — the app exports, the function is identical to
    it, and `/api/reviews` answers `503` without `DATABASE_URL`.
-7. **`b280f1b` — real photos, the delivered logo and a sign-in fix.** The gallery
+7. **Real photos, the delivered logo and a sign-in fix.** The gallery
    moved off the text-to-image service: five owner-supplied photographs live in
    `public/gallery/` and `data/gallery.json` names each file, with a crop focus for
    the portrait shots. The delivered logo became `public/assets/logo-mark.png` plus
@@ -129,8 +124,8 @@ not just `localhost`.
    create a new project), so its tables stay separate from the other apps on that
    branch. The first deploy exposed a Vercel routing quirk: `api/[...path].js` matched
    only one path segment, so `/api/auth/config` and every nested route 404'd at the
-   edge while `/api/health` worked. `99ef8c8` added a `/api/(.*)` rewrite to that
-   function and a JSON 404 for unknown API paths. Verified on the live domain: the
+   edge while `/api/health` worked. A `/api/(.*)` rewrite now sends requests to that
+   function and a JSON 404 handles unknown API paths. Verified on the live domain: the
    page, `/admin`, every API route, the Postgres reviews and all image assets answer
    `200`; the guards answer `401`. Google sign-in is allowed because
    `galaxyarcadians.vercel.app` is already in Firebase's authorized domains.
@@ -167,14 +162,14 @@ and auth errors to their status codes; a one-line request log for `/api/*`.
 
 Ordered by how much it matters.
 
-### 1. The deploy is live, but the commits are not pushed
+### 1. The runtime Firebase config needs deployment
 
-`https://galaxyarcadians.vercel.app/` runs this tree and the API works, but
-`origin/main` is seven commits behind. `git push` is the remaining step. Related:
-GitHub-triggered deployments are disabled on the Vercel project
-(`gitProviderOptions.createDeployments: "disabled"`), so a push will not redeploy by
-itself — deploy with `npx -y vercel@latest deploy --prod`, or re-enable Git
-deployments in the project settings.
+The next Vercel deployment needs the `FIREBASE_WEB_*` variables in both production
+and preview. GitHub-triggered deployments are disabled on the Vercel project
+(`gitProviderOptions.createDeployments: "disabled"`), so deploy with
+`npx -y vercel@latest deploy --prod`, or re-enable Git deployments in the project
+settings. Until then, the currently deployed version continues to serve its existing
+static web config.
 
 ### 2. No complete signed-in browser pass
 
@@ -218,12 +213,17 @@ console. Nothing is stored and no mail is sent, so a message is lost on restart.
   (`arcade-f78a5-firebase-adminsdk-fbsvc-52a8f57074.json`) has been **deleted**; the
   key now lives only in `.env` (git-ignored) and in the Vercel project's production
   and preview environment variables.
+- The browser Firebase config is served from `/api/auth/client-config.js`; its
+  `FIREBASE_WEB_*` values must be present in Vercel production and preview before
+  deploying this change. Local development reads them from ignored
+  `.env.firebase.local`.
 - The database is a dedicated `arcade` database on the Neon project, not a separate
   Neon project: the same branch also hosts another app's database, so they share
   compute and free-tier quotas but not tables. A separate project would isolate those
   limits if that ever matters.
-- `public/firebase-config.js` and `firebase.json` are committed on purpose (public
-  values only). `.env` is git-ignored — keep it that way.
+- `firebase.json` is committed on purpose; Firebase web values are served from
+  runtime environment variables and are public by design. `.env` is git-ignored —
+  keep it that way.
 - The project `arcade-331ea` also exists in the Firebase account and is unused; it is
   not referenced anywhere in this repository.
 

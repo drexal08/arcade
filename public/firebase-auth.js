@@ -4,7 +4,7 @@
  * Loaded as an ES module (before DOMContentLoaded) and exposes `window.ArcadeAuth`
  * so the plain-JS pages can drive sign-in without a build step.
  *
- * Firebase is optional: when `public/firebase-config.js` is empty, `configured` is
+ * Firebase is optional: when the runtime web config is empty, `configured` is
  * false, sign-in buttons explain the situation, and the site stays fully usable as
  * a guest.
  */
@@ -142,7 +142,7 @@ export async function getIdToken() {
 
 function requireConfigured() {
   if (!configured) {
-    throw new Error('Sign-in is not set up yet. Please add your Firebase web config to public/firebase-config.js.');
+    throw new Error('Sign-in is not set up yet. Please configure the Firebase web environment variables.');
   }
 }
 

@@ -97,14 +97,23 @@ full table):
 FIREBASE_PROJECT_ID=arcade-f78a5
 FIREBASE_CLIENT_EMAIL=firebase-adminsdk-…@arcade-f78a5.iam.gserviceaccount.com
 FIREBASE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n…\n-----END PRIVATE KEY-----\n"
+FIREBASE_WEB_API_KEY=…
+FIREBASE_WEB_AUTH_DOMAIN=arcade-f78a5.firebaseapp.com
+FIREBASE_WEB_PROJECT_ID=arcade-f78a5
+FIREBASE_WEB_STORAGE_BUCKET=…
+FIREBASE_WEB_MESSAGING_SENDER_ID=…
+FIREBASE_WEB_APP_ID=…
+FIREBASE_WEB_MEASUREMENT_ID=…
 ADMIN_EMAILS=you@example.com
 DATABASE_URL=postgresql://…-pooler…        # Neon; bookings + reviews
 ```
 
 Locally, copy the pooled `DATABASE_URL` into `.env`; the Vercel variables are stored
 as Secrets, so `vercel env pull` cannot read them back. The public Firebase web config
-lives in `public/firebase-config.js`. Sign-in providers are declared in `firebase.json`
-and applied with:
+is returned to the browser by `/api/auth/client-config.js`; its values are set in
+`.env.firebase.local` locally and as environment variables in Vercel. The web config
+is public by design and is not an authentication credential. Sign-in providers are
+declared in `firebase.json` and applied with:
 
 ```bash
 npx -y firebase-tools@latest deploy --only auth --project arcade-f78a5

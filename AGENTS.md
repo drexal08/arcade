@@ -56,7 +56,7 @@ values back; keep the source values in `.env`.
 | `public/index.html` | The entire public site — one file, inline `<style>` and inline JS |
 | `public/admin.html` | Separate `/admin` dashboard (admin allowlist only) |
 | `public/firebase-auth.js` | Client auth (ES module from the Firebase CDN), exposes `window.ArcadeAuth` |
-| `public/firebase-config.js` | `window.__FIREBASE_CONFIG__` — the public web config |
+| `/api/auth/client-config.js` | Serves `window.__FIREBASE_CONFIG__` from Firebase web environment variables |
 | `public/gallery/*.jpeg` | Real venue photographs; `data/gallery.json` names the file for each tile |
 | `public/assets/` | Brand logo: `logo-mark.png` (cropped square for the UI), `favicon.png`, `apple-touch-icon.png`; `logo.jpeg` is the delivered source |
 | `data/*.json` | Seed/reference data only: `reviews.json` seeds the reviews table once, `gallery.json` is read-only. `bookings.json` is legacy (git-ignored, no longer read) |
@@ -110,9 +110,10 @@ reviews; everything else has a working default.
 | `DATABASE_URL` | bookings + reviews | Postgres (Neon); set in the Vercel project for production + preview. Use the pooled `-pooler` string on serverless |
 | `PORT` | — | defaults to 3000 |
 
-The client half of Firebase lives in `public/firebase-config.js` and is public by
-design (it only identifies the project). The server half is secret and lives in
-`.env`, which is git-ignored.
+The client half of Firebase is served from `/api/auth/client-config.js` using
+`FIREBASE_WEB_*` environment variables. These browser values are public by design;
+the server half is secret and lives in `.env`, which is git-ignored. For local
+development, keep the web values in the ignored `.env.firebase.local` file.
 
 ## Firebase
 
@@ -146,7 +147,10 @@ Everything runs on one Vercel project, `https://galaxyarcadians.vercel.app/`:
 - `vercel.json` sets `cleanUrls` so `/admin` serves `public/admin.html`.
 
 Required Vercel environment variables: `FIREBASE_PROJECT_ID`,
-`FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY`, `ADMIN_EMAILS` and `DATABASE_URL`.
+`FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY`, `FIREBASE_WEB_API_KEY`,
+`FIREBASE_WEB_AUTH_DOMAIN`, `FIREBASE_WEB_PROJECT_ID`, `FIREBASE_WEB_STORAGE_BUCKET`,
+`FIREBASE_WEB_MESSAGING_SENDER_ID`, `FIREBASE_WEB_APP_ID`, `ADMIN_EMAILS` and
+`DATABASE_URL`. `FIREBASE_WEB_MEASUREMENT_ID` is optional.
 The production domain is already listed under Firebase **Authentication → Settings →
 Authorized domains**. [`docs/STATUS.md`](docs/STATUS.md) records what is actually
 verified.
