@@ -68,9 +68,10 @@ afterwards; the probe bookings it created were removed. With the store now on
 Postgres, `data/bookings.json` is **legacy** — nothing reads or writes it (see
 [item 3](#3-the-store-is-postgres-but-it-is-not-provisioned)).
 
-**Not yet verified by a human in a browser:** the Google popup, the auth modal, My
-Bookings, and the whole `/admin` page. Their server-side counterparts are all proven;
-only the DOM wiring is unchecked.
+**Not yet verified by a human in a browser:** My Bookings, the claim box and the
+whole `/admin` page. Google sign-in itself has been confirmed by the owner (the
+header switches to the account menu); the server-side counterparts are all proven,
+so only the remaining DOM wiring is unchecked.
 
 ---
 
@@ -114,8 +115,8 @@ only the DOM wiring is unchecked.
 **Public site** — hero, four floor zones, the Game Night Experience package, the
 station catalogue, the booking + rate calculator with a server-computed RWF
 breakdown, a QR arrival pass, a WhatsApp hand-off, live venue hours for
-`Africa/Kigali`, seeded Google reviews plus a public review form, and a nine-tile
-gallery generated from text prompts.
+`Africa/Kigali`, seeded Google reviews plus a public review form, and a five-photo
+gallery of real venue shots.
 
 **Accounts** — Firebase Auth with Google and email/password; a header account menu;
 My Bookings; claim-by-reference for bookings made as a guest; sign-out. Guests can
@@ -142,9 +143,9 @@ the front-end, every `/api/*` call returns `404`, and nothing is stored. The cod
 fix that is written and verified locally (see [history 6](#history)), but it has not
 been pushed or deployed. What is left:
 
-- **Vercel authentication.** The CLI on this machine is logged out (no
-  `VERCEL_TOKEN`, no `auth.json`), and `vercel login` is interactive. Nothing Vercel
-  or Neon can be done until a human runs it: `npx -y vercel@latest login`.
+- **Vercel authentication.** The CLI on this machine is logged in as `drexal08`;
+  the project is not linked in this directory, so the first Vercel command will ask
+  which project to use (choose `galaxyarcadians`).
 - **Provision Postgres.** `DATABASE_URL` is **not** set. The Neon org here is
   Vercel-managed (`organization is managed by Vercel`), so `neon projects create`
   refuses — the database must be created through the **Vercel–Neon integration**,
@@ -161,13 +162,15 @@ been pushed or deployed. What is left:
 
 Nothing about this touches `localhost`, where the whole system is proven working.
 
-### 2. No signed-in browser pass
+### 2. No complete signed-in browser pass
 
-Every server path is proven, but no human has clicked through: the Google popup, the
-email/password form, the auth modal's validation, the account dropdown, the My
-Bookings list, the claim box, and the `/admin` table with its status dropdowns and
-CSV button. This is the cheapest remaining task and should be done before any
-deployment. Sign in as the address in `ADMIN_EMAILS` to reach `/admin`.
+Google sign-in has been clicked through by the owner: the header switched to the
+account menu, which exposed a desktop-only bug where the guest **Sign In** button
+stayed visible (fixed in `renderAuthState`). Still unchecked: email/password sign-in,
+the auth modal's validation, the account dropdown, the My Bookings list, the claim box,
+and the `/admin` table with its status dropdowns and CSV export. This is the cheapest
+remaining task and should be done before any deployment. Sign in as the address in
+`ADMIN_EMAILS` to reach `/admin`.
 
 ### 3. The store is Postgres, but it is not provisioned
 
@@ -180,7 +183,7 @@ bookings survive a deploy).
 What is missing is the database itself: `DATABASE_URL` is unset, so `/api/reviews`
 and every booking route answer `503` locally, and nothing is stored anywhere. The
 `...-pooler` pooled connection string is the one to use on serverless. Provisioning
-is blocked on the Vercel login — see [item 1](#1-the-migration-is-ready-the-deploy-is-not).
+is the remaining blocker — see [item 1](#1-the-migration-is-ready-the-deploy-is-not).
 
 `data/bookings.json` is now **legacy**: nothing reads or writes it, and it can be
 deleted at any time.
@@ -193,33 +196,25 @@ the round-to-nearest-50 step, the add-on multiplication and the `HH:MM`/`YYYY-MM
 validation are all easy to pin. There is no lint config and no workflow, unlike the
 sibling `Music/class` project, which runs typecheck/lint/test/build on every push.
 
-### 5. The gallery depends on an external service
-
-`galleryImageUrl()` renders
-`https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=…`. Nothing is stored
-locally, so if that endpoint is unreachable the gallery is empty and no repository
-change can fix it. Storing real photographs (or the generated PNGs) is the durable
-alternative, and would let the tiles be replaced with actual venue shots.
-
-### 6. Reviews are public and unmoderated
+### 5. Reviews are public and unmoderated
 
 `POST /api/reviews` is unauthenticated, unthrottled and inserts straight into the
 `reviews` table; the new review is returned immediately. There is no spam
 protection, no moderation queue and no way for an admin to delete one. Worth at
 least a rate limit, or reuse of the admin allowlist for deletion.
 
-### 7. Admin can set a status but not much else
+### 6. Admin can set a status but not much else
 
 There is no way to delete a booking, edit a guest's details, or export anything but
 the whole table. `PATCH /api/admin/bookings/:reference` accepts a status and nothing
 else.
 
-### 8. The contact form only logs
+### 7. The contact form only logs
 
 `POST /api/contact` validates the name and message and prints them to the server
 console. Nothing is stored and no mail is sent, so a message is lost on restart.
 
-### 9. Loose ends
+### 8. Loose ends
 
 - The loose service-account JSON that was on the Desktop
   (`arcade-f78a5-firebase-adminsdk-fbsvc-52a8f57074.json`) has been **deleted**; the

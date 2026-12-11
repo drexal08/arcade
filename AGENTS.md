@@ -53,6 +53,8 @@ npx -y vercel@latest deploy                # production deploy
 | `public/admin.html` | Separate `/admin` dashboard (admin allowlist only) |
 | `public/firebase-auth.js` | Client auth (ES module from the Firebase CDN), exposes `window.ArcadeAuth` |
 | `public/firebase-config.js` | `window.__FIREBASE_CONFIG__` — the public web config |
+| `public/gallery/*.jpeg` | Real venue photographs; `data/gallery.json` names the file for each tile |
+| `public/assets/` | Brand logo: `logo-mark.png` (cropped square for the UI), `favicon.png`, `apple-touch-icon.png`; `logo.jpeg` is the delivered source |
 | `data/*.json` | Seed/reference data only: `reviews.json` seeds the reviews table once, `gallery.json` is read-only. `bookings.json` is legacy (git-ignored, no longer read) |
 | `vercel.json` | Vercel config — `cleanUrls` so `/admin` serves `admin.html` |
 | `firebase.json` | Auth-provider config for `firebase deploy --only auth` |
@@ -149,11 +151,11 @@ these.
 
 Two details that surprise people:
 
-- **Gallery images are generated, not stored.** `data/gallery.json` holds a text
-  `prompt` per item, and `galleryImageUrl()` builds a
-  `https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=…&image_size=…`
-  URL at render time. There are no image files in the repository, and the gallery
-  needs that service to be reachable.
+- **Gallery photos and the logo are real files, not generated.** `data/gallery.json`
+  names a file under `public/gallery/` for each tile and `galleryImageUrl()` returns
+  that path. The logo lives in `public/assets/` (the square `logo-mark.png` is the
+  cropped UI version; `logo.jpeg` is the source). Nothing calls the old text-to-image
+  service.
 - **The design is a pixel-perfect port** of
   `C:\Users\EKHS\Desktop\galaxy_gaming_arcade_huye_rwanda.html`. When changing
   layout, keep the editorial theme: alabaster `#FAF9F6`, obsidian `#121316`,

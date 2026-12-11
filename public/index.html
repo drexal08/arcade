@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Galaxy Gaming Arcade | Premier Gaming Lounge &amp; Entertainment in Huye, Rwanda</title>
     <meta name="description" content="Galaxy Gaming Arcade (Galaxy Gamers) on SH 6 Ave near Huye Market (i Huye kwisoko mu mujyi). PlayStation 5, Forza Horizon Racing Simulators, VR, Billiards, Darts, Drinks & Game Night Packages.">
+    <!-- Brand logo, also used as the favicon and touch icon -->
+    <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Lucide Icons -->
@@ -149,8 +152,8 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
             <!-- Brand Identity -->
             <a href="#" class="flex items-center gap-3.5 group">
-                <div class="w-11 h-11 bg-[#121316] text-amber-400 border-[1.5px] border-[#121316] shadow-[3px_3px_0px_#D97706] flex items-center justify-center rounded-lg group-hover:-translate-y-0.5 transition-transform">
-                    <i data-lucide="gamepad-2" class="w-6 h-6"></i>
+                <div class="w-12 h-12 bg-white border-[1.5px] border-[#121316] shadow-[3px_3px_0px_#D97706] rounded-lg overflow-hidden group-hover:-translate-y-0.5 transition-transform">
+                    <img src="/assets/logo-mark.png" alt="Galaxy Gaming Arcade logo" class="w-full h-full object-contain">
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
@@ -1249,8 +1252,8 @@
                 <!-- Col 1: Brand Summary -->
                 <div class="space-y-3">
                     <div class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 rounded-lg bg-amber-400 text-[#121316] flex items-center justify-center">
-                            <i data-lucide="gamepad-2" class="w-5 h-5"></i>
+                        <div class="w-10 h-10 rounded-lg bg-white overflow-hidden shrink-0">
+                            <img src="/assets/logo-mark.png" alt="Galaxy Gaming Arcade logo" class="w-full h-full object-contain">
                         </div>
                         <span class="font-display font-bold text-lg tracking-tight">GALAXY GAMING ARCADE</span>
                     </div>
@@ -1935,8 +1938,8 @@
         let currentGalleryFilter = 'ALL';
 
         function galleryImageUrl(item) {
-            const size = item.size || 'landscape_4_3';
-            return `https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=${encodeURIComponent(item.prompt)}&image_size=${size}`;
+            // Real venue photographs live in public/gallery and are named in gallery.json.
+            return item.image || '/assets/logo-mark.png';
         }
 
         async function loadGallery() {
@@ -1966,7 +1969,7 @@
             grid.innerHTML = items.map((item) => `
                 <figure class="editorial-card rounded-xl overflow-hidden bg-white flex flex-col justify-between">
                     <button type="button" onclick="openLightbox('${item.id}')" class="group relative block w-full aspect-[4/3] overflow-hidden border-b-[1.5px] border-[#121316] bg-[#FAF9F6]">
-                        <img src="${galleryImageUrl(item)}" alt="${escapeHtml(item.title)} — Galaxy Gaming Arcade, Huye" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <img src="${galleryImageUrl(item)}" alt="${escapeHtml(item.title)} — Galaxy Gaming Arcade, Huye" loading="lazy" style="object-position:${escapeHtml(item.focus || 'center')}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                         <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded bg-[#121316] text-amber-400 font-mono-code text-[11px] font-bold">${escapeHtml(item.tag)}</span>
                         <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded bg-white border border-[#121316] font-mono-code text-[11px] font-bold opacity-0 group-hover:opacity-100 transition-opacity">View →</span>
                     </button>
@@ -2235,7 +2238,9 @@
 
             const signInBtn = document.getElementById('signInBtn');
             const accountMenu = document.getElementById('accountMenu');
-            if (signInBtn) signInBtn.classList.toggle('hidden', signedIn);
+            // The button is `hidden sm:flex`; keep `hidden` and drop only the desktop
+            // `sm:flex` while signed in, otherwise Tailwind's responsive display wins.
+            if (signInBtn) signInBtn.classList.toggle('sm:flex', !signedIn);
             if (accountMenu) accountMenu.classList.toggle('hidden', !signedIn);
 
             const mobileSignIn = document.getElementById('mobileSignInBtn');

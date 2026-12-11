@@ -38,7 +38,7 @@ answer `503`.
   discount tier and a full breakdown. Confirming generates a scannable arrival
   pass (QR) and a WhatsApp hand-off message.
 - **Reviews** — seeded Google reviews plus a form that appends a new one.
-- **Gallery & Events** — nine tiles showing the floor zones and event nights.
+- **Gallery & Events** — real venue photos from the floor zones and event nights.
 
 **Accounts**
 
