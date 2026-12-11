@@ -57,7 +57,8 @@ values back; keep the source values in `.env`.
 | `public/admin.html` | Separate `/admin` dashboard (admin allowlist only) |
 | `public/firebase-auth.js` | Client auth (ES module from the Firebase CDN), exposes `window.ArcadeAuth` |
 | `/api/auth/client-config.js` | Serves `window.__FIREBASE_CONFIG__` from Firebase web environment variables |
-| `public/gallery/*.jpeg` | Real venue photographs; `data/gallery.json` names the file for each tile |
+| `public/gallery/*.jpeg` | Owner-provided full-size venue photographs |
+| `public/gallery/thumbs/*.webp` | 720px WebP card thumbnails derived from the source photographs |
 | `public/assets/` | Brand logo: `logo-mark.png` (cropped square for the UI), `favicon.png`, `apple-touch-icon.png`; `logo.jpeg` is the delivered source |
 | `data/*.json` | Seed/reference data only: `reviews.json` seeds the reviews table once, `gallery.json` is read-only. `bookings.json` is legacy (git-ignored, no longer read) |
 | `vercel.json` | Vercel config — `cleanUrls` so `/admin` serves `admin.html`, plus a rewrite of `/api/*` to the function |
@@ -164,11 +165,11 @@ these.
 
 Two details that surprise people:
 
-- **Gallery photos and the logo are real files, not generated.** `data/gallery.json`
-  names a file under `public/gallery/` for each tile and `galleryImageUrl()` returns
-  that path. The logo lives in `public/assets/` (the square `logo-mark.png` is the
-  cropped UI version; `logo.jpeg` is the source). Nothing calls the old text-to-image
-  service.
+- **Gallery source photos and the logo are real owner-provided files.**
+  `data/gallery.json` names the full-size JPEG and its WebP thumbnail for each tile.
+  Gallery cards load the smaller thumbnail; the lightbox uses the full-size JPEG.
+  The logo lives in `public/assets/` (the square `logo-mark.png` is the cropped UI
+  version; `logo.jpeg` is the source). Nothing calls the old text-to-image service.
 - **The design is a pixel-perfect port** of
   `C:\Users\EKHS\Desktop\galaxy_gaming_arcade_huye_rwanda.html`. When changing
   layout, keep the editorial theme: alabaster `#FAF9F6`, obsidian `#121316`,

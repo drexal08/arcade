@@ -149,17 +149,18 @@
 
     <!-- 2. STICKY NAVIGATION HEADER -->
     <header class="sticky top-0 z-40 bg-[#FAF9F6]/95 backdrop-blur-md border-b-[1.5px] border-[#121316]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-[88px] sm:min-h-[96px] xl:min-h-[104px] py-3 flex items-center justify-between gap-3 sm:gap-5">
             <!-- Brand Identity -->
-            <a href="#" class="flex items-center gap-3.5 group">
-                <div class="w-12 h-12 bg-white border-[1.5px] border-[#121316] shadow-[3px_3px_0px_#D97706] rounded-lg overflow-hidden group-hover:-translate-y-0.5 transition-transform">
-                    <img src="/assets/logo-mark.png" alt="Galaxy Gaming Arcade logo" class="w-full h-full object-contain">
+            <a href="#" class="flex min-w-0 flex-1 xl:flex-none items-center gap-3 sm:gap-4 group">
+                <div class="w-16 h-16 sm:w-[72px] sm:h-[72px] xl:w-20 xl:h-20 shrink-0 bg-white border-[1.5px] border-[#121316] shadow-[3px_3px_0px_#D97706] rounded-lg overflow-hidden group-hover:-translate-y-0.5 transition-transform">
+                    <img src="/assets/logo-mark.png" alt="Galaxy Gaming Arcade logo" class="block w-full h-full object-contain">
                 </div>
-                <div>
-                    <div class="flex items-center gap-2">
-                        <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-[#121316]">GALAXY GAMING ARCADE</span>
+                <div class="min-w-0">
+                    <div class="font-display font-bold text-sm sm:text-base xl:text-lg 2xl:text-xl leading-tight tracking-tight text-[#121316]">
+                        <span class="block whitespace-nowrap">GALAXY GAMING</span>
+                        <span class="block whitespace-nowrap">ARCADE</span>
                     </div>
-                    <div class="flex items-center gap-2 text-xs font-mono-code text-gray-600">
+                    <div class="hidden 2xl:flex items-center gap-2 text-xs font-mono-code text-gray-600 mt-1">
                         <span>Huye, Rwanda</span>
                         <span>•</span>
                         <span class="text-amber-700 font-semibold">4.8★ Google (23)</span>
@@ -168,17 +169,17 @@
             </a>
 
             <!-- Desktop Navigation Links -->
-            <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-gray-800">
+            <nav class="hidden lg:flex shrink-0 items-center gap-3 xl:gap-4 text-xs xl:text-[13px] font-semibold text-gray-800 whitespace-nowrap">
                 <a href="#experiences" class="hover:text-amber-700 transition-colors">Experiences</a>
-                <a href="#game-night-package" class="hover:text-amber-700 transition-colors">Game Night Package</a>
-                <a href="#games-lounge" class="hover:text-amber-700 transition-colors">Games &amp; Lounge</a>
-                <a href="#gallery-events" class="hover:text-amber-700 transition-colors">Gallery &amp; Events</a>
+                <a href="#game-night-package" class="hover:text-amber-700 transition-colors">Packages</a>
+                <a href="#games-lounge" class="hover:text-amber-700 transition-colors">Games</a>
+                <a href="#gallery-events" class="hover:text-amber-700 transition-colors">Gallery</a>
                 <a href="#reviews" class="hover:text-amber-700 transition-colors">Reviews</a>
-                <a href="#hours-location" class="hover:text-amber-700 transition-colors">Hours &amp; Location</a>
+                <a href="#hours-location" class="hover:text-amber-700 transition-colors">Visit</a>
             </nav>
 
             <!-- Primary CTA & Mobile Menu Button -->
-            <div class="flex items-center gap-3">
+            <div class="flex shrink-0 items-center gap-2 sm:gap-3 xl:gap-4">
                 <!-- Guest: sign-in trigger -->
                 <button type="button" id="signInBtn" onclick="openAuthModal('signin')" class="hidden sm:flex items-center gap-2 px-4 py-2.5 rounded-lg border-[1.5px] border-[#121316] bg-white text-xs sm:text-sm font-bold hover:bg-amber-50 transition-colors">
                     <i data-lucide="log-in" class="w-4 h-4"></i>
@@ -209,11 +210,11 @@
                     </div>
                 </div>
 
-                <a href="#booking-calculator" class="btn-primary px-4 sm:px-5 py-2.5 rounded-lg text-xs sm:text-sm flex items-center gap-2">
+                <a href="#booking-calculator" class="btn-primary px-3 sm:px-5 py-2.5 rounded-lg text-xs sm:text-sm flex items-center gap-2">
                     <i data-lucide="calendar-check" class="w-4 h-4 text-amber-400"></i>
-                    <span>Book a Session</span>
+                    <span class="sm:hidden">Book</span><span class="hidden sm:inline">Book a Session</span>
                 </a>
-                <button type="button" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="lg:hidden p-2.5 border-[1.5px] border-[#121316] bg-white rounded-lg">
+                <button type="button" onclick="toggleMobileMenu()" aria-label="Toggle Menu" aria-controls="mobileNavDrawer" aria-expanded="false" class="lg:hidden shrink-0 p-2.5 border-[1.5px] border-[#121316] bg-white rounded-lg">
                     <i data-lucide="menu" id="mobileMenuIcon" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -1419,7 +1420,9 @@
         // Mobile Navigation Drawer Toggle
         function toggleMobileMenu() {
             const drawer = document.getElementById('mobileNavDrawer');
+            const button = document.querySelector('[aria-controls="mobileNavDrawer"]');
             drawer.classList.toggle('hidden');
+            button.setAttribute('aria-expanded', String(!drawer.classList.contains('hidden')));
         }
 
         // Smooth Scroll Helper
@@ -1939,6 +1942,10 @@
 
         function galleryImageUrl(item) {
             // Real venue photographs live in public/gallery and are named in gallery.json.
+            return item.thumbnail || item.image || '/assets/logo-mark.png';
+        }
+
+        function fullGalleryImageUrl(item) {
             return item.image || '/assets/logo-mark.png';
         }
 
@@ -1969,7 +1976,7 @@
             grid.innerHTML = items.map((item) => `
                 <figure class="editorial-card rounded-xl overflow-hidden bg-white flex flex-col justify-between">
                     <button type="button" onclick="openLightbox('${item.id}')" class="group relative block w-full aspect-[4/3] overflow-hidden border-b-[1.5px] border-[#121316] bg-[#FAF9F6]">
-                        <img src="${galleryImageUrl(item)}" alt="${escapeHtml(item.title)} — Galaxy Gaming Arcade, Huye" loading="lazy" style="object-position:${escapeHtml(item.focus || 'center')}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <img src="${escapeHtml(galleryImageUrl(item))}" alt="${escapeHtml(item.title)} — Galaxy Gaming Arcade, Huye" loading="lazy" decoding="async" style="object-position:${escapeHtml(item.focus || 'center')}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                         <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded bg-[#121316] text-amber-400 font-mono-code text-[11px] font-bold">${escapeHtml(item.tag)}</span>
                         <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded bg-white border border-[#121316] font-mono-code text-[11px] font-bold opacity-0 group-hover:opacity-100 transition-opacity">View →</span>
                     </button>
@@ -2002,7 +2009,7 @@
             const modal = document.getElementById('galleryLightbox');
             if (!item || !modal) return;
             document.getElementById('lightboxTitle').textContent = item.title;
-            document.getElementById('lightboxImage').src = galleryImageUrl(item);
+            document.getElementById('lightboxImage').src = fullGalleryImageUrl(item);
             document.getElementById('lightboxImage').alt = `${item.title} — Galaxy Gaming Arcade, Huye`;
             document.getElementById('lightboxCaption').textContent = item.caption;
             document.getElementById('lightboxTag').textContent = item.tag;

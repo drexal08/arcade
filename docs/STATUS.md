@@ -52,7 +52,7 @@ server, and the Vercel rows by calling the live domain (there is no test suite).
 | `require('./api/[...path].js')` | ✅ returns the exact same object as `server.js`; the `vercel.json` rewrite sends `/api/*` to it |
 | Postgres | ✅ dedicated `arcade` database on the Neon project; `bookings` + `reviews` created on first use, reviews seeded (3 rows) |
 | `GET /api/health`, `/api/status`, `/api/gallery`, `/api/catalog`, `/api/auth/config` | ✅ `200` — none of them needs the database |
-| Gallery and logo assets | ✅ Local `GET /api/gallery` returns 12 items and every image returns `200`; production was last verified with 5 items and needs a new deployment to pick up the additions. No text-to-image URL remains |
+| Gallery and logo assets | ✅ Local `GET /api/gallery` returns 12 items; JPEG originals plus 12 WebP thumbnails are available. The card thumbnails total about 571 KB vs 1.4 MB for the JPEG set. Production needs a deploy to receive the new header and thumbnail behavior. No text-to-image URL remains |
 | `GET /api/reviews` with `DATABASE_URL` | ✅ `200`, 3 reviews from Postgres |
 | Storage gate (verified with `DATABASE_URL` unset) | ✅ `/api/reviews` returned `503` `{"ok":false,"error":"No database configured. Set DATABASE_URL."}` — an honest refusal, not a crash |
 | Boot log without `DATABASE_URL` | ✅ `Postgres: not configured — set DATABASE_URL to enable bookings and reviews.` |

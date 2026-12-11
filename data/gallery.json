@@ -6,6 +6,7 @@
     "tag": "PS5 LOUNGE",
     "caption": "Two players mid-match on EA Sports FC — the PS5 lounge screen doing what it does best.",
     "image": "/gallery/ps5-fifa.jpeg",
+    "thumbnail": "/gallery/thumbs/ps5-fifa.webp",
     "focus": "center 50%"
   },
   {
@@ -15,6 +16,7 @@
     "tag": "SH 6 AVE",
     "caption": "Controllers in hand and bragging rights on the line, right off SH 6 Ave.",
     "image": "/gallery/couch-coop.jpeg",
+    "thumbnail": "/gallery/thumbs/couch-coop.webp",
     "focus": "center 50%"
   },
   {
@@ -24,6 +26,7 @@
     "tag": "TABLES",
     "caption": "Lining up a shot on the pool table — casual frames and doubles matches all evening.",
     "image": "/gallery/billiards-table.jpeg",
+    "thumbnail": "/gallery/thumbs/billiards-table.webp",
     "focus": "center 30%"
   },
   {
@@ -33,6 +36,7 @@
     "tag": "EVENTS",
     "caption": "Cups up between rounds — game night at the lounge with the whole squad.",
     "image": "/gallery/game-night-toast.jpeg",
+    "thumbnail": "/gallery/thumbs/game-night-toast.webp",
     "focus": "center 30%"
   },
   {
@@ -42,6 +46,7 @@
     "tag": "HUYE",
     "caption": "Friends ducking the camera between sessions — the group nights that fill the floor near Huye Market.",
     "image": "/gallery/squad-hangout.jpeg",
+    "thumbnail": "/gallery/thumbs/squad-hangout.webp",
     "focus": "center 30%"
   },
   {
@@ -51,6 +56,7 @@
     "tag": "GAME NIGHT",
     "caption": "Friends gather around the table for a lively pool match at the lounge.",
     "image": "/gallery/pool-table-crowd.jpeg",
+    "thumbnail": "/gallery/thumbs/pool-table-crowd.webp",
     "focus": "center 50%"
   },
   {
@@ -60,6 +66,7 @@
     "tag": "TABLES",
     "caption": "A pool match and a hand of cards share the floor on a busy afternoon.",
     "image": "/gallery/pool-and-card-game.jpeg",
+    "thumbnail": "/gallery/thumbs/pool-and-card-game.webp",
     "focus": "center 50%"
   },
   {
@@ -69,6 +76,7 @@
     "tag": "GAME NIGHT",
     "caption": "The crew keeps the games going between pool shots and friendly rounds of cards.",
     "image": "/gallery/poolside-card-game.jpeg",
+    "thumbnail": "/gallery/thumbs/poolside-card-game.webp",
     "focus": "center 50%"
   },
   {
@@ -78,6 +86,7 @@
     "tag": "PC GAMING",
     "caption": "A player settles in at one of the lounge's gaming stations.",
     "image": "/gallery/gaming-station-player.jpeg",
+    "thumbnail": "/gallery/thumbs/gaming-station-player.webp",
     "focus": "center 40%"
   },
   {
@@ -87,6 +96,7 @@
     "tag": "BILLIARDS",
     "caption": "A close-up of a focused shot at the pool table.",
     "image": "/gallery/pool-shot.jpeg",
+    "thumbnail": "/gallery/thumbs/pool-shot.webp",
     "focus": "center 50%"
   },
   {
@@ -96,6 +106,7 @@
     "tag": "SIM RACING",
     "caption": "Friends take turns at the racing wheel while the lounge lights glow around them.",
     "image": "/gallery/racing-simulator.jpeg",
+    "thumbnail": "/gallery/thumbs/racing-simulator.webp",
     "focus": "center 50%"
   },
   {
@@ -105,6 +116,7 @@
     "tag": "EVENING GAMES",
     "caption": "A late-night pool game beneath the lounge's blue and green lights.",
     "image": "/gallery/blue-light-pool-night.jpeg",
+    "thumbnail": "/gallery/thumbs/blue-light-pool-night.webp",
     "focus": "center 55%"
   }
 ]
