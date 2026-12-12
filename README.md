@@ -111,7 +111,7 @@ DATABASE_URL=postgresql://…-pooler…        # Neon; bookings + reviews
 
 Locally, copy the pooled `DATABASE_URL` into `.env`; the Vercel variables are stored
 as Secrets, so `vercel env pull` cannot read them back. The public Firebase web config
-is returned to the browser by `/api/auth/client-config.js`; its values are set in
+is returned to the browser by `/api/auth/client-config`; its values are set in
 `.env.firebase.local` locally and as environment variables in Vercel. The web config
 is public by design and is not an authentication credential. Sign-in providers are
 declared in `firebase.json` and applied with:

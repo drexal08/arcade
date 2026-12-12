@@ -111,7 +111,7 @@ app.post(
 /* ------------------------------ Auth ------------------------------- */
 
 // Firebase's browser config is public by design, but keep its source out of Git.
-app.get('/api/auth/client-config.js', (req, res) => {
+app.get('/api/auth/client-config', (req, res) => {
   const config = {
     apiKey: process.env.FIREBASE_WEB_API_KEY || '',
     authDomain: process.env.FIREBASE_WEB_AUTH_DOMAIN || '',

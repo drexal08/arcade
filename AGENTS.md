@@ -56,7 +56,7 @@ values back; keep the source values in `.env`.
 | `public/index.html` | The entire public site — one file, inline `<style>` and inline JS |
 | `public/admin.html` | Separate `/admin` dashboard (admin allowlist only) |
 | `public/firebase-auth.js` | Client auth (ES module from the Firebase CDN), exposes `window.ArcadeAuth` |
-| `/api/auth/client-config.js` | Serves `window.__FIREBASE_CONFIG__` from Firebase web environment variables |
+| `/api/auth/client-config` | Serves `window.__FIREBASE_CONFIG__` from Firebase web environment variables |
 | `public/gallery/*.jpeg` | Owner-provided full-size venue photographs |
 | `public/gallery/thumbs/*.webp` | 720px WebP card thumbnails derived from the source photographs |
 | `public/assets/` | Brand logo: `logo-mark.png` (cropped square for the UI), `favicon.png`, `apple-touch-icon.png`; `logo.jpeg` is the delivered source |
@@ -111,10 +111,25 @@ reviews; everything else has a working default.
 | `DATABASE_URL` | bookings + reviews | Postgres (Neon); set in the Vercel project for production + preview. Use the pooled `-pooler` string on serverless |
 | `PORT` | — | defaults to 3000 |
 
-The client half of Firebase is served from `/api/auth/client-config.js` using
+The client half of Firebase is served from `/api/auth/client-config` using
 `FIREBASE_WEB_*` environment variables. These browser values are public by design;
 the server half is secret and lives in `.env`, which is git-ignored. For local
 development, keep the web values in the ignored `.env.firebase.local` file.
+
+### Secrets and authentication configuration
+
+- Never put credentials, private keys, or service-account JSON in tracked files,
+  examples, documentation, or commits. Keep server credentials in ignored `.env`
+  locally and Vercel environment variables in deployed environments.
+- Firebase web config is public, but keep its source in ignored `.env.firebase.local`
+  locally and `FIREBASE_WEB_*` environment variables on Vercel. Do not remove the
+  runtime config endpoint when removing values from Git.
+- Vercel has `cleanUrls` enabled: keep the browser config route extensionless
+  (`/api/auth/client-config`) so it is not redirected to an unhandled path. When
+  changing auth config, verify that route returns JavaScript with non-empty required
+  config fields before considering Google sign-in functional.
+- Auth dialogs must remain within the viewport and scroll when their content grows,
+  including when switching to Create Account on a short screen.
 
 ## Firebase
 

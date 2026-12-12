@@ -1,6 +1,6 @@
 # Status — the current state of Galaxy Gaming Arcade
 
-**Last updated:** 2026-12-11
+**Last updated:** 2026-12-12
 
 This file is the single place that says what is true *now*. If anything else in the
 repository contradicts it, this file wins until the other is corrected.
@@ -21,7 +21,7 @@ repository contradicts it, this file wins until the other is corrected.
 | Branch | `main` (tracking `origin/main`; history cleanup removes the committed browser config) |
 | Head | *Firebase web config is served from runtime environment variables* |
 | Local | `http://localhost:3000` (`npm start`), admin at `/admin` |
-| Deployed | `https://galaxyarcadians.vercel.app/` — ✅ **live with the full API** (deployment `dpl_BN1Zv9ke7J7mPxVArrwE2Quaf2zN`): front-end, `/admin`, every `/api/*` route and the Postgres store work. Earlier deployments were the pre-migration static build |
+| Deployed | `https://galaxyarcadians.vercel.app/` — ✅ **live with the full API** (deployment `dpl_825MteXfxdnc54pT11xdguka57pF`): front-end, `/admin`, every `/api/*` route and the Postgres store work. Earlier deployments were the pre-migration static build |
 
 ---
 
@@ -52,12 +52,12 @@ server, and the Vercel rows by calling the live domain (there is no test suite).
 | `require('./api/[...path].js')` | ✅ returns the exact same object as `server.js`; the `vercel.json` rewrite sends `/api/*` to it |
 | Postgres | ✅ dedicated `arcade` database on the Neon project; `bookings` + `reviews` created on first use, reviews seeded (3 rows) |
 | `GET /api/health`, `/api/status`, `/api/gallery`, `/api/catalog`, `/api/auth/config` | ✅ `200` — none of them needs the database |
-| Gallery and logo assets | ✅ Local `GET /api/gallery` returns 12 items; JPEG originals plus 12 WebP thumbnails are available. The card thumbnails total about 571 KB vs 1.4 MB for the JPEG set. Production needs a deploy to receive the new header and thumbnail behavior. No text-to-image URL remains |
+| Gallery and logo assets | ✅ Local and production `GET /api/gallery` return 12 items; JPEG originals plus 12 WebP thumbnails are available. The card thumbnails total about 571 KB vs 1.4 MB for the JPEG set. No text-to-image URL remains |
 | `GET /api/reviews` with `DATABASE_URL` | ✅ `200`, 3 reviews from Postgres |
 | Storage gate (verified with `DATABASE_URL` unset) | ✅ `/api/reviews` returned `503` `{"ok":false,"error":"No database configured. Set DATABASE_URL."}` — an honest refusal, not a crash |
 | Boot log without `DATABASE_URL` | ✅ `Postgres: not configured — set DATABASE_URL to enable bookings and reviews.` |
 | Vercel `/` and `/admin` | ✅ `200`; `cleanUrls` serves `admin.html` at `/admin`, and the page carries the logo and sign-in fix |
-| Firebase browser config after next Vercel deploy | ⏳ Set `FIREBASE_WEB_*` in production and preview, then verify `/api/auth/client-config.js` |
+| Vercel `/api/auth/client-config` | ✅ `200` JavaScript with all six required Firebase web config fields present; both public and admin pages load this extensionless route |
 | Vercel `/api/health`, `/api/status`, `/api/gallery`, `/api/catalog`, `/api/auth/config`, `/api/reviews` | ✅ `200`; `authEnabled: true`, gallery `5`, reviews `3` from Postgres |
 | Vercel nested API paths | ✅ `/api/auth/me`, `/api/bookings/mine` and `/api/admin/bookings` answer `401` JSON, so the rewrite really reaches the function |
 | Vercel unknown API path | ✅ `/api/nope/x` → `404` JSON (not the HTML shell) |
@@ -68,11 +68,10 @@ End-to-end auth was verified with a throwaway Admin SDK user which was deleted
 afterwards; the probe bookings it created were removed. With the store now on
 Postgres, `data/bookings.json` is **legacy** — nothing reads or writes it.
 
-**Not yet verified by a human in a browser:** My Bookings, the claim box and the
-whole `/admin` page. Google sign-in itself has been confirmed by the owner (the
-header switches to the account menu); the server-side counterparts are all proven,
-so only the remaining DOM wiring is unchecked. Run that pass against the live site,
-not just `localhost`.
+**Not yet verified after the config route fix:** Google sign-in has not been
+re-tested end-to-end in a browser. Its production config route now returns all
+required fields, but the popup and resulting account menu still need a live browser
+check. My Bookings, the claim box and the whole `/admin` page also need a human pass.
 
 ---
 
@@ -90,7 +89,7 @@ not just `localhost`.
    The auth design was adapted from the sibling `Music/busbook` project
    (lazy admin init, bearer-token guard, fail-closed routes, Firebase error-code
    mapping), reworked for a no-build plain-JS app: the client config is served from
-   `/api/auth/client-config.js` using environment variables and the SDK is imported
+   `/api/auth/client-config` using environment variables and the SDK is imported
    from the Firebase CDN as ES modules. Firebase project `arcade-f78a5` was located with the CLI, its providers
    enabled with `firebase deploy --only auth`, and its service account wired into
    `.env`.
@@ -132,7 +131,15 @@ not just `localhost`.
 9. **Expand the gallery with seven more owner-supplied photos.** Added seven
    additional photographs from `Music/Pics For GGA` to `public/gallery/` and
    `data/gallery.json`, bringing the source gallery to twelve items. Production
-   still serves the previously deployed five-item gallery until a new deploy.
+   served the previously deployed five-item gallery until item 10.
+10. **Restore Firebase browser auth and keep the sign-up dialog in view.** Vercel
+    `cleanUrls` redirected `/api/auth/client-config.js` to an unhandled extensionless
+    path, leaving Firebase unconfigured. Both pages and the server now use
+    `/api/auth/client-config`; the production deployment returns all six required
+    config fields. The Create Account dialog is height-constrained and scrollable on
+    short viewports. Verified in production: `/`, `/admin`, the config endpoint and
+    the 12-item gallery return `200`. The Google popup still needs an end-to-end
+    browser check.
 
 ---
 
@@ -162,23 +169,17 @@ and auth errors to their status codes; a one-line request log for `/api/*`.
 
 Ordered by how much it matters.
 
-### 1. The runtime Firebase config needs deployment
+### 1. Re-test Google sign-in after the config route fix
 
-The next Vercel deployment needs the `FIREBASE_WEB_*` variables in both production
-and preview. GitHub-triggered deployments are disabled on the Vercel project
-(`gitProviderOptions.createDeployments: "disabled"`), so deploy with
-`npx -y vercel@latest deploy --prod`, or re-enable Git deployments in the project
-settings. Until then, the currently deployed version continues to serve its existing
-static web config.
+The production config route now returns JavaScript with all six required fields, and
+both pages load the extensionless URL. Re-run Google sign-in against the live site
+and confirm the header switches to the account menu.
 
-### 2. No complete signed-in browser pass
+### 2. Complete the remaining signed-in browser checks
 
-Google sign-in has been clicked through by the owner: the header switched to the
-account menu, which exposed a desktop-only bug where the guest **Sign In** button
-stayed visible (fixed in `renderAuthState`). Still unchecked: email/password sign-in,
-the auth modal's validation, the account dropdown, the My Bookings list, the claim box,
-and the `/admin` table with its status dropdowns and CSV export. This is the cheapest
-remaining task; run it against the live site, signing in as the address in
+Still unchecked: email/password sign-in, auth modal validation, the account dropdown,
+the My Bookings list, the claim box, and the `/admin` table with its status dropdowns
+and CSV export. Run these against the live site, signing in as the address in
 `ADMIN_EMAILS` to reach `/admin`.
 
 ### 3. No tests, no lint, no CI
@@ -213,10 +214,10 @@ console. Nothing is stored and no mail is sent, so a message is lost on restart.
   (`arcade-f78a5-firebase-adminsdk-fbsvc-52a8f57074.json`) has been **deleted**; the
   key now lives only in `.env` (git-ignored) and in the Vercel project's production
   and preview environment variables.
-- The browser Firebase config is served from `/api/auth/client-config.js`; its
-  `FIREBASE_WEB_*` values must be present in Vercel production and preview before
-  deploying this change. Local development reads them from ignored
-  `.env.firebase.local`.
+- The browser Firebase config is served from `/api/auth/client-config`; its
+  `FIREBASE_WEB_*` values are set in Vercel production and preview. Local
+  development reads them from ignored `.env.firebase.local`; keep the values out of
+  Git.
 - The database is a dedicated `arcade` database on the Neon project, not a separate
   Neon project: the same branch also hosts another app's database, so they share
   compute and free-tier quotas but not tables. A separate project would isolate those

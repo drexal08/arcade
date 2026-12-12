@@ -15,7 +15,7 @@
     <!-- QRCode.js for scannable reservation passes -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <!-- Firebase web config is served from runtime environment variables. -->
-    <script src="/api/auth/client-config.js"></script>
+    <script src="/api/auth/client-config"></script>
     <!-- Firebase Auth client (ES module) -->
     <script type="module" src="/firebase-auth.js"></script>
     <!-- Editorial & Technical Typography -->
@@ -1042,8 +1042,8 @@
         </div>
 
         <!-- Auth Modal (Sign In / Create Account) -->
-        <div id="authModal" class="hidden fixed inset-0 z-[70] bg-black/70 backdrop-blur-sm items-center justify-center p-4">
-            <div class="max-w-md w-full bg-white border-[1.5px] border-[#121316] rounded-xl overflow-hidden shadow-[6px_6px_0px_#D97706]">
+        <div id="authModal" class="hidden fixed inset-0 z-[70] overflow-y-auto bg-black/70 backdrop-blur-sm items-center justify-center p-4">
+            <div class="my-auto max-h-[calc(100dvh-2rem)] max-w-md w-full overflow-y-auto bg-white border-[1.5px] border-[#121316] rounded-xl shadow-[6px_6px_0px_#D97706]">
                 <div class="flex items-center justify-between px-5 py-4 border-b-[1.5px] border-[#121316] bg-[#FAF9F6]">
                     <div>
                         <h2 class="font-display font-bold text-lg text-[#121316]">Welcome to Galaxy Arcade</h2>
